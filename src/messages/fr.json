@@ -1,0 +1,721 @@
+{
+  "meta": {
+    "titleTemplate": "%s · Wildbloom",
+    "defaultTitle": "Wildbloom — Fleuriste à {city}, livraison de fleurs le jour même",
+    "defaultDescription": "Bouquets frais, roses et plantes livrés le jour même à {city}. Fleuriste artisanal, livraison de fleurs dans tous les quartiers.",
+    "keywords": "Fleuriste à {city}, Livraison de fleurs {city}, Bouquet de fleurs {city}, Fleurs livrées le jour même, Roses {city}, Fleuriste en ligne {city}, Fleurs mariage {city}, Fleurs deuil {city}"
+  },
+  "nav": {
+    "shop": "Boutique",
+    "occasions": "Occasions",
+    "delivery": "Livraison",
+    "about": "À propos",
+    "contact": "Contact",
+    "faq": "FAQ",
+    "wishlist": "Favoris",
+    "cart": "Panier",
+    "shopColumn": "Boutique",
+    "helpColumn": "Aide",
+    "aboutColumn": "Wildbloom"
+  },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement…",
+    "dismissNotification": "Fermer la notification",
+    "notifications": "Notifications",
+    "required": "obligatoire",
+    "optional": "facultatif",
+    "skipToContent": "Aller au contenu"
+  },
+  "header": {
+    "home": "{name} — Accueil",
+    "mainNav": "Navigation principale",
+    "menu": "Menu",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "wishlist": "Favoris, {count, plural, =0 {vide} one {# article} other {# articles}}",
+    "cart": "Panier, {count, plural, =0 {vide} one {# article} other {# articles}}"
+  },
+  "announcement": {
+    "sameDay": "Livraison le jour même à {city} pour toute commande avant {cutoff}"
+  },
+  "languageSwitcher": {
+    "label": "Langue"
+  },
+  "whatsapp": {
+    "floatingLabel": "Écrivez-nous sur WhatsApp",
+    "defaultMessage": "Bonjour {name}, je souhaite commander des fleurs."
+  },
+  "footer": {
+    "tagline": "Fleuriste artisanal à {city}. Bouquets frais composés chaque matin et livrés à la main.",
+    "followUs": "Suivez-nous",
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "pinterest": "Pinterest"
+    },
+    "contact": "Contact",
+    "whatsapp": "Commander sur WhatsApp",
+    "hours": "Horaires",
+    "copyright": "© {year} {name}. Tous droits réservés.",
+    "cashOnDelivery": "Paiement en espèces à la livraison"
+  },
+  "breadcrumbs": {
+    "label": "Fil d’Ariane",
+    "home": "Accueil"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Fleuriste artisanal · {city}",
+      "title": "Des fleurs qui racontent <em>votre histoire</em>",
+      "description": "Bouquets frais composés chaque matin dans notre atelier et livrés à la main, partout à {city}.",
+      "shop": "Découvrir la boutique",
+      "occasions": "Trouver par occasion",
+      "noteSameDay": "Livré le jour même avant {cutoff}",
+      "noteCod": "Paiement à la livraison"
+    },
+    "occasions": {
+      "eyebrow": "Pour chaque moment",
+      "title": "Offrir des fleurs pour…",
+      "action": "Toutes les occasions"
+    },
+    "featured": {
+      "eyebrow": "Sélection",
+      "title": "Nos coups de cœur",
+      "action": "Voir toute la boutique"
+    },
+    "features": {
+      "sameDay": {
+        "title": "Livraison le jour même",
+        "text": "Partout à {city} pour toute commande passée avant {cutoff}."
+      },
+      "handmade": {
+        "title": "Composé à la main",
+        "text": "Chaque bouquet est créé le matin même dans notre atelier."
+      },
+      "card": {
+        "title": "Carte message offerte",
+        "text": "Votre message écrit à la main, glissé dans le bouquet."
+      },
+      "cod": {
+        "title": "Paiement à la livraison",
+        "text": "Réglez en espèces à la réception, sans avance."
+      }
+    },
+    "categories": {
+      "eyebrow": "La boutique",
+      "title": "Parcourir par catégorie"
+    },
+    "delivery": {
+      "eyebrow": "Livraison",
+      "title": "Nous livrons partout à {city}",
+      "description": "Les frais dépendent du quartier. Livraison le jour même pour toute commande avant {cutoff}.",
+      "action": "Infos livraison"
+    },
+    "cta": {
+      "title": "Une envie sur-mesure ?",
+      "description": "Mariage, événement ou bouquet personnalisé : parlons-en directement sur WhatsApp.",
+      "action": "Écrire sur WhatsApp"
+    }
+  },
+  "product": {
+    "from": "À partir de",
+    "badges": {
+      "new": "Nouveau",
+      "bestseller": "Best-seller",
+      "seasonal": "De saison",
+      "soldOut": "Épuisé"
+    },
+    "sizes": {
+      "classic": "Classique",
+      "deluxe": "Deluxe",
+      "grand": "Grand"
+    },
+    "sizeLegend": "Choisissez la taille",
+    "addOnsLegend": "Ajoutez une attention",
+    "optional": "facultatif",
+    "quantity": "Quantité",
+    "decrease": "Diminuer la quantité",
+    "increase": "Augmenter la quantité",
+    "total": "Total",
+    "addToCart": "Ajouter au panier",
+    "soldOut": "Épuisé",
+    "orderWhatsapp": "Commander via WhatsApp",
+    "whatsappMessage": "Bonjour, je souhaite commander :\n• {name}\n• Taille : {size}\n• Quantité : {quantity}{addOns}\n• Prix : {price}\nMerci !",
+    "whatsappAddOns": "\n• Suppléments : {list}",
+    "messageCardNote": "Carte message offerte : vous écrirez votre message lors de la commande.",
+    "gallery": "Photos du produit",
+    "showImage": "Afficher la photo {index}",
+    "details": "Description",
+    "delivery": "Livraison",
+    "deliveryText": "Livraison le jour même à {city} pour toute commande passée avant {cutoff}. Frais selon le quartier, de {minFee} à {maxFee}.",
+    "deliveryLink": "Voir les zones de livraison",
+    "care": "Entretien",
+    "careText": "Recoupez les tiges en biseau, changez l’eau tous les deux jours et éloignez les fleurs du soleil direct, des sources de chaleur et des fruits.",
+    "occasions": "Idéal pour",
+    "related": "Vous aimerez aussi",
+    "metaTitle": "{name} — Livraison de fleurs à {city}"
+  },
+  "shop": {
+    "title": "Boutique",
+    "metaTitle": "Boutique de fleurs à {city}",
+    "description": "Bouquets, roses et plantes, livrés le jour même à {city}.",
+    "resultCount": "{count, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
+    "filters": {
+      "title": "Filtres",
+      "buttonCount": "Filtres ({count})",
+      "occasion": "Occasion",
+      "category": "Catégorie",
+      "flower": "Type de fleur",
+      "color": "Couleur",
+      "price": "Prix",
+      "all": "Toutes",
+      "allPrices": "Tous les prix",
+      "inStock": "En stock uniquement",
+      "active": "Filtres actifs",
+      "remove": "Retirer le filtre {label}",
+      "clearAll": "Tout effacer",
+      "close": "Fermer les filtres",
+      "showResults": "{count, plural, =0 {Aucun résultat} one {Voir # produit} other {Voir les # produits}}"
+    },
+    "sort": {
+      "label": "Trier",
+      "featured": "Recommandés",
+      "newest": "Nouveautés",
+      "price-asc": "Prix croissant",
+      "price-desc": "Prix décroissant"
+    },
+    "price": {
+      "under": "Moins de {max}",
+      "between": "{min} – {max}",
+      "over": "Plus de {min}"
+    },
+    "empty": {
+      "title": "Aucun produit ne correspond",
+      "text": "Essayez de retirer un filtre ou d’élargir la fourchette de prix.",
+      "action": "Effacer les filtres"
+    },
+    "pagination": {
+      "nav": "Pagination",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page}"
+    }
+  },
+  "occasions": {
+    "title": "Occasions",
+    "metaTitle": "Fleurs pour chaque occasion à {city}",
+    "description": "Anniversaire, amour, naissance ou condoléances : trouvez le bouquet juste, livré à {city}.",
+    "landingTitle": "Fleurs · {occasion}",
+    "landingMetaTitle": "Fleurs {occasion} — Livraison à {city}",
+    "selection": "Notre sélection ({count})",
+    "filterInShop": "Affiner dans la boutique",
+    "others": "Autres occasions",
+    "landingMetaDescription": "{description} Fleurs {occasion} livrées le jour même à {city}."
+  },
+  "delivery": {
+    "free": "Offerte"
+  },
+  "cart": {
+    "title": "Panier",
+    "summary": "Récapitulatif",
+    "drawerTitle": "Votre panier ({count})",
+    "close": "Fermer le panier",
+    "added": "Ajouté au panier",
+    "viewCart": "Voir le panier",
+    "checkout": "Passer la commande",
+    "continueShopping": "Continuer mes achats",
+    "clear": "Vider le panier",
+    "remove": "Retirer {name} du panier",
+    "sizeLine": "Taille : {size} · {price}",
+    "subtotal": "Sous-total",
+    "delivery": "Livraison",
+    "deliveryPending": "Choisissez un quartier",
+    "deliveryNote": "Frais de livraison selon le quartier, calculés à la commande.",
+    "free": "Offerte",
+    "total": "Total",
+    "zoneLabel": "Quartier de livraison",
+    "zonePlaceholder": "Choisir un quartier",
+    "freeDeliveryHint": "Plus que {amount} pour profiter de la livraison offerte.",
+    "paymentNote": "Paiement en espèces à la livraison.",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Laissez-vous inspirer par nos bouquets du jour, composés ce matin à l’atelier.",
+    "startShopping": "Découvrir la boutique"
+  },
+  "checkout": {
+    "title": "Commande",
+    "stepsLabel": "Étapes de la commande",
+    "steps": {
+      "customer": "Vos coordonnées",
+      "delivery": "Livraison",
+      "review": "Récapitulatif"
+    },
+    "continue": "Continuer",
+    "back": "Retour",
+    "edit": "Modifier",
+    "editSection": "Modifier : {section}",
+    "placeOrder": "Commander · {total}",
+    "summaryLabel": "Récapitulatif de la commande",
+    "summaryTitle": "Votre commande",
+    "editCart": "Modifier le panier",
+    "emptyTitle": "Votre panier est vide",
+    "emptyText": "Ajoutez un bouquet à votre panier pour passer commande.",
+    "emptyAction": "Découvrir la boutique",
+    "placeErrorTitle": "La commande n’a pas pu être envoyée",
+    "placeErrorText": "Vérifiez votre connexion et réessayez. Rien n’a été débité.",
+    "notice": {
+      "pricesTitle": "Certains prix ont changé",
+      "pricesText": "Votre panier a été mis à jour avec les prix actuels. Vérifiez le total avant de commander.",
+      "removedTitle": "Article indisponible",
+      "removedText": "Retiré de votre panier car il n’est plus disponible : {names}."
+    },
+    "customer": {
+      "title": "Vos coordonnées",
+      "description": "Nous vous appellerons pour confirmer la commande.",
+      "fullName": "Nom complet",
+      "phone": "Téléphone",
+      "phoneHint": "Un numéro international est accepté si vous commandez de l’étranger.",
+      "email": "E-mail (facultatif)",
+      "emailHint": "Pour recevoir le récapitulatif."
+    },
+    "delivery": {
+      "title": "Livraison",
+      "description": "Nous livrons à la main dans tout {city}.",
+      "whereWhen": "Où et quand",
+      "zone": "Quartier",
+      "zonePlaceholder": "Choisir un quartier",
+      "address": "Adresse de livraison",
+      "addressPlaceholder": "Rue, numéro, immeuble, étage…",
+      "instructions": "Indications pour le livreur (facultatif)",
+      "instructionsPlaceholder": "Code d’entrée, point de repère…",
+      "recipient": "Destinataire",
+      "sendToSelf": "Je suis le destinataire",
+      "recipientName": "Nom du destinataire",
+      "recipientPhone": "Téléphone du destinataire",
+      "recipientPhoneHint": "Le livreur l’appellera à son arrivée.",
+      "card": "Carte message offerte",
+      "giftMessage": "Votre message (facultatif)",
+      "giftMessagePlaceholder": "Joyeux anniversaire ! Avec tout mon amour…",
+      "giftMessageHint": "Écrit à la main sur une carte glissée dans le bouquet.",
+      "anonymous": "Ne pas indiquer mon nom sur la carte"
+    },
+    "schedule": {
+      "dateLegend": "Jour de livraison",
+      "today": "Aujourd’hui",
+      "tomorrow": "Demain",
+      "sameDayOpen": "Commandez avant {cutoff} pour être livré aujourd’hui.",
+      "sameDayClosed": "Livraison le jour même pour toute commande avant {cutoff} : la prochaine livraison possible est demain.",
+      "slotLegend": "Créneau · {date}",
+      "slotPassed": "Plus disponible"
+    },
+    "review": {
+      "title": "Récapitulatif",
+      "description": "Vérifiez les informations avant de valider.",
+      "recipientLine": "Destinataire : {name} · {phone}",
+      "card": "Carte message",
+      "noMessage": "Pas de message.",
+      "anonymous": "Carte anonyme.",
+      "signed": "Signée : {name}",
+      "terms": "J’accepte les conditions de vente et de livraison."
+    },
+    "payment": {
+      "legend": "Paiement",
+      "cod": {
+        "title": "Paiement à la livraison",
+        "description": "Réglez en espèces au livreur, à la réception."
+      }
+    },
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "tooShort": "Trop court.",
+      "tooLong": "Trop long.",
+      "phone": "Numéro de téléphone invalide.",
+      "localPhone": "Indiquez un numéro marocain valide (ex. 06 12 34 56 78).",
+      "selfPhoneNotLocal": "Votre numéro n’est pas marocain : décochez cette case et indiquez un numéro local pour le livreur.",
+      "email": "Adresse e-mail invalide.",
+      "zone": "Choisissez un quartier.",
+      "date": "Choisissez un jour de livraison.",
+      "slot": "Choisissez un créneau.",
+      "slotUnavailable": "Ce créneau n’est plus disponible, choisissez-en un autre.",
+      "terms": "Veuillez accepter les conditions pour commander."
+    }
+  },
+  "confirmation": {
+    "metaTitle": "Commande confirmée",
+    "title": "Merci {name} !",
+    "lead": "Votre commande est enregistrée. Nous vous appellerons pour la confirmer avant la livraison.",
+    "orderNumber": "Commande n°",
+    "whatsappTitle": "Confirmez en un clic sur WhatsApp",
+    "whatsappText": "Envoyez-nous le récapitulatif : nous préparons votre bouquet dès réception.",
+    "whatsappAction": "Envoyer sur WhatsApp",
+    "deliveryTitle": "Livraison",
+    "recipient": "Destinataire : {name} · {phone}",
+    "itemsTitle": "Articles",
+    "subtotal": "Sous-total",
+    "deliveryFee": "Livraison",
+    "toPay": "À payer à la livraison",
+    "cod": "Paiement en espèces au livreur.",
+    "continueShopping": "Continuer mes achats",
+    "missingTitle": "Aucune commande récente",
+    "missingText": "Cette page affiche la commande que vous venez de passer. Elle n’est plus disponible dans cette session.",
+    "whatsapp": {
+      "message": "Bonjour, je viens de passer la commande {number} :\n{items}\n\nLivraison : {date}, {slot}\nQuartier : {zone}\nAdresse : {address}\nDestinataire : {recipient}\nClient : {customer}\n\nTotal à payer à la livraison : {total}"
+    }
+  },
+  "wishlist": {
+    "title": "Mes favoris",
+    "description": "Les fleurs que vous avez mises de côté.",
+    "toggleLabel": "Favoris : {name}",
+    "add": "Ajouter aux favoris",
+    "remove": "Retirer des favoris",
+    "added": "Ajouté aux favoris",
+    "removed": "Retiré des favoris",
+    "count": "{count, plural, one {# produit} other {# produits}} en favoris",
+    "clear": "Tout retirer",
+    "moveToCart": "Ajouter au panier",
+    "soldOut": "Épuisé",
+    "emptyTitle": "Aucun favori pour l’instant",
+    "emptyText": "Touchez le cœur sur un bouquet pour le retrouver ici plus tard.",
+    "browse": "Parcourir la boutique"
+  },
+  "styleguide": {
+    "title": "Guide de style",
+    "intro": "Tous les composants de base, avec leurs variantes et leurs états. Page masquée, non indexée.",
+    "sections": {
+      "colors": "Couleurs",
+      "typography": "Typographie",
+      "buttons": "Boutons",
+      "forms": "Formulaires",
+      "badges": "Badges",
+      "cards": "Cartes",
+      "feedback": "Retours visuels",
+      "overlays": "Fenêtres et tiroirs",
+      "navigation": "Navigation et messages",
+      "accordion": "Accordéon",
+      "commerce": "Commerce",
+      "icons": "Icônes"
+    },
+    "labels": {
+      "variants": "Variantes",
+      "sizes": "Tailles",
+      "states": "États",
+      "withIcons": "Avec icônes",
+      "disabled": "Désactivé",
+      "loading": "En cours",
+      "fullWidth": "Pleine largeur",
+      "iconOnly": "Icône seule",
+      "asLink": "Lien stylé en bouton",
+      "solid": "Pleins"
+    },
+    "sample": {
+      "headingDisplay": "Des fleurs qui racontent une histoire",
+      "headingSection": "Bouquets de saison",
+      "headingCard": "Bouquet Jardin d'Été",
+      "body": "Composés chaque matin dans notre atelier avec des fleurs fraîches, nos bouquets sont livrés à la main partout en ville.",
+      "small": "Livraison le jour même pour toute commande avant 14h.",
+      "addToCart": "Ajouter au panier",
+      "orderNow": "Commander",
+      "learnMore": "En savoir plus",
+      "continueShopping": "Continuer mes achats",
+      "remove": "Retirer",
+      "addToWishlist": "Ajouter aux favoris",
+      "viewShop": "Voir la boutique",
+      "nameLabel": "Nom complet",
+      "namePlaceholder": "Ex. Salma Benali",
+      "emailLabel": "E-mail",
+      "emailHint": "Nous vous enverrons la confirmation de commande.",
+      "phoneLabel": "Téléphone",
+      "phoneError": "Veuillez saisir un numéro de téléphone valide.",
+      "zoneLabel": "Quartier de livraison",
+      "zonePlaceholder": "Choisir un quartier",
+      "messageLabel": "Message de la carte",
+      "messagePlaceholder": "Joyeux anniversaire ! Avec tout mon amour…",
+      "messageHint": "200 caractères maximum.",
+      "termsLabel": "J'accepte les conditions de vente",
+      "newsletterLabel": "Recevoir les nouveautés et offres de saison",
+      "sizeLegend": "Taille du bouquet",
+      "sizeClassic": "Classique",
+      "sizeDeluxe": "Deluxe",
+      "sizeGrand": "Grand",
+      "slotLegend": "Créneau de livraison",
+      "slotMorning": "Matin · 9h–12h",
+      "slotAfternoon": "Après-midi · 12h–16h",
+      "slotEvening": "Soir · 16h–20h",
+      "badgeNew": "Nouveau",
+      "badgeBestseller": "Best-seller",
+      "badgeInStock": "En stock",
+      "badgeLowStock": "Plus que 3",
+      "badgeSoldOut": "Épuisé",
+      "badgeSale": "-15 %",
+      "badgeInfo": "Livraison offerte",
+      "cardOutlined": "Carte avec bordure",
+      "cardElevated": "Carte surélevée",
+      "cardFlat": "Carte à plat",
+      "cardInteractive": "Carte cliquable",
+      "cardText": "Une carte simple pour regrouper du contenu.",
+      "imageAlt": "Champ de pavots jaunes en fleurs",
+      "openModal": "Ouvrir la fenêtre",
+      "openDrawer": "Ouvrir le tiroir",
+      "modalTitle": "Message de la carte cadeau",
+      "modalBody": "Écrivez quelques mots, nous les calligraphierons à la main sur une carte accompagnant votre bouquet.",
+      "drawerTitle": "Votre panier",
+      "drawerBody": "Les tiroirs glissent depuis le bord, gardent le focus à l’intérieur et se ferment avec Échap.",
+      "confirm": "Valider",
+      "cancel": "Annuler",
+      "toastSuccess": "Ajouter au panier (succès)",
+      "toastError": "Afficher une erreur",
+      "toastInfo": "Afficher une info",
+      "toastSuccessTitle": "Ajouté au panier",
+      "toastSuccessBody": "Bouquet Jardin d'Été · Deluxe",
+      "toastErrorTitle": "Une erreur est survenue",
+      "toastErrorBody": "Veuillez réessayer dans un instant.",
+      "toastInfoTitle": "Ajouté aux favoris",
+      "faq1Q": "Livrez-vous le jour même ?",
+      "faq1A": "Oui, pour toute commande passée avant 14h, dans tous les quartiers desservis.",
+      "faq2Q": "Puis-je ajouter un message ?",
+      "faq2A": "Bien sûr. Ajoutez un message lors de la commande, il sera écrit à la main sur une carte.",
+      "faq3Q": "Comment payer ?",
+      "faq3A": "Le paiement se fait en espèces à la livraison."
+    }
+  },
+  "about": {
+    "title": "Notre histoire",
+    "metaTitle": "À propos — Fleuriste artisanal à {city}",
+    "description": "Un atelier de fleurs à {city}, des bouquets composés à la main chaque matin.",
+    "story": {
+      "eyebrow": "L’atelier",
+      "title": "Des fleurs fraîches, composées à la main à {city}",
+      "p1": "{name} est né d’une envie simple : offrir à {city} des bouquets qui ressemblent à un jardin plutôt qu’à une vitrine. Chaque matin, nous sélectionnons les plus belles tiges et composons chaque commande à la main.",
+      "p2": "Pas de bouquets préparés à l’avance ni de fleurs qui attendent en chambre froide : ce que vous recevez a été coupé, arrangé et noué le jour même, avec le soin qu’on mettrait pour quelqu’un qu’on aime."
+    },
+    "values": {
+      "eyebrow": "Nos engagements",
+      "title": "Ce qui guide chaque bouquet",
+      "season": {
+        "title": "Des fleurs de saison",
+        "text": "Nous suivons le rythme des saisons pour des fleurs plus belles, plus parfumées et plus durables."
+      },
+      "local": {
+        "title": "Des producteurs proches",
+        "text": "Nous privilégions les cultivateurs de la région pour des tiges plus fraîches et un transport réduit."
+      },
+      "handmade": {
+        "title": "Fait main, toujours",
+        "text": "Chaque composition est unique, montée à la main par nos fleuristes."
+      },
+      "care": {
+        "title": "Le soin du détail",
+        "text": "Emballage soigné, carte écrite à la main et conseils d’entretien glissés avec chaque bouquet."
+      }
+    },
+    "studio": {
+      "eyebrow": "Savoir-faire",
+      "title": "Du marché aux fleurs jusqu’à votre porte",
+      "p1": "Tôt le matin, nous recevons les arrivages et préparons les tiges : nettoyage, recoupe, réhydratation. C’est ce travail invisible qui fait qu’un bouquet tient une semaine au lieu de trois jours.",
+      "p2": "Vient ensuite la composition, puis la livraison à la main par notre équipe, dans un emballage pensé pour protéger les fleurs pendant le trajet."
+    },
+    "cta": {
+      "title": "Passez nous voir à l’atelier",
+      "description": "Nous vous accueillons au {address}, à {city}, pour composer ensemble le bouquet idéal.",
+      "contact": "Nous contacter",
+      "shop": "Voir la boutique"
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "metaTitle": "Contact — Fleuriste à {city}",
+    "description": "Une question, une commande sur-mesure ou un événement à {city} ? Écrivez-nous, nous répondons vite.",
+    "mapTitle": "Nous trouver",
+    "mapLabel": "Plan d’accès à l’atelier",
+    "details": {
+      "address": "Adresse",
+      "directions": "Itinéraire",
+      "phone": "Téléphone",
+      "whatsapp": "Discuter sur WhatsApp",
+      "email": "E-mail",
+      "hours": "Horaires"
+    },
+    "form": {
+      "title": "Envoyez-nous un message",
+      "intro": "Votre message s’ouvrira dans WhatsApp, prêt à être envoyé. Nous répondons généralement dans l’heure.",
+      "topic": "Sujet",
+      "topics": {
+        "order": "Une commande",
+        "event": "Mariage ou événement",
+        "other": "Autre question"
+      },
+      "name": "Votre nom",
+      "phone": "Téléphone (facultatif)",
+      "message": "Message",
+      "messagePlaceholder": "Dites-nous en plus : date, budget, couleurs souhaitées…",
+      "submit": "Envoyer sur WhatsApp",
+      "orEmail": "ou par e-mail :",
+      "sentTitle": "WhatsApp s’est ouvert",
+      "sentText": "Il ne reste plus qu’à appuyer sur « Envoyer » dans WhatsApp.",
+      "whatsappMessage": "Bonjour {shop},\nSujet : {topic}\nNom : {name}\nTéléphone : {phone}\n\n{message}",
+      "errors": {
+        "name": "Indiquez votre nom.",
+        "message": "Votre message est un peu court (10 caractères minimum).",
+        "tooLong": "Votre message est trop long."
+      }
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "metaTitle": "FAQ — Livraison de fleurs à {city}",
+    "description": "Commande, livraison à {city}, paiement et entretien des fleurs : toutes les réponses.",
+    "cta": {
+      "title": "Vous ne trouvez pas la réponse ?",
+      "description": "Écrivez-nous, un fleuriste vous répond rapidement.",
+      "whatsapp": "Poser la question sur WhatsApp",
+      "contact": "Page contact"
+    },
+    "groups": {
+      "order": {
+        "title": "Commander",
+        "items": {
+          "howTo": {
+            "question": "Comment passer commande ?",
+            "answer": "Choisissez un bouquet dans la boutique, sa taille et ses options, puis validez votre panier. Vous pouvez aussi commander directement par WhatsApp depuis chaque fiche produit."
+          },
+          "sameDay": {
+            "question": "Puis-je être livré le jour même ?",
+            "answer": "Oui : toute commande passée avant {cutoff} peut être livrée le jour même à {city}, selon les créneaux encore disponibles."
+          },
+          "custom": {
+            "question": "Faites-vous des bouquets sur-mesure ?",
+            "answer": "Avec plaisir. Contactez-nous avec vos couleurs, votre budget et l’occasion : nous composons un bouquet unique pour vous."
+          },
+          "change": {
+            "question": "Puis-je modifier ou annuler ma commande ?",
+            "answer": "Tant que le bouquet n’est pas encore préparé, oui. Appelez-nous au {phone} ou écrivez-nous sur WhatsApp au plus vite."
+          }
+        }
+      },
+      "delivery": {
+        "title": "Livraison",
+        "items": {
+          "zones": {
+            "question": "Où livrez-vous ?",
+            "answer": "Nous livrons à {city} dans les quartiers suivants : {zones}. Les frais vont de {minFee} à {maxFee} selon le quartier."
+          },
+          "slots": {
+            "question": "Quels sont les créneaux de livraison ?",
+            "answer": "Vous choisissez votre créneau lors de la commande : {slots}. Vous pouvez réserver jusqu’à {days} jours à l’avance."
+          },
+          "absent": {
+            "question": "Que se passe-t-il si le destinataire est absent ?",
+            "answer": "Le livreur appelle le destinataire à son arrivée. S’il est absent, nous convenons avec vous d’une nouvelle livraison ou d’un dépôt chez un voisin."
+          },
+          "abroad": {
+            "question": "Puis-je commander depuis l’étranger ?",
+            "answer": "Bien sûr. Indiquez votre numéro international pour nous joindre, et un numéro local pour le destinataire."
+          }
+        }
+      },
+      "payment": {
+        "title": "Paiement",
+        "items": {
+          "methods": {
+            "question": "Quels moyens de paiement acceptez-vous ?",
+            "answer": "Le paiement se fait en espèces à la livraison. Le paiement en ligne arrivera bientôt."
+          },
+          "when": {
+            "question": "Quand dois-je payer ?",
+            "answer": "Au moment de la livraison, directement au livreur. Aucune avance n’est demandée."
+          }
+        }
+      },
+      "flowers": {
+        "title": "Fleurs et entretien",
+        "items": {
+          "fresh": {
+            "question": "Combien de temps tiennent les fleurs ?",
+            "answer": "Entre 5 et 10 jours selon les variétés, si l’eau est changée régulièrement. Les plantes durent bien plus longtemps."
+          },
+          "care": {
+            "question": "Comment entretenir mon bouquet ?",
+            "answer": "Recoupez les tiges en biseau, changez l’eau tous les deux jours et placez le bouquet loin du soleil direct, des sources de chaleur et des fruits."
+          },
+          "substitution": {
+            "question": "Le bouquet sera-t-il identique à la photo ?",
+            "answer": "Nous respectons le style, les couleurs et la taille. Selon les arrivages, une fleur peut être remplacée par une variété de même valeur."
+          },
+          "card": {
+            "question": "Puis-je ajouter un message ?",
+            "answer": "Oui, la carte message est offerte. Écrivez votre texte lors de la commande, nous le recopions à la main."
+          }
+        }
+      }
+    }
+  },
+  "deliveryPage": {
+    "breadcrumb": "Livraison",
+    "title": "Livraison de fleurs à {city}",
+    "metaTitle": "Livraison de fleurs à {city} — le jour même",
+    "description": "Livraison de fleurs à la main dans tout {city}, le jour même pour toute commande avant {cutoff}.",
+    "promise": {
+      "sameDay": {
+        "title": "Le jour même",
+        "text": "Pour toute commande passée avant {cutoff}."
+      },
+      "ahead": {
+        "title": "À la date de votre choix",
+        "text": "Réservez votre livraison jusqu’à {days} jours à l’avance."
+      },
+      "call": {
+        "title": "Un appel avant de sonner",
+        "text": "Le livreur prévient le destinataire à son arrivée."
+      },
+      "card": {
+        "title": "Carte offerte",
+        "text": "Votre message écrit à la main, glissé dans le bouquet."
+      }
+    },
+    "zones": {
+      "eyebrow": "Zones et tarifs",
+      "title": "Les quartiers que nous livrons à {city}",
+      "description": "Votre quartier n’est pas dans la liste ? Contactez-nous, nous trouverons une solution.",
+      "free": "Livraison offerte dès {amount} d’achat."
+    },
+    "slots": {
+      "eyebrow": "Créneaux",
+      "title": "Choisissez votre créneau",
+      "description": "Vous sélectionnez le jour et le créneau lors de la commande. Les créneaux du jour même se ferment au fil de la journée."
+    },
+    "steps": {
+      "eyebrow": "Comment ça marche",
+      "title": "De votre commande à leur sourire",
+      "order": {
+        "title": "Vous commandez",
+        "text": "En ligne ou sur WhatsApp, en choisissant le jour et le créneau."
+      },
+      "confirm": {
+        "title": "Nous confirmons",
+        "text": "Un appel ou un message pour valider les détails."
+      },
+      "prepare": {
+        "title": "Nous composons",
+        "text": "Votre bouquet est créé à la main le jour de la livraison."
+      },
+      "deliver": {
+        "title": "Nous livrons",
+        "text": "À la main, dans le créneau choisi. Paiement à la livraison."
+      }
+    },
+    "cta": {
+      "title": "Prêt à faire plaisir ?",
+      "description": "Choisissez un bouquet et faites-le livrer aujourd’hui.",
+      "shop": "Voir les bouquets",
+      "faq": "Questions fréquentes"
+    }
+  },
+  "notFound": {
+    "title": "Cette page s’est fanée",
+    "text": "La page que vous cherchez n’existe pas ou a été déplacée. Nos bouquets, eux, sont bien frais.",
+    "home": "Retour à l’accueil",
+    "shop": "Voir la boutique",
+    "suggestions": "Nos coups de cœur"
+  }
+}

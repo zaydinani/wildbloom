@@ -1,0 +1,69 @@
+.root {
+  margin-block-start: var(--space-12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.pages {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.page,
+.step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-inline-size: var(--control-height-md);
+  min-block-size: var(--control-height-md);
+  padding-inline: var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.page:hover,
+a.step:hover {
+  border-color: var(--color-border-strong);
+}
+
+.current {
+  background-color: var(--color-text);
+  color: var(--color-text-inverse);
+}
+
+.current:hover {
+  border-color: transparent;
+}
+
+.disabled {
+  color: var(--color-text-subtle);
+}
+
+.gap {
+  padding-inline: var(--space-1);
+  color: var(--color-text-muted);
+}
+
+.stepLabel {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .stepLabel {
+    display: inline;
+  }
+}

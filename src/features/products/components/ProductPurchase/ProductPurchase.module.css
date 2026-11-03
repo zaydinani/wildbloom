@@ -1,0 +1,83 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--color-secondary-soft);
+  color: var(--color-secondary-hover);
+  font-size: var(--text-sm);
+}
+
+.note svg {
+  flex-shrink: 0;
+}
+
+.buy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.addToCart {
+  flex: 1 1 11rem;
+  order: 2;
+  padding-inline: var(--space-4);
+}
+
+.wishlist {
+  order: 3;
+}
+
+/* Narrow phones: quantity + heart on the first row, full-width button below. */
+@media (max-width: 479px) {
+  .wishlist {
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  .addToCart {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block-start: calc(var(--space-2) * -1);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.total strong {
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: var(--control-height-lg);
+  border: 1px solid var(--color-whatsapp);
+  border-radius: var(--radius-pill);
+  color: var(--color-whatsapp-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.whatsapp:hover {
+  background-color: var(--color-whatsapp-soft);
+}

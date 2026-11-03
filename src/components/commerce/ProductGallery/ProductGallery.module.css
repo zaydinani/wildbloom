@@ -1,0 +1,61 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.main {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-surface-muted);
+}
+
+.mainImage {
+  object-fit: cover;
+  animation: fade var(--duration-slow) var(--ease-out);
+}
+
+.thumbs {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-muted);
+  opacity: 0.7;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.thumb img {
+  object-fit: cover;
+}
+
+.thumb:hover,
+.thumbActive {
+  opacity: 1;
+}
+
+.thumbActive {
+  border-color: var(--color-primary);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

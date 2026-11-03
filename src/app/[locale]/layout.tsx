@@ -1,0 +1,106 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { notFound } from 'next/navigation';
+import { hasLocale, NextIntlClientProvider } from 'next-intl';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { AnnouncementBar, WhatsAppButton } from '@/components/layout';
+import { Footer } from '@/components/layout/Footer';
+import { SkipLink, ToastProvider } from '@/components/ui';
+import { siteConfig } from '@/config/site.config';
+import { CartDrawerContainer } from '@/features/cart/components/CartDrawerContainer';
+import { CartProvider } from '@/features/cart/CartProvider';
+import { SiteHeader } from '@/features/shell/SiteHeader';
+import { WishlistProvider } from '@/features/wishlist/WishlistProvider';
+import { localeDirection } from '@/i18n/locales';
+import { routing } from '@/i18n/routing';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { getHomeContent, getPriceRange } from '@/lib/data';
+import { formatMoney } from '@/lib/format/money';
+import { formatTimeOfDay } from '@/lib/format/time';
+import { floristJsonLd, websiteJsonLd } from '@/lib/seo/jsonLd';
+import { fontVariables } from '@/styles/fonts';
+import '@/styles/tokens.css';
+import '@/styles/globals.css';
+
+interface LocaleLayoutProps {
+  children: ReactNode;
+  params: Promise<{ locale: string }>;
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({ params }: LocaleLayoutProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const city = siteConfig.location.city[locale];
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    applicationName: siteConfig.name,
+    title: {
+      default: t('defaultTitle', { city }),
+      template: t('titleTemplate'),
+    },
+    description: t('defaultDescription', { city }),
+    formatDetection: { telephone: false },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: '#fdfaf6',
+};
+
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  setRequestLocale(locale);
+
+  const t = await getTranslations({ locale });
+  const city = siteConfig.location.city[locale];
+  const [home, priceRange] = await Promise.all([getHomeContent(), getPriceRange()]);
+
+  return (
+    <html lang={locale} dir={localeDirection[locale]} className={fontVariables}>
+      <body>
+        <JsonLd
+          data={[
+            floristJsonLd(locale, {
+              image: home.hero.image.src,
+              priceRange: `${formatMoney(priceRange.min, locale)} – ${formatMoney(priceRange.max, locale)}`,
+            }),
+            websiteJsonLd(locale),
+          ]}
+        />
+        <NextIntlClientProvider>
+          <ToastProvider
+            regionLabel={t('common.notifications')}
+            dismissLabel={t('common.dismissNotification')}
+          >
+            <CartProvider>
+              <WishlistProvider>
+                <SkipLink>{t('common.skipToContent')}</SkipLink>
+                <AnnouncementBar>
+                  {t('announcement.sameDay', {
+                    city,
+                    cutoff: formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale),
+                  })}
+                </AnnouncementBar>
+                <SiteHeader />
+                <main id="main">{children}</main>
+                <Footer />
+                <CartDrawerContainer />
+                <WhatsAppButton
+                  label={t('whatsapp.floatingLabel')}
+                  message={t('whatsapp.defaultMessage', { name: siteConfig.name })}
+                />
+              </WishlistProvider>
+            </CartProvider>
+          </ToastProvider>
+        </NextIntlClientProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,58 @@
+'use client';
+
+import { useTranslations } from 'next-intl';
+import { CartDrawer } from '@/components/commerce';
+import { buttonStyles, Icon } from '@/components/ui';
+import { Link } from '@/i18n/navigation';
+import { useCart } from '../../CartProvider';
+import styles from './CartDrawerContainer.module.css';
+
+/** The site-wide cart drawer, connected to the cart. Mounted once in the layout. */
+export function CartDrawerContainer() {
+  const t = useTranslations('cart');
+  const { lines, itemCount, subtotal, updateQuantity, removeItem, isDrawerOpen, closeDrawer } =
+    useCart();
+
+  return (
+    <CartDrawer
+      open={isDrawerOpen}
+      onClose={closeDrawer}
+      lines={lines}
+      itemCount={itemCount}
+      subtotal={subtotal}
+      onQuantityChange={updateQuantity}
+      onRemove={removeItem}
+      note={t('deliveryNote')}
+      actions={
+        <>
+          <Link
+            href="/checkout"
+            className={buttonStyles({ size: 'lg', fullWidth: true })}
+            onClick={closeDrawer}
+          >
+            {t('checkout')}
+          </Link>
+          <Link
+            href="/cart"
+            className={buttonStyles({ variant: 'outline', fullWidth: true })}
+            onClick={closeDrawer}
+          >
+            {t('viewCart')}
+          </Link>
+        </>
+      }
+      emptyState={
+        <>
+          <span className={styles.emptyIcon}>
+            <Icon name="bag" size="lg" />
+          </span>
+          <p className={styles.emptyTitle}>{t('emptyTitle')}</p>
+          <p className={styles.emptyText}>{t('emptyText')}</p>
+          <Link href="/shop" className={buttonStyles()} onClick={closeDrawer}>
+            {t('startShopping')}
+          </Link>
+        </>
+      }
+    />
+  );
+}

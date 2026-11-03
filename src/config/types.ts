@@ -1,0 +1,83 @@
+import type { Localized } from '@/i18n/locales';
+
+/** Amount in minor units (centimes). 45000 = 450.00 MAD. Avoids float rounding in totals. */
+export type Money = number;
+
+/** "HH:mm", 24-hour clock, in the shop's time zone. */
+export type TimeOfDay = `${number}:${number}`;
+
+export type Weekday = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su';
+
+export interface OpeningHours {
+  days: Weekday[];
+  opens: TimeOfDay;
+  closes: TimeOfDay;
+}
+
+export interface DeliveryZone {
+  /** Stable id stored with orders. Never rename once orders exist. */
+  id: string;
+  name: Localized;
+  fee: Money;
+}
+
+export interface DeliveryTimeSlot {
+  id: string;
+  start: TimeOfDay;
+  end: TimeOfDay;
+}
+
+export interface SiteConfig {
+  name: string;
+  /** Public URL, used for canonical links, sitemap and JSON-LD. */
+  url: string;
+  logo: {
+    /** Wordmark shown next to the icon. */
+    text: string;
+    /** Optional image logo in /public. When set, it replaces the SVG icon. */
+    image: string | null;
+  };
+  contact: {
+    phone: string;
+    email: string;
+    /** International format, digits only (used for wa.me links). */
+    whatsapp: string;
+  };
+  location: {
+    city: Localized;
+    /** Region / province. */
+    region: Localized;
+    country: Localized;
+    /** ISO 3166-1 alpha-2 code. */
+    countryCode: string;
+    streetAddress: string;
+    postalCode: string;
+    geo: { latitude: number; longitude: number };
+    /** Custom map embed URL; null = map centred on `geo`. */
+    mapEmbedUrl: string | null;
+    /** Regex (as a string) for local phone numbers, used to validate the recipient's phone. */
+    localPhonePattern: string;
+  };
+  /** IANA time zone the shop operates in. Delivery cutoffs are computed in this zone. */
+  timeZone: string;
+  hours: OpeningHours[];
+  currency: {
+    /** ISO 4217 code. */
+    code: string;
+  };
+  delivery: {
+    /** Orders placed before this time can be delivered the same day. */
+    sameDayCutoff: TimeOfDay;
+    /** How far ahead customers can pick a delivery date. */
+    maxDaysAhead: number;
+    /** Preparation time: today's slots starting sooner than this are hidden. */
+    leadTimeMinutes: number;
+    /** Weekdays without delivery. */
+    closedDays: Weekday[];
+    /** Subtotal from which delivery is free. `null` disables free delivery. */
+    freeDeliveryThreshold: Money | null;
+    timeSlots: DeliveryTimeSlot[];
+    zones: DeliveryZone[];
+  };
+  social: Partial<Record<'instagram' | 'facebook' | 'tiktok' | 'pinterest', string>>;
+}

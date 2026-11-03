@@ -1,0 +1,136 @@
+import { siteConfig } from '@/config/site.config';
+import type { Weekday } from '@/config/types';
+import type { Locale } from '@/i18n/locales';
+import type { Product } from '@/lib/data/types';
+import { absoluteUrl, localizedUrl } from './urls';
+
+/*
+ * schema.org structured data builders. Everything location-related comes from
+ * site.config, so a shop in another city gets correct local SEO automatically.
+ */
+
+const schemaDay: Record<Weekday, string> = {
+  Mo: 'Monday',
+  Tu: 'Tuesday',
+  We: 'Wednesday',
+  Th: 'Thursday',
+  Fr: 'Friday',
+  Sa: 'Saturday',
+  Su: 'Sunday',
+};
+
+const toMajor = (amount: number) => (amount / 100).toFixed(2);
+
+/** The shop as a Florist (a LocalBusiness subtype). */
+export function floristJsonLd(locale: Locale, options: { image: string; priceRange?: string }) {
+  const { location, contact, hours, social, delivery } = siteConfig;
+  const city = location.city[locale];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Florist',
+    '@id': absoluteUrl('/#florist'),
+    name: siteConfig.name,
+    url: localizedUrl('/', locale),
+    image: options.image,
+    logo: absoluteUrl('/icon.svg'),
+    telephone: contact.phone.replace(/\s/g, ''),
+    email: contact.email,
+    priceRange: options.priceRange,
+    currenciesAccepted: siteConfig.currency.code,
+    paymentAccepted: 'Cash',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: location.streetAddress,
+      addressLocality: city,
+      addressRegion: location.region[locale],
+      postalCode: location.postalCode,
+      addressCountry: location.countryCode,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: location.geo.latitude,
+      longitude: location.geo.longitude,
+    },
+    hasMap: `https://www.google.com/maps?q=${location.geo.latitude},${location.geo.longitude}`,
+    openingHoursSpecification: hours.map((slot) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: slot.days.map((day) => schemaDay[day]),
+      opens: slot.opens,
+      closes: slot.closes,
+    })),
+    areaServed: [
+      { '@type': 'City', name: city },
+      ...delivery.zones.map((zone) => ({
+        '@type': 'Place',
+        name: `${zone.name[locale]}, ${city}`,
+      })),
+    ],
+    sameAs: Object.values(social).filter(Boolean),
+  };
+}
+
+export function websiteJsonLd(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': absoluteUrl('/#website'),
+    name: siteConfig.name,
+    url: localizedUrl('/', locale),
+    inLanguage: locale,
+    publisher: { '@id': absoluteUrl('/#florist') },
+  };
+}
+
+export function productJsonLd(product: Product, locale: Locale) {
+  const prices = product.variants.map((variant) => variant.price);
+  const url = localizedUrl({ pathname: '/shop/[slug]', params: { slug: product.slug } }, locale);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${url}#product`,
+    name: product.name[locale],
+    description: product.description[locale],
+    image: product.images.map((image) => image.src),
+    sku: product.id,
+    brand: { '@type': 'Brand', name: siteConfig.name },
+    offers: {
+      '@type': 'AggregateOffer',
+      url,
+      priceCurrency: siteConfig.currency.code,
+      lowPrice: toMajor(Math.min(...prices)),
+      highPrice: toMajor(Math.max(...prices)),
+      offerCount: product.variants.length,
+      availability: product.inStock
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+      seller: { '@id': absoluteUrl('/#florist') },
+      areaServed: { '@type': 'City', name: siteConfig.location.city[locale] },
+    },
+  };
+}
+
+/** BreadcrumbList from the same items the visible breadcrumb uses (relative hrefs are fine). */
+export function breadcrumbJsonLd(items: { label: string; href?: string }[], currentUrl?: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.label,
+      item: item.href ? absoluteUrl(item.href) : currentUrl,
+    })),
+  };
+}
+
+export function faqJsonLd(questions: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: questions.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}

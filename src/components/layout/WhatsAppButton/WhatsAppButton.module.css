@@ -1,0 +1,38 @@
+.root {
+  position: fixed;
+  inset-block-end: var(--space-4);
+  inset-inline-end: var(--space-4);
+  z-index: var(--z-floating);
+  display: grid;
+  place-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border-radius: 50%;
+  background-color: var(--color-whatsapp);
+  color: var(--color-on-whatsapp);
+  box-shadow: var(--shadow-lg);
+  transition:
+    transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
+}
+
+.root:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.root:focus-visible {
+  outline-offset: 4px;
+}
+
+.icon {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  stroke-width: 1.75;
+}
+
+@media (min-width: 640px) {
+  .root {
+    inset-block-end: var(--space-6);
+    inset-inline-end: var(--space-6);
+  }
+}

@@ -1,0 +1,29 @@
+.root {
+  --rail-item: 15rem;
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--rail-item);
+  gap: var(--space-4);
+  margin: 0;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0 var(--gutter) var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.sm {
+  --rail-item: 11rem;
+}
+
+.md {
+  --rail-item: 15rem;
+}
+
+.item {
+  scroll-snap-align: start;
+}

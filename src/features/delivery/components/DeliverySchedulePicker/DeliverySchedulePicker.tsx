@@ -1,0 +1,112 @@
+'use client';
+
+import { useId } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { Icon, RadioGroup } from '@/components/ui';
+import { siteConfig } from '@/config/site.config';
+import { intlLocale } from '@/i18n/locales';
+import { formatTimeOfDay } from '@/lib/format/time';
+import { cn } from '@/lib/utils/cn';
+import {
+  formatDayParts,
+  formatDeliveryDate,
+  getDeliveryDays,
+  getSlotsFor,
+  isSameDayOpen,
+  type ShopClock,
+} from '../../schedule';
+import styles from './DeliverySchedulePicker.module.css';
+
+export interface DeliverySchedulePickerProps {
+  clock: ShopClock;
+  date: string;
+  slotId: string;
+  onDateChange: (date: string) => void;
+  onSlotChange: (slotId: string) => void;
+  dateError?: string;
+  slotError?: string;
+}
+
+/** Delivery day chips (today → maxDaysAhead) and the time slots of the chosen day. */
+export function DeliverySchedulePicker({
+  clock,
+  date,
+  slotId,
+  onDateChange,
+  onSlotChange,
+  dateError,
+  slotError,
+}: DeliverySchedulePickerProps) {
+  const locale = useLocale();
+  const t = useTranslations('checkout.schedule');
+  const groupName = useId();
+  const days = getDeliveryDays(clock);
+  const slots = date ? getSlotsFor(date, clock) : [];
+  const cutoff = formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale);
+
+  return (
+    <div className={styles.root}>
+      <fieldset className={styles.fieldset} aria-describedby={`${groupName}-hint`}>
+        <legend className={styles.legend}>
+          {t('dateLegend')}
+          <span className={styles.required} aria-hidden="true">
+            *
+          </span>
+        </legend>
+        <p id={`${groupName}-hint`} className={styles.hint}>
+          <Icon name="clock" size="sm" />
+          {isSameDayOpen(clock) ? t('sameDayOpen', { cutoff }) : t('sameDayClosed', { cutoff })}
+        </p>
+        <ul className={styles.days}>
+          {days.map((day, index) => {
+            const { weekday, dayMonth } = formatDayParts(day.date, intlLocale[locale]);
+            const label = index === 0 ? t('today') : index === 1 ? t('tomorrow') : weekday;
+            return (
+              <li key={day.date}>
+                <label
+                  className={cn(
+                    styles.day,
+                    date === day.date && styles.dayChecked,
+                    !day.available && styles.dayDisabled,
+                  )}
+                >
+                  <input
+                    type="radio"
+                    name={groupName}
+                    value={day.date}
+                    checked={date === day.date}
+                    disabled={!day.available}
+                    onChange={() => onDateChange(day.date)}
+                    className={styles.dayInput}
+                    aria-label={formatDeliveryDate(day.date, intlLocale[locale])}
+                  />
+                  <span className={styles.dayName}>{label}</span>
+                  <span className={styles.dayNumber}>{dayMonth}</span>
+                </label>
+              </li>
+            );
+          })}
+        </ul>
+        {dateError && <p className={styles.error}>{dateError}</p>}
+      </fieldset>
+
+      {date && (
+        <RadioGroup
+          legend={t('slotLegend', { date: formatDeliveryDate(date, intlLocale[locale]) })}
+          required
+          variant="card"
+          orientation="horizontal"
+          value={slotId}
+          onValueChange={onSlotChange}
+          error={slotError}
+          options={slots.map((slot) => ({
+            value: slot.id,
+            label: `${formatTimeOfDay(slot.start, locale)} – ${formatTimeOfDay(slot.end, locale)}`,
+            description: slot.available ? undefined : t('slotPassed'),
+            disabled: !slot.available,
+          }))}
+        />
+      )}
+    </div>
+  );
+}
