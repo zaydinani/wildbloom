@@ -1,0 +1,16 @@
+@use 'abstracts' as *;
+
+.customerFieldsGrid {
+  display: grid;
+  gap: space(5);
+}
+
+@include mq(sm) {
+  .customerFieldsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .customerFieldsWide {
+    grid-column: 1 / -1;
+  }
+}

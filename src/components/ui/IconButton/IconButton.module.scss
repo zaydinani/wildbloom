@@ -1,0 +1,70 @@
+@use 'abstracts' as *;
+
+.iconButton {
+  position: relative;
+  text-decoration: none;
+  @include inline-flex-center;
+  flex-shrink: 0;
+  padding: 0;
+  border: token(border-thin) solid transparent;
+  border-radius: radius(circle);
+  background-color: transparent;
+  color: color(text);
+  cursor: pointer;
+  transition:
+    background-color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out),
+    color token(duration-fast) token(ease-out);
+}
+
+.iconButton:focus-visible {
+  outline: none;
+  box-shadow: shadow(focus);
+}
+
+.iconButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.iconButtonSizeSm {
+  inline-size: token(control-height-sm);
+  block-size: token(control-height-sm);
+}
+
+.iconButtonSizeMd {
+  inline-size: token(control-height-md);
+  block-size: token(control-height-md);
+}
+
+.iconButtonSizeLg {
+  inline-size: token(control-height-lg);
+  block-size: token(control-height-lg);
+}
+
+@include on-hover {
+  .iconButtonVariantGhost:hover:not(:disabled) {
+    background-color: color(surface-muted);
+  }
+}
+
+.iconButtonVariantOutline {
+  border-color: color(border);
+}
+
+@include on-hover {
+  .iconButtonVariantOutline:hover:not(:disabled) {
+    border-color: color(text);
+  }
+}
+
+.iconButtonVariantSolid {
+  background-color: color(surface);
+  box-shadow: shadow(sm);
+}
+
+@include on-hover {
+  .iconButtonVariantSolid:hover:not(:disabled) {
+    color: color(primary);
+  }
+}

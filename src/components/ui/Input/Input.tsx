@@ -1,9 +1,15 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Field, fieldDescriptionIds } from '../Field';
-import control from '../Field/control.module.css';
+import control from '../Field/control.module.scss';
 import { Icon, type IconName } from '../Icon';
-import styles from './Input.module.css';
+import styles from './Input.module.scss';
+
+const sizeClass = {
+  sm: control.fieldControlSizeSm,
+  md: control.fieldControlSizeMd,
+  lg: control.fieldControlSizeLg,
+};
 
 export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
   label?: ReactNode;
@@ -41,14 +47,14 @@ export function Input({
       required={required}
       className={className}
     >
-      <div className={styles.wrapper}>
-        {iconStart && <Icon name={iconStart} size="sm" className={styles.icon} />}
+      <div className={styles.inputField}>
+        {iconStart && <Icon name={iconStart} size="sm" className={styles.inputIcon} />}
         <input
           id={inputId}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(control.control, control[size], iconStart && styles.withIcon)}
+          className={cn(control.fieldControl, sizeClass[size], iconStart && styles.inputHasIcon)}
           {...rest}
         />
       </div>

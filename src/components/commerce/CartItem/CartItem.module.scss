@@ -1,0 +1,86 @@
+@use 'abstracts' as *;
+
+.cartItem {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: space(4);
+  align-items: start;
+}
+
+.cartItemThumb {
+  position: relative;
+  inline-size: rem(80);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+}
+
+.cartItemThumb img {
+  object-fit: cover;
+}
+
+.cartItemVariantFull .cartItemThumb {
+  inline-size: rem(120);
+}
+
+.cartItemInfo {
+  @include flex-column;
+  gap: space(1);
+  min-inline-size: 0;
+}
+
+.cartItemName {
+  @include text(lg, $leading: snug);
+}
+
+.cartItemVariantFull .cartItemName {
+  @include text(xl);
+}
+
+.cartItemLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+@include on-hover {
+  .cartItemLink:hover {
+    text-decoration: underline;
+    text-underline-offset: token(underline-offset-sm);
+  }
+}
+
+.cartItemDetails {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include text(xs);
+  color: color(text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cartItemVariantFull .cartItemDetails {
+  @include text(sm);
+}
+
+.cartItemControls {
+  @include flex-row-center;
+  gap: space(2);
+  margin-block-start: space(2);
+}
+
+.cartItemRemove {
+  color: color(text-muted);
+}
+
+@include on-hover {
+  .cartItemRemove:hover {
+    color: color(danger);
+  }
+}
+
+.cartItemTotal {
+  font-weight: token(weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

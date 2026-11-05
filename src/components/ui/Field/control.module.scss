@@ -1,0 +1,60 @@
+@use 'abstracts' as *;
+
+/* Shared look for text-like controls (Input, Textarea, Select). */
+.fieldControl {
+  inline-size: 100%;
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(sm);
+  background-color: color(surface);
+  color: color(text);
+  @include text(md);
+  transition:
+    border-color token(duration-fast) token(ease-out),
+    box-shadow token(duration-fast) token(ease-out);
+}
+
+.fieldControl::placeholder {
+  color: color(text-subtle);
+}
+
+@include on-hover {
+  .fieldControl:hover:not(:disabled) {
+    border-color: color(text-muted);
+  }
+}
+
+.fieldControl:focus-visible {
+  outline: none;
+  border-color: color(primary);
+  box-shadow: shadow(focus);
+}
+
+.fieldControl:disabled {
+  cursor: not-allowed;
+  background-color: color(surface-muted);
+  color: color(text-muted);
+}
+
+.fieldControl[aria-invalid='true'] {
+  border-color: color(danger);
+}
+
+.fieldControl[aria-invalid='true']:focus-visible {
+  box-shadow: 0 0 0 token(ring-width) color-mix(in srgb, color(danger) 25%, transparent);
+}
+
+.fieldControlSizeSm {
+  min-block-size: token(control-height-sm);
+  padding-inline: space(3);
+  @include text(sm);
+}
+
+.fieldControlSizeMd {
+  min-block-size: token(control-height-md);
+  padding-inline: space(4);
+}
+
+.fieldControlSizeLg {
+  min-block-size: token(control-height-lg);
+  padding-inline: space(4);
+}

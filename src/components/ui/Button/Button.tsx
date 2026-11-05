@@ -2,7 +2,21 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Icon, type IconName } from '../Icon';
 import { Spinner } from '../Spinner';
-import styles from './Button.module.css';
+import styles from './Button.module.scss';
+
+const variantClass = {
+  primary: styles.buttonVariantPrimary,
+  secondary: styles.buttonVariantSecondary,
+  outline: styles.buttonVariantOutline,
+  ghost: styles.buttonVariantGhost,
+  link: styles.buttonVariantLink,
+};
+
+const sizeClass = {
+  sm: styles.buttonSizeSm,
+  md: styles.buttonSizeMd,
+  lg: styles.buttonSizeLg,
+};
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -24,7 +38,13 @@ export function buttonStyles({
   fullWidth = false,
   className,
 }: ButtonStyleOptions = {}): string {
-  return cn(styles.root, styles[variant], styles[size], fullWidth && styles.fullWidth, className);
+  return cn(
+    styles.button,
+    variantClass[variant],
+    sizeClass[size],
+    fullWidth && styles.buttonIsFullWidth,
+    className,
+  );
 }
 
 export interface ButtonProps
@@ -64,7 +84,7 @@ export function Button({
       {...rest}
     >
       {loading ? <Spinner size="sm" /> : iconStart && <Icon name={iconStart} size={iconSize} />}
-      <span className={styles.label}>{children}</span>
+      <span className={styles.buttonLabel}>{children}</span>
       {iconEnd && !loading && <Icon name={iconEnd} size={iconSize} />}
     </button>
   );

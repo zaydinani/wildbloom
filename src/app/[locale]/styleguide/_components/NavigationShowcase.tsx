@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Breadcrumbs, Pagination, Stepper } from '@/components/ui';
-import styles from './Styleguide.module.css';
+import styles from './Styleguide.module.scss';
 import { Row, Section } from './StyleguideSection';
 
 /** Breadcrumbs, Pagination, Stepper and Alert examples. */
@@ -50,7 +50,7 @@ export function NavigationShowcase() {
         />
       </Row>
       <Row label="Alert">
-        <div className={styles.alertStack}>
+        <div className={styles.styleguideAlertStack}>
           <Alert variant="info" title={t('sample.toastInfoTitle')} />
           <Alert variant="success" title={t('sample.toastSuccessTitle')}>
             {t('sample.toastSuccessBody')}

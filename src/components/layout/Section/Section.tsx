@@ -1,7 +1,25 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Container, type ContainerProps } from '../Container';
-import styles from './Section.module.css';
+import styles from './Section.module.scss';
+
+const spacingClass = {
+  none: styles.sectionSpacingNone,
+  sm: styles.sectionSpacingSm,
+  md: styles.sectionSpacingMd,
+  lg: styles.sectionSpacingLg,
+};
+
+const toneClass = {
+  default: styles.sectionToneDefault,
+  muted: styles.sectionToneMuted,
+  soft: styles.sectionToneSoft,
+};
+
+const alignClass = {
+  start: undefined,
+  center: styles.sectionAlignCenter,
+};
 
 export interface SectionProps {
   children?: ReactNode;
@@ -45,21 +63,21 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title ? titleId : undefined}
-      className={cn(styles.root, styles[`spacing-${spacing}`], styles[tone], className)}
+      className={cn(spacingClass[spacing], toneClass[tone], className)}
     >
       <Container size={containerSize}>
         {hasHeader && (
-          <header className={cn(styles.header, styles[align])}>
-            <div className={styles.heading}>
-              {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
+          <header className={cn(styles.sectionHeader, alignClass[align])}>
+            <div className={styles.sectionHeading}>
+              {eyebrow && <p className={styles.sectionEyebrow}>{eyebrow}</p>}
               {title && (
-                <Heading id={titleId} className={styles.title}>
+                <Heading id={titleId} className={styles.sectionTitle}>
                   {title}
                 </Heading>
               )}
-              {description && <p className={styles.description}>{description}</p>}
+              {description && <p className={styles.sectionDescription}>{description}</p>}
             </div>
-            {action && <div className={styles.action}>{action}</div>}
+            {action && <div className={styles.sectionAction}>{action}</div>}
           </header>
         )}
         {children}

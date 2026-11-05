@@ -1,0 +1,101 @@
+@use 'abstracts' as *;
+
+.stepperList {
+  @include flex-row-center;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepperStep {
+  @include flex-row-center;
+  gap: space(2);
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Connector line between steps. */
+.stepperStep:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  block-size: token(pixel);
+  min-inline-size: space(3);
+  background-color: color(border-strong);
+}
+
+.stepperStep:last-child {
+  flex: 0 1 auto;
+}
+
+.stepperIsDone:not(:last-child)::after {
+  background-color: color(primary);
+}
+
+.stepperButton {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: radius(pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+@include on-hover {
+  button.stepperButton:hover .stepperLabel {
+    text-decoration: underline;
+    text-underline-offset: token(underline-offset-sm);
+  }
+}
+
+.stepperMarker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: rem(28);
+  block-size: rem(28);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(circle);
+  @include text(xs, $weight: semibold);
+  color: color(text-muted);
+}
+
+.stepperIsCurrent .stepperMarker {
+  border-color: color(primary);
+  background-color: color(primary);
+  color: color(on-primary);
+}
+
+.stepperIsDone .stepperMarker {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.stepperLabel {
+  overflow: hidden;
+  @include text(sm, $weight: medium);
+  color: color(text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepperIsCurrent .stepperLabel {
+  color: color(text);
+}
+
+/* Phones: only the current step keeps its label. */
+@include mq-down(xs) {
+  .stepperIsUpcoming .stepperLabel,
+  .stepperIsDone .stepperLabel {
+    position: absolute;
+    inline-size: token(pixel);
+    block-size: token(pixel);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

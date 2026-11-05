@@ -1,6 +1,11 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './Radio.module.css';
+import styles from './Radio.module.scss';
+
+const variantClass = {
+  default: undefined,
+  card: styles.radioVariantCard,
+};
 
 export type RadioVariant = 'default' | 'card';
 
@@ -26,11 +31,11 @@ export function Radio({
   const inputId = id ?? autoId;
 
   return (
-    <label htmlFor={inputId} className={cn(styles.root, styles[variant], className)}>
-      <input id={inputId} type="radio" className={styles.input} {...rest} />
-      <span className={styles.text}>
-        <span className={styles.label}>{label}</span>
-        {description && <span className={styles.description}>{description}</span>}
+    <label htmlFor={inputId} className={cn(styles.radio, variantClass[variant], className)}>
+      <input id={inputId} type="radio" className={styles.radioInput} {...rest} />
+      <span className={styles.radioText}>
+        <span className={styles.radioLabel}>{label}</span>
+        {description && <span className={styles.radioDescription}>{description}</span>}
       </span>
     </label>
   );

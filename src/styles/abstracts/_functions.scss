@@ -1,0 +1,33 @@
+@use 'sass:math';
+@use 'variables' as *;
+
+// Thin readers over tokens.css, so a rebrand only ever touches that one file.
+
+@function token($name) {
+  @return var(--#{$name});
+}
+
+@function color($name) {
+  @return var(--color-#{$name});
+}
+
+@function space($step) {
+  @return var(--space-#{$step});
+}
+
+@function radius($name) {
+  @return var(--radius-#{$name});
+}
+
+@function shadow($name) {
+  @return var(--shadow-#{$name});
+}
+
+@function z($layer) {
+  @return var(--z-#{$layer});
+}
+
+// One-off component dimensions, written in design pixels: rem(40) → 2.5rem.
+@function rem($pixels) {
+  @return math.div($pixels, $rem-base) * 1rem;
+}

@@ -1,0 +1,116 @@
+@use 'abstracts' as *;
+@use 'StyleguideFoundations';
+
+/* Cards */
+.styleguideCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(224), 1fr));
+  gap: space(6);
+}
+
+.styleguideCardTitle {
+  @include text(xl);
+  margin-block-end: space(2);
+}
+
+.styleguideCardText {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.styleguideCardMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: color(surface-muted);
+}
+
+.styleguideCardMedia img {
+  object-fit: cover;
+}
+
+.styleguideCardBody {
+  padding: space(4) space(5) space(5);
+}
+
+.styleguideCardLink {
+  text-decoration: none;
+}
+
+/* Stretch the link over the whole card so it's all clickable. */
+.styleguideCardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Feedback */
+.styleguideSkeletonDemo {
+  @include flex-column;
+  gap: space(4);
+  inline-size: min(100%, rem(352));
+}
+
+.styleguideSkeletonRow {
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+}
+
+/* Icons */
+.styleguideIconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(112), 1fr));
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.styleguideIconCell {
+  @include flex-column;
+  align-items: center;
+  gap: space(2);
+  padding: space(4) space(2);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(md);
+  background-color: color(surface);
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.styleguideIconCell svg {
+  color: color(text);
+}
+
+/* Navigation & commerce showcases */
+.styleguideAlertStack {
+  display: grid;
+  gap: space(3);
+  inline-size: 100%;
+}
+
+.styleguideFullRow {
+  inline-size: 100%;
+}
+
+.styleguideDarkTile {
+  display: grid;
+  place-items: center;
+  inline-size: rem(80);
+  block-size: rem(80);
+  border-radius: radius(md);
+  background-color: color(surface-sunken);
+}
+
+.styleguideCartDemo {
+  display: grid;
+  gap: space(8);
+  max-inline-size: rem(640);
+}
+
+.styleguideOrderDemo {
+  inline-size: min(100%, rem(384));
+  padding: space(5);
+  border-radius: radius(lg);
+  background-color: color(surface-muted);
+}

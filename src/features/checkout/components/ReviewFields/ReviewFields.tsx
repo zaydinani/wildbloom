@@ -11,7 +11,7 @@ import { formatTimeOfDay } from '@/lib/format/time';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import { paymentProviders } from '../../payments';
 import type { FieldErrors } from '../../schema';
-import styles from './ReviewFields.module.css';
+import styles from './ReviewFields.module.scss';
 
 export interface ReviewFieldsProps {
   form: CheckoutForm;
@@ -34,14 +34,14 @@ function Block({
   children: ReactNode;
 }) {
   return (
-    <section className={styles.block}>
-      <div className={styles.blockHeader}>
-        <h3 className={styles.blockTitle}>{title}</h3>
+    <section className={styles.reviewFieldsBlock}>
+      <div className={styles.reviewFieldsBlockHeader}>
+        <h3 className={styles.reviewFieldsBlockTitle}>{title}</h3>
         <Button variant="link" size="sm" onClick={onEdit} aria-label={editAriaLabel}>
           {editLabel}
         </Button>
       </div>
-      <div className={styles.blockBody}>{children}</div>
+      <div className={styles.reviewFieldsBlockBody}>{children}</div>
     </section>
   );
 }
@@ -59,7 +59,7 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
 
   return (
     <>
-      <div className={styles.blocks}>
+      <div className={styles.reviewFieldsBlocks}>
         <Block
           title={t('steps.customer')}
           editLabel={t('edit')}
@@ -78,7 +78,7 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
           onEdit={() => onEdit(1)}
         >
           {delivery.date && slot && (
-            <p className={styles.strong}>
+            <p className={styles.reviewFieldsStrong}>
               {formatDeliveryDate(delivery.date, intlLocale[locale])},{' '}
               {formatTimeOfDay(slot.start, locale)} – {formatTimeOfDay(slot.end, locale)}
             </p>
@@ -87,7 +87,9 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
             {delivery.address}
             {zone && ` — ${zone.name[locale]}`}
           </p>
-          {delivery.instructions && <p className={styles.muted}>{delivery.instructions}</p>}
+          {delivery.instructions && (
+            <p className={styles.reviewFieldsMuted}>{delivery.instructions}</p>
+          )}
           <p>{t('review.recipientLine', { name: recipientName, phone: recipientPhone })}</p>
         </Block>
 
@@ -98,11 +100,11 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
           onEdit={() => onEdit(1)}
         >
           {delivery.giftMessage ? (
-            <blockquote className={styles.message}>{delivery.giftMessage}</blockquote>
+            <blockquote className={styles.reviewFieldsMessage}>{delivery.giftMessage}</blockquote>
           ) : (
-            <p className={styles.muted}>{t('review.noMessage')}</p>
+            <p className={styles.reviewFieldsMuted}>{t('review.noMessage')}</p>
           )}
-          <p className={styles.muted}>
+          <p className={styles.reviewFieldsMuted}>
             {delivery.anonymous
               ? t('review.anonymous')
               : t('review.signed', { name: customer.fullName })}

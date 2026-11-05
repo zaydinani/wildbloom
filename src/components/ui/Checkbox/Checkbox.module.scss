@@ -1,0 +1,99 @@
+@use 'abstracts' as *;
+
+.checkbox {
+  @include flex-column;
+  gap: space(1);
+}
+
+.checkboxRow {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: space(3);
+  cursor: pointer;
+}
+
+.checkboxRow:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.checkboxControl {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: rem(20);
+  block-size: rem(20);
+  margin-block-start: rem(1.6);
+}
+
+.checkboxInput {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: token(border-regular) solid color(border-strong);
+  border-radius: radius(xs);
+  background-color: color(surface);
+  cursor: inherit;
+  transition:
+    background-color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .checkboxInput:hover:not(:disabled) {
+    border-color: color(text-muted);
+  }
+}
+
+.checkboxInput:checked {
+  border-color: color(primary);
+  background-color: color(primary);
+}
+
+.checkboxInput:focus-visible {
+  outline: none;
+  box-shadow: shadow(focus);
+}
+
+.checkboxInput[aria-invalid='true'] {
+  border-color: color(danger);
+}
+
+.checkboxCheck {
+  position: relative;
+  color: color(on-primary);
+  stroke-width: 2.25;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition:
+    opacity token(duration-fast) token(ease-out),
+    transform token(duration-fast) token(ease-out);
+}
+
+.checkboxInput:checked + .checkboxCheck {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkboxLabel {
+  @include text(sm, $leading: snug);
+  padding-block-start: rem(1.6);
+}
+
+.checkboxHint,
+.checkboxError {
+  padding-inline-start: calc(space(5) + space(3));
+  @include text(xs);
+}
+
+.checkboxHint {
+  color: color(text-muted);
+}
+
+.checkboxError {
+  font-weight: token(weight-medium);
+  color: color(danger);
+}

@@ -1,0 +1,132 @@
+@use 'abstracts' as *;
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: z(sticky);
+  border-block-end: token(border-thin) solid color(border);
+  background-color: color-mix(in srgb, color(bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(token(blur-lg));
+}
+
+.headerBar {
+  @include flex-row-center;
+  justify-content: space-between;
+  gap: space(4);
+  block-size: token(header-height);
+}
+
+.headerStart {
+  @include flex-row-center;
+  gap: space(1);
+}
+
+.headerMenuButton {
+  margin-inline-start: calc(space(2) * -1);
+}
+
+.headerNav {
+  display: none;
+}
+
+.headerNavList {
+  @include flex-row-center;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headerNavLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: rem(40);
+  padding-inline: space(3);
+  color: color(text);
+  @include text(sm, $weight: medium);
+  text-decoration: none;
+  border-radius: radius(xs);
+}
+
+.headerNavLink::after {
+  content: '';
+  position: absolute;
+  inset-inline: space(3);
+  inset-block-end: rem(6.4);
+  block-size: token(pixel);
+  background-color: currentColor;
+  transform: scaleX(0);
+  transition: transform token(duration-normal) token(ease-out);
+}
+
+.headerNavLinkIsActive::after {
+  transform: scaleX(1);
+}
+
+@include on-hover {
+  .headerNavLink:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.headerNavLinkIsActive {
+  color: color(primary);
+}
+
+.headerActions {
+  @include flex-row-center;
+  gap: space(1);
+  margin-inline-end: calc(space(2) * -1);
+}
+
+.headerDesktopOnly {
+  display: none;
+}
+
+.headerCount {
+  position: absolute;
+  inset-block-start: rem(3.2);
+  inset-inline-end: rem(1.6);
+  display: grid;
+  place-items: center;
+  min-inline-size: rem(18.4);
+  block-size: rem(18.4);
+  padding-inline: space(1);
+  border-radius: radius(pill);
+  background-color: color(primary);
+  color: color(on-primary);
+  @include text(2xs, $weight: semibold, $leading: none);
+}
+
+.headerMobileList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headerMobileLink {
+  @include flex-row-center;
+  justify-content: space-between;
+  padding-block: space(4);
+  border-block-end: token(border-thin) solid color(border);
+  color: color(text);
+  font-family: token(font-display);
+  @include text(2xl);
+  text-decoration: none;
+}
+
+.headerMobileLink svg {
+  color: color(text-muted);
+}
+
+@include mq(xl) {
+  .headerMenuButton {
+    display: none;
+  }
+
+  .headerNav,
+  .headerDesktopOnly {
+    display: block;
+  }
+}

@@ -1,7 +1,13 @@
 import type { SVGAttributes } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { directionalIcons, icons, type IconName } from './icons';
-import styles from './Icon.module.css';
+import styles from './Icon.module.scss';
+
+const sizeClass = {
+  sm: styles.iconSizeSm,
+  md: styles.iconSizeMd,
+  lg: styles.iconSizeLg,
+};
 
 export type IconSize = 'sm' | 'md' | 'lg';
 
@@ -26,8 +32,8 @@ export function Icon({ name, size = 'md', label, className, ...rest }: IconProps
       strokeLinejoin="round"
       className={cn(
         styles.icon,
-        styles[size],
-        directionalIcons.has(name) && styles.directional,
+        sizeClass[size],
+        directionalIcons.has(name) && styles.iconIsDirectional,
         className,
       )}
       role={label ? 'img' : undefined}

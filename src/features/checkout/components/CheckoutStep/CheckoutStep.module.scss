@@ -1,0 +1,48 @@
+@use 'abstracts' as *;
+
+.checkoutStep {
+  @include flex-column;
+  gap: space(6);
+}
+
+.checkoutStepHeader {
+  @include flex-column;
+  gap: space(2);
+}
+
+.checkoutStepTitle {
+  @include text(3xl);
+}
+
+.checkoutStepTitle:focus {
+  outline: none;
+}
+
+.checkoutStepDescription {
+  color: color(text-muted);
+}
+
+.checkoutStepBody {
+  @include flex-column;
+  gap: space(5);
+}
+
+.checkoutStepNav {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(3);
+  padding-block-start: space(5);
+  border-block-start: token(border-thin) solid color(border);
+}
+
+.checkoutStepSubmit {
+  margin-inline-start: auto;
+}
+
+@include mq-down(2xs) {
+  .checkoutStepSubmit {
+    inline-size: 100%;
+  }
+}

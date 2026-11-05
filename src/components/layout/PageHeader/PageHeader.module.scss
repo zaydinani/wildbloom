@@ -1,0 +1,31 @@
+@use 'abstracts' as *;
+
+.pageHeader {
+  padding-block: space(8) space(6);
+}
+
+.pageHeaderLayout {
+  @include flex-column;
+  gap: space(4);
+}
+
+.pageHeaderAlignCenter .pageHeaderLayout {
+  align-items: center;
+  text-align: center;
+}
+
+.pageHeaderTitle {
+  @include text(4xl);
+}
+
+.pageHeaderDescription {
+  max-inline-size: rem(640);
+  color: color(text-muted);
+  @include text(lg);
+}
+
+@include mq(md) {
+  .pageHeader {
+    padding-block: space(10) space(8);
+  }
+}

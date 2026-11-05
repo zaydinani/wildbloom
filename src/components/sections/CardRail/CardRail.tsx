@@ -1,6 +1,11 @@
 import { Children, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './CardRail.module.css';
+import styles from './CardRail.module.scss';
+
+const itemSizeClass = {
+  sm: styles.cardRailSizeSm,
+  md: styles.cardRailSizeMd,
+};
 
 export interface CardRailProps {
   /** Cards; each child becomes one snap item. */
@@ -15,9 +20,9 @@ export interface CardRailProps {
 /** Horizontally scrolling row of cards with scroll-snap, bleeding into the page gutter. */
 export function CardRail({ children, label, itemSize = 'md', className }: CardRailProps) {
   return (
-    <ul className={cn(styles.root, styles[itemSize], className)} aria-label={label}>
+    <ul className={cn(styles.cardRail, itemSizeClass[itemSize], className)} aria-label={label}>
       {Children.map(children, (child) => (
-        <li className={styles.item}>{child}</li>
+        <li className={styles.cardRailItem}>{child}</li>
       ))}
     </ul>
   );

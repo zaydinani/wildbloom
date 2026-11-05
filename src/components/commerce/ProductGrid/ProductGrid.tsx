@@ -2,7 +2,12 @@ import type { ReactNode } from 'react';
 import type { Product } from '@/lib/data/types';
 import { cn } from '@/lib/utils/cn';
 import { ProductCard } from '../ProductCard';
-import styles from './ProductGrid.module.css';
+import styles from './ProductGrid.module.scss';
+
+const columnsClass = {
+  3: undefined,
+  4: styles.productGridColumns4,
+};
 
 export interface ProductGridProps {
   products: Product[];
@@ -29,7 +34,7 @@ export function ProductGrid({
   className,
 }: ProductGridProps) {
   return (
-    <ul className={cn(styles.root, styles[`columns-${columns}`], className)}>
+    <ul className={cn(styles.productGrid, columnsClass[columns], className)}>
       {products.map((product, index) => (
         <li key={product.id}>
           <ProductCard

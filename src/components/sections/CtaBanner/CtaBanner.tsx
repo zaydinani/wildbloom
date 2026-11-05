@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils/cn';
-import styles from './CtaBanner.module.css';
+import styles from './CtaBanner.module.scss';
+
+const toneClass = {
+  dark: styles.ctaBannerToneDark,
+  soft: styles.ctaBannerToneSoft,
+};
 
 export interface CtaBannerProps {
   title: ReactNode;
@@ -21,14 +26,14 @@ export function CtaBanner({
   className,
 }: CtaBannerProps) {
   return (
-    <section className={cn(styles.root, className)}>
+    <section className={cn(styles.ctaBanner, className)}>
       <Container size="xl">
-        <div className={cn(styles.panel, styles[tone])}>
-          <div className={styles.text}>
-            <h2 className={styles.title}>{title}</h2>
-            {description && <p className={styles.description}>{description}</p>}
+        <div className={cn(styles.ctaBannerPanel, toneClass[tone])}>
+          <div className={styles.ctaBannerText}>
+            <h2 className={styles.ctaBannerTitle}>{title}</h2>
+            {description && <p className={styles.ctaBannerDescription}>{description}</p>}
           </div>
-          {actions && <div className={styles.actions}>{actions}</div>}
+          {actions && <div className={styles.ctaBannerActions}>{actions}</div>}
         </div>
       </Container>
     </section>

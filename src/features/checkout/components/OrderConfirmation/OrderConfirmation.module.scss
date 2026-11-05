@@ -1,0 +1,184 @@
+@use 'abstracts' as *;
+
+.orderConfirmation {
+  @include flex-column;
+  gap: space(8);
+  max-inline-size: rem(960);
+  margin-inline: auto;
+}
+
+.orderConfirmationLoading,
+.orderConfirmationMissing {
+  @include flex-column;
+  align-items: center;
+  gap: space(4);
+  max-inline-size: rem(640);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.orderConfirmationHeader {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  text-align: center;
+}
+
+.orderConfirmationCheck {
+  display: grid;
+  place-items: center;
+  inline-size: rem(64);
+  block-size: rem(64);
+  border-radius: radius(circle);
+  background-color: color(success-soft);
+  color: color(success);
+  animation: pop token(duration-slow) token(ease-out);
+}
+
+.orderConfirmationTitle {
+  @include text(4xl);
+}
+
+.orderConfirmationLead {
+  max-inline-size: rem(576);
+  @include text(lg);
+  color: color(text-muted);
+}
+
+.orderConfirmationNumber {
+  padding: space(2) space(4);
+  border-radius: radius(pill);
+  background-color: color(surface-muted);
+  @include text(sm);
+}
+
+.orderConfirmationNumber strong {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: token(tracking-md);
+}
+
+.orderConfirmationWhatsapp {
+  @include flex-column;
+  gap: space(4);
+  padding: space(6);
+  border: token(border-thin) solid color-mix(in srgb, color(whatsapp) 35%, transparent);
+  border-radius: radius(lg);
+  background-color: color(whatsapp-soft);
+}
+
+.orderConfirmationWhatsappTitle {
+  @include text(xl);
+}
+
+.orderConfirmationWhatsappText {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.orderConfirmationWhatsappButton {
+  @include inline-flex-center;
+  gap: space(2);
+  min-block-size: token(control-height-lg);
+  padding-inline: space(6);
+  border-radius: radius(pill);
+  background-color: color(whatsapp-text);
+  color: color(on-whatsapp);
+  font-weight: token(weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+@include on-hover {
+  .orderConfirmationWhatsappButton:hover {
+    background-color: color-mix(in srgb, color(whatsapp-text) 85%, color(shade));
+  }
+}
+
+.orderConfirmationGrid {
+  display: grid;
+  gap: space(6);
+}
+
+.orderConfirmationCard {
+  @include flex-column;
+  gap: space(2);
+  padding: space(6);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  @include text(sm);
+  overflow-wrap: anywhere;
+}
+
+.orderConfirmationCardTitle {
+  margin-block-end: space(2);
+  @include text(xl);
+}
+
+.orderConfirmationStrong {
+  font-weight: token(weight-semibold);
+  text-transform: capitalize;
+}
+
+.orderConfirmationMuted {
+  @include flex-row-center;
+  gap: space(2);
+  color: color(text-muted);
+}
+
+.orderConfirmationMessage {
+  margin: space(2) 0 0;
+  padding-inline-start: space(3);
+  border-inline-start: token(border-thick) solid color(primary);
+  font-family: token(font-display);
+  @include text(lg);
+  font-style: italic;
+  white-space: pre-line;
+}
+
+.orderConfirmationTotals {
+  @include flex-column;
+  gap: space(2);
+  margin: space(4) 0 space(2);
+  padding-block-start: space(4);
+  border-block-start: token(border-thin) solid color(border);
+}
+
+.orderConfirmationTotals div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.orderConfirmationTotals dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.orderConfirmationTotal {
+  @include text(md, $weight: semibold);
+}
+
+.orderConfirmationActions {
+  display: flex;
+  justify-content: center;
+}
+
+@include mq(md) {
+  .orderConfirmationWhatsapp {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .orderConfirmationGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}

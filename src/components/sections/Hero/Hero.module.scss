@@ -1,0 +1,109 @@
+@use 'abstracts' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: space(10) space(16);
+  background:
+    radial-gradient(60% 50% at 85% 20%, color(primary-soft), transparent 70%),
+    radial-gradient(40% 40% at 10% 90%, color(secondary-soft), transparent 70%);
+}
+
+.heroLayout {
+  display: grid;
+  gap: space(10);
+  align-items: center;
+}
+
+.heroContent {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(5);
+}
+
+.heroEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary);
+}
+
+.heroTitle {
+  @include text(4xl, $weight: regular, $leading: display);
+}
+
+/* Put an <em> in the title to set a word in the italic display face. */
+.heroTitle em {
+  font-style: italic;
+  color: color(primary);
+}
+
+.heroDescription {
+  max-inline-size: rem(544);
+  @include text(lg);
+  color: color(text-muted);
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  margin-block-start: space(2);
+}
+
+.heroNote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2) space(5);
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.heroVisual {
+  position: relative;
+  inline-size: min(100%, rem(480));
+  margin-inline: auto;
+}
+
+.heroArch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: radius(pill) radius(pill) radius(xl) radius(xl);
+  background-color: color(surface-muted);
+  box-shadow: shadow(lg);
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroSecondary {
+  position: absolute;
+  inset-block-end: space(8);
+  inset-inline-start: calc(space(8) * -1);
+  inline-size: 38%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: token(border-heavy) solid color(bg);
+  border-radius: radius(circle);
+  box-shadow: shadow(md);
+}
+
+@include mq(xl) {
+  .hero {
+    padding-block: space(16) space(20);
+  }
+
+  .heroLayout {
+    grid-template-columns: 1.1fr 1fr;
+    gap: space(16);
+  }
+
+  .heroTitle {
+    @include text(hero);
+  }
+
+  .heroVisual {
+    margin-inline: auto 0;
+  }
+}

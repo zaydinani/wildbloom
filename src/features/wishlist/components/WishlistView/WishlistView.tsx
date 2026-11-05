@@ -11,7 +11,7 @@ import { useHydrated } from '@/lib/hooks/useHydrated';
 import { getDefaultVariant } from '@/lib/product';
 import { useWishlist } from '../../WishlistProvider';
 import { WishlistToggle } from '../WishlistToggle';
-import styles from './WishlistView.module.css';
+import styles from './WishlistView.module.scss';
 
 /** Wishlist page: saved products with "move to cart", fetched from /api/products. */
 export function WishlistView() {
@@ -43,7 +43,7 @@ export function WishlistView() {
 
   if (loading) {
     return (
-      <div className={styles.skeletons} aria-busy="true">
+      <div className={styles.wishlistViewSkeletons} aria-busy="true">
         {[0, 1, 2, 3].map((index) => (
           <Skeleton key={index} variant="rect" height="18rem" />
         ))}
@@ -53,12 +53,12 @@ export function WishlistView() {
 
   if (ids.length === 0) {
     return (
-      <div className={styles.empty}>
-        <span className={styles.emptyIcon}>
+      <div className={styles.wishlistViewEmpty}>
+        <span className={styles.wishlistViewEmptyIcon}>
           <Icon name="heart" size="lg" />
         </span>
-        <h2 className={styles.emptyTitle}>{t('emptyTitle')}</h2>
-        <p className={styles.emptyText}>{t('emptyText')}</p>
+        <h2 className={styles.wishlistViewEmptyTitle}>{t('emptyTitle')}</h2>
+        <p className={styles.wishlistViewEmptyText}>{t('emptyText')}</p>
         <Link href="/shop" className={buttonStyles({ size: 'lg' })}>
           {t('browse')}
         </Link>
@@ -67,9 +67,9 @@ export function WishlistView() {
   }
 
   return (
-    <div className={styles.root}>
-      <div className={styles.toolbar}>
-        <p className={styles.count}>{t('count', { count: ids.length })}</p>
+    <div className={styles.wishlistView}>
+      <div className={styles.wishlistViewToolbar}>
+        <p className={styles.wishlistViewCount}>{t('count', { count: ids.length })}</p>
         <Button variant="ghost" size="sm" iconStart="trash" onClick={clear}>
           {t('clear')}
         </Button>

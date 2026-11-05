@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.field {
+  @include flex-column;
+  gap: space(2);
+  min-inline-size: 0;
+}
+
+.fieldLabel {
+  @include text(sm, $weight: semibold);
+  color: color(text);
+}
+
+.fieldRequired {
+  margin-inline-start: space(1);
+  color: color(primary);
+}
+
+.fieldHint {
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.fieldError {
+  @include text(xs, $weight: medium);
+  color: color(danger);
+}

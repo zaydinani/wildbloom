@@ -8,7 +8,12 @@ import { lineTotal, MAX_LINE_QUANTITY, type CartLine } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { cn } from '@/lib/utils/cn';
 import { QuantitySelector } from '../QuantitySelector';
-import styles from './CartItem.module.css';
+import styles from './CartItem.module.scss';
+
+const variantClass = {
+  compact: undefined,
+  full: styles.cartItemVariantFull,
+};
 
 export interface CartItemProps {
   line: CartLine;
@@ -36,8 +41,8 @@ export function CartItem({
   const name = line.name[locale];
 
   return (
-    <article className={cn(styles.root, styles[variant], className)}>
-      <div className={styles.thumb}>
+    <article className={cn(styles.cartItem, variantClass[variant], className)}>
+      <div className={styles.cartItemThumb}>
         {line.image.src && (
           <Image
             src={line.image.src}
@@ -48,17 +53,17 @@ export function CartItem({
         )}
       </div>
 
-      <div className={styles.info}>
-        <h3 className={styles.name}>
+      <div className={styles.cartItemInfo}>
+        <h3 className={styles.cartItemName}>
           <Link
             href={{ pathname: '/shop/[slug]', params: { slug: line.slug } }}
-            className={styles.link}
+            className={styles.cartItemLink}
             onClick={onNavigate}
           >
             {name}
           </Link>
         </h3>
-        <ul className={styles.details}>
+        <ul className={styles.cartItemDetails}>
           {line.showSize && (
             <li>
               {t('sizeLine', {
@@ -73,7 +78,7 @@ export function CartItem({
             </li>
           ))}
         </ul>
-        <div className={styles.controls}>
+        <div className={styles.cartItemControls}>
           <QuantitySelector
             size="sm"
             value={line.quantity}
@@ -85,12 +90,12 @@ export function CartItem({
             size="sm"
             label={t('remove', { name })}
             onClick={onRemove}
-            className={styles.remove}
+            className={styles.cartItemRemove}
           />
         </div>
       </div>
 
-      <p className={styles.total}>{formatMoney(lineTotal(line), locale)}</p>
+      <p className={styles.cartItemTotal}>{formatMoney(lineTotal(line), locale)}</p>
     </article>
   );
 }

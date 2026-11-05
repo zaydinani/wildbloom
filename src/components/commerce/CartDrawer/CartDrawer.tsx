@@ -7,7 +7,7 @@ import type { Money } from '@/config/types';
 import type { CartLine } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { CartItem } from '../CartItem';
-import styles from './CartDrawer.module.css';
+import styles from './CartDrawer.module.scss';
 
 export interface CartDrawerProps {
   open: boolean;
@@ -49,21 +49,21 @@ export function CartDrawer({
       closeLabel={t('close')}
       footer={
         lines.length > 0 ? (
-          <div className={styles.footer}>
-            <p className={styles.subtotal}>
+          <div className={styles.cartDrawerFooter}>
+            <p className={styles.cartDrawerSubtotal}>
               <span>{t('subtotal')}</span>
               <strong>{formatMoney(subtotal, locale)}</strong>
             </p>
-            {note && <p className={styles.note}>{note}</p>}
-            <div className={styles.actions}>{actions}</div>
+            {note && <p className={styles.cartDrawerNote}>{note}</p>}
+            <div className={styles.cartDrawerActions}>{actions}</div>
           </div>
         ) : undefined
       }
     >
       {lines.length > 0 ? (
-        <ul className={styles.list}>
+        <ul className={styles.cartDrawerList}>
           {lines.map((line) => (
-            <li key={line.key} className={styles.item}>
+            <li key={line.key} className={styles.cartDrawerItem}>
               <CartItem
                 line={line}
                 onQuantityChange={(quantity) => onQuantityChange(line.key, quantity)}
@@ -74,7 +74,7 @@ export function CartDrawer({
           ))}
         </ul>
       ) : (
-        <div className={styles.empty}>{emptyState}</div>
+        <div className={styles.cartDrawerEmpty}>{emptyState}</div>
       )}
     </Drawer>
   );

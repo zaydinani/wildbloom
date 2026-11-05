@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+.reviewFieldsBlocks {
+  display: grid;
+  gap: space(4);
+}
+
+.reviewFieldsBlock {
+  padding: space(4) space(5);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(md);
+  background-color: color(surface);
+}
+
+.reviewFieldsBlockHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: space(3);
+  margin-block-end: space(2);
+}
+
+.reviewFieldsBlockTitle {
+  font-family: token(font-body);
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.reviewFieldsBlockBody {
+  @include flex-column;
+  gap: space(1);
+  @include text(sm);
+  overflow-wrap: anywhere;
+}
+
+.reviewFieldsStrong {
+  font-weight: token(weight-semibold);
+  text-transform: capitalize;
+}
+
+.reviewFieldsMuted {
+  color: color(text-muted);
+}
+
+.reviewFieldsMessage {
+  margin: 0;
+  padding-inline-start: space(3);
+  border-inline-start: token(border-thick) solid color(primary);
+  font-family: token(font-display);
+  @include text(lg);
+  font-style: italic;
+  white-space: pre-line;
+}

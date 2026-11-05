@@ -1,0 +1,11 @@
+@use 'abstracts' as *;
+
+.announcementBar {
+  @include flex-center;
+  gap: space(2);
+  padding: space(2) token(gutter);
+  background-color: color(text);
+  color: color(text-inverse);
+  @include text(xs, $weight: medium, $tracking: sm);
+  text-align: center;
+}

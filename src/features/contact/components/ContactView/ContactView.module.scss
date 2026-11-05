@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.contactView {
+  @include flex-column;
+  gap: space(12);
+}
+
+.contactViewGrid {
+  display: grid;
+  gap: space(10);
+  align-items: start;
+}
+
+.contactViewForm {
+  @include flex-column;
+  gap: space(3);
+}
+
+.contactViewTitle {
+  @include text(2xl);
+}
+
+.contactViewIntro {
+  margin-block-end: space(3);
+  color: color(text-muted);
+}
+
+.contactViewMap {
+  @include flex-column;
+  gap: space(4);
+}
+
+@include mq(xl) {
+  .contactViewGrid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: space(16);
+  }
+}

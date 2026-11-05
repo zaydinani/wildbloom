@@ -1,9 +1,15 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Field, fieldDescriptionIds } from '../Field';
-import control from '../Field/control.module.css';
+import control from '../Field/control.module.scss';
 import { Icon } from '../Icon';
-import styles from './Select.module.css';
+import styles from './Select.module.scss';
+
+const sizeClass = {
+  sm: control.fieldControlSizeSm,
+  md: control.fieldControlSizeMd,
+  lg: control.fieldControlSizeLg,
+};
 
 export interface SelectOption {
   value: string;
@@ -51,13 +57,13 @@ export function Select({
       required={required}
       className={className}
     >
-      <div className={styles.wrapper}>
+      <div className={styles.selectField}>
         <select
           id={selectId}
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(control.control, control[size], styles.select)}
+          className={cn(control.fieldControl, sizeClass[size], styles.select)}
           {...rest}
         >
           {placeholder !== undefined && (
@@ -72,7 +78,7 @@ export function Select({
           ))}
           {children}
         </select>
-        <Icon name="chevronDown" size="sm" className={styles.chevron} />
+        <Icon name="chevronDown" size="sm" className={styles.selectChevron} />
       </div>
     </Field>
   );

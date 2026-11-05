@@ -1,0 +1,31 @@
+@use 'abstracts' as *;
+
+.shopEmpty {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  padding: space(16) space(6);
+  border: token(border-thin) dashed color(border-strong);
+  border-radius: radius(lg);
+  text-align: center;
+}
+
+.shopEmptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: rem(56);
+  block-size: rem(56);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.shopEmptyTitle {
+  @include text(2xl);
+}
+
+.shopEmptyText {
+  max-inline-size: rem(448);
+  margin-block-end: space(2);
+  color: color(text-muted);
+}

@@ -30,7 +30,7 @@ import { Link } from '@/i18n/navigation';
 import type { AddOn, Product } from '@/lib/data/types';
 import { CommerceShowcase } from './CommerceShowcase';
 import { NavigationShowcase } from './NavigationShowcase';
-import styles from './Styleguide.module.css';
+import styles from './Styleguide.module.scss';
 import { Row, Section } from './StyleguideSection';
 
 const colorTokens = [
@@ -96,13 +96,13 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
   ] as const;
 
   return (
-    <div className={styles.page}>
-      <header className={styles.intro}>
-        <h1 className={styles.pageTitle}>{t('title')}</h1>
-        <p className={styles.lead}>{t('intro')}</p>
-        <nav className={styles.toc} aria-label={t('title')}>
+    <div className={styles.styleguidePage}>
+      <header className={styles.styleguideIntro}>
+        <h1 className={styles.styleguidePageTitle}>{t('title')}</h1>
+        <p className={styles.styleguideLead}>{t('intro')}</p>
+        <nav className={styles.styleguideToc} aria-label={t('title')}>
           {sections.map((key) => (
-            <a key={key} href={`#${key}`} className={styles.tocLink}>
+            <a key={key} href={`#${key}`} className={styles.styleguideTocLink}>
               {t(`sections.${key}`)}
             </a>
           ))}
@@ -110,26 +110,26 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
       </header>
 
       <Section id="colors" title={t('sections.colors')}>
-        <ul className={styles.swatches}>
+        <ul className={styles.styleguideSwatches}>
           {colorTokens.map((token) => (
-            <li key={token} className={styles.swatch}>
+            <li key={token} className={styles.styleguideSwatch}>
               <span
-                className={styles.swatchColor}
+                className={styles.styleguideSwatchColor}
                 style={{ backgroundColor: `var(--color-${token})` }}
               />
-              <code className={styles.swatchName}>--color-{token}</code>
+              <code className={styles.styleguideSwatchName}>--color-{token}</code>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section id="typography" title={t('sections.typography')}>
-        <div className={styles.typeStack}>
-          <p className={styles.typeDisplay}>{t('sample.headingDisplay')}</p>
-          <p className={styles.typeH2}>{t('sample.headingSection')}</p>
-          <p className={styles.typeH3}>{t('sample.headingCard')}</p>
-          <p className={styles.typeBody}>{t('sample.body')}</p>
-          <p className={styles.typeSmall}>{t('sample.small')}</p>
+        <div className={styles.styleguideTypeStack}>
+          <p className={styles.styleguideTypeDisplay}>{t('sample.headingDisplay')}</p>
+          <p className={styles.styleguideTypeH2}>{t('sample.headingSection')}</p>
+          <p className={styles.styleguideTypeH3}>{t('sample.headingCard')}</p>
+          <p className={styles.styleguideTypeBody}>{t('sample.body')}</p>
+          <p className={styles.styleguideTypeSmall}>{t('sample.small')}</p>
         </div>
       </Section>
 
@@ -183,7 +183,7 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
       </Section>
 
       <Section id="forms" title={t('sections.forms')}>
-        <div className={styles.formGrid}>
+        <div className={styles.styleguideFormGrid}>
           <Input label={t('sample.nameLabel')} placeholder={t('sample.namePlaceholder')} required />
           <Input
             type="email"
@@ -208,14 +208,14 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
           />
           <Select label={t('labels.sizes')} size="sm" options={zoneOptions} />
           <Textarea
-            className={styles.formWide}
+            className={styles.styleguideFormWide}
             label={t('sample.messageLabel')}
             placeholder={t('sample.messagePlaceholder')}
             hint={t('sample.messageHint')}
             maxLength={200}
             showCount
           />
-          <div className={styles.formStack}>
+          <div className={styles.styleguideFormStack}>
             <Checkbox label={t('sample.termsLabel')} required />
             <Checkbox label={t('sample.newsletterLabel')} defaultChecked />
             <Checkbox label={t('labels.disabled')} disabled />
@@ -230,7 +230,7 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
             ]}
           />
           <RadioGroup
-            className={styles.formWide}
+            className={styles.styleguideFormWide}
             legend={t('sample.sizeLegend')}
             variant="card"
             orientation="horizontal"
@@ -276,21 +276,21 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
       </Section>
 
       <Section id="cards" title={t('sections.cards')}>
-        <div className={styles.cardGrid}>
+        <div className={styles.styleguideCardGrid}>
           <Card variant="outlined">
-            <h3 className={styles.cardTitle}>{t('sample.cardOutlined')}</h3>
-            <p className={styles.cardText}>{t('sample.cardText')}</p>
+            <h3 className={styles.styleguideCardTitle}>{t('sample.cardOutlined')}</h3>
+            <p className={styles.styleguideCardText}>{t('sample.cardText')}</p>
           </Card>
           <Card variant="elevated">
-            <h3 className={styles.cardTitle}>{t('sample.cardElevated')}</h3>
-            <p className={styles.cardText}>{t('sample.cardText')}</p>
+            <h3 className={styles.styleguideCardTitle}>{t('sample.cardElevated')}</h3>
+            <p className={styles.styleguideCardText}>{t('sample.cardText')}</p>
           </Card>
           <Card variant="flat">
-            <h3 className={styles.cardTitle}>{t('sample.cardFlat')}</h3>
-            <p className={styles.cardText}>{t('sample.cardText')}</p>
+            <h3 className={styles.styleguideCardTitle}>{t('sample.cardFlat')}</h3>
+            <p className={styles.styleguideCardText}>{t('sample.cardText')}</p>
           </Card>
           <Card as="article" variant="outlined" padding="none" interactive>
-            <div className={styles.cardMedia}>
+            <div className={styles.styleguideCardMedia}>
               <Image
                 src={demoImage}
                 alt={t('sample.imageAlt')}
@@ -298,13 +298,13 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
                 sizes="(min-width: 960px) 25vw, (min-width: 640px) 50vw, 100vw"
               />
             </div>
-            <div className={styles.cardBody}>
-              <h3 className={styles.cardTitle}>
-                <Link href="/shop" className={styles.cardLink}>
+            <div className={styles.styleguideCardBody}>
+              <h3 className={styles.styleguideCardTitle}>
+                <Link href="/shop" className={styles.styleguideCardLink}>
                   {t('sample.headingCard')}
                 </Link>
               </h3>
-              <p className={styles.cardText}>{t('sample.cardInteractive')}</p>
+              <p className={styles.styleguideCardText}>{t('sample.cardInteractive')}</p>
             </div>
           </Card>
         </div>
@@ -350,9 +350,9 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
           <Spinner size="lg" />
         </Row>
         <Row label="Skeleton">
-          <div className={styles.skeletonDemo}>
+          <div className={styles.styleguideSkeletonDemo}>
             <Skeleton variant="rect" height="10rem" />
-            <div className={styles.skeletonRow}>
+            <div className={styles.styleguideSkeletonRow}>
               <Skeleton variant="circle" width="2.5rem" />
               <Skeleton lines={3} />
             </div>
@@ -402,7 +402,7 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
             </Button>
           }
         >
-          <p className={styles.cardText}>{t('sample.drawerBody')}</p>
+          <p className={styles.styleguideCardText}>{t('sample.drawerBody')}</p>
         </Drawer>
       </Section>
 
@@ -423,9 +423,9 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
       <CommerceShowcase products={products} addOns={addOns} />
 
       <Section id="icons" title={t('sections.icons')}>
-        <ul className={styles.iconGrid}>
+        <ul className={styles.styleguideIconGrid}>
           {(Object.keys(icons) as IconName[]).map((name) => (
-            <li key={name} className={styles.iconCell}>
+            <li key={name} className={styles.styleguideIconCell}>
               <Icon name={name} size="lg" />
               <code>{name}</code>
             </li>

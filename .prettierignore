@@ -1,3 +1,6 @@
 .next
 node_modules
 package-lock.json
+.visual-baseline
+test-results
+playwright-report

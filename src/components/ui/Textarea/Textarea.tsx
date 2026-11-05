@@ -3,8 +3,8 @@
 import { useId, useState, type ComponentProps, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Field, fieldDescriptionIds } from '../Field';
-import control from '../Field/control.module.css';
-import styles from './Textarea.module.css';
+import control from '../Field/control.module.scss';
+import styles from './Textarea.module.scss';
 
 export interface TextareaProps extends ComponentProps<'textarea'> {
   label?: ReactNode;
@@ -60,11 +60,11 @@ export function Textarea({
         }}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={cn(control.control, styles.textarea)}
+        className={cn(control.fieldControl, styles.textarea)}
         {...rest}
       />
       {showCount && maxLength !== undefined && (
-        <span className={styles.count} aria-hidden="true">
+        <span className={styles.textareaCount} aria-hidden="true">
           {length}/{maxLength}
         </span>
       )}

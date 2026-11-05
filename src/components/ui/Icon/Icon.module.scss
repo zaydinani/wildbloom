@@ -1,0 +1,27 @@
+@use 'abstracts' as *;
+
+.icon {
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.iconSizeSm {
+  inline-size: token(icon-sm);
+  block-size: token(icon-sm);
+}
+
+.iconSizeMd {
+  inline-size: token(icon-md);
+  block-size: token(icon-md);
+}
+
+.iconSizeLg {
+  inline-size: token(icon-lg);
+  block-size: token(icon-lg);
+}
+
+/* Mirror arrows and chevrons in right-to-left layouts. */
+:dir(rtl) .iconIsDirectional {
+  transform: scaleX(-1);
+}

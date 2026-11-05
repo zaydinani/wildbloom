@@ -1,0 +1,31 @@
+@use 'abstracts' as *;
+
+.cardRail {
+  --rail-item: #{rem(240)};
+
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--rail-item);
+  gap: space(4);
+  margin: 0;
+  margin-inline: calc(token(gutter) * -1);
+  padding: 0 token(gutter) space(3);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: token(gutter);
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.cardRailSizeSm {
+  --rail-item: #{rem(176)};
+}
+
+.cardRailSizeMd {
+  --rail-item: #{rem(240)};
+}
+
+.cardRailItem {
+  scroll-snap-align: start;
+}

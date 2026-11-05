@@ -1,0 +1,65 @@
+@use 'abstracts' as *;
+
+.wishlistButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: token(border-thin) solid transparent;
+  border-radius: radius(circle);
+  color: color(text);
+  cursor: pointer;
+  transition:
+    color token(duration-fast) token(ease-out),
+    background-color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out),
+    transform token(duration-fast) token(ease-out);
+}
+
+.wishlistButton:focus-visible {
+  outline: none;
+  box-shadow: shadow(focus);
+}
+
+.wishlistButton:active {
+  transform: scale(0.92);
+}
+
+.wishlistButtonVariantOverlay {
+  inline-size: rem(40);
+  block-size: rem(40);
+  background-color: color-mix(in srgb, color(surface) 90%, transparent);
+  box-shadow: shadow(sm);
+  backdrop-filter: blur(token(blur-md));
+}
+
+.wishlistButtonVariantOutline {
+  inline-size: token(control-height-lg);
+  block-size: token(control-height-lg);
+  border-color: color(border-strong);
+  background-color: color(surface);
+}
+
+.wishlistButtonIsActive {
+  color: color(primary);
+}
+
+@include on-hover {
+  .wishlistButton:hover {
+    color: color(primary);
+  }
+
+  .wishlistButtonVariantOutline:hover {
+    border-color: color(primary);
+  }
+}
+
+.wishlistButtonIsActive .wishlistButtonIcon {
+  animation: pop token(duration-normal) token(ease-out);
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.25);
+  }
+}

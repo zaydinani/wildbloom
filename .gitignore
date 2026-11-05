@@ -9,3 +9,8 @@ next-env.d.ts
 .DS_Store
 npm-debug.log*
 .claude/
+
+# visual regression
+/.visual-baseline/
+/test-results/
+/playwright-report/

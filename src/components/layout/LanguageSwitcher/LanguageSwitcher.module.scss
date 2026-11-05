@@ -1,0 +1,40 @@
+@use 'abstracts' as *;
+
+.languageSwitcherList {
+  @include flex-row-center;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.languageSwitcherLink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: rem(32);
+  padding-inline: space(2);
+  border-radius: radius(pill);
+  color: color(text-muted);
+  @include text(xs, $weight: semibold, $tracking: lg);
+  text-decoration: none;
+  transition:
+    color token(duration-fast) token(ease-out),
+    background-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .languageSwitcherLink:hover {
+    color: color(text);
+  }
+}
+
+.languageSwitcherIsCurrent {
+  background-color: color(surface-muted);
+  color: color(text);
+}
+
+.languageSwitcherVariantFull .languageSwitcherLink {
+  @include text(sm);
+  letter-spacing: normal;
+  padding-inline: space(3);
+}

@@ -2,7 +2,12 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils/cn';
-import styles from './MediaText.module.css';
+import styles from './MediaText.module.scss';
+
+const shapeClass = {
+  arch: styles.mediaTextShapeArch,
+  rounded: styles.mediaTextShapeRounded,
+};
 
 export interface MediaTextProps {
   image: { src: string; alt: string };
@@ -28,21 +33,24 @@ export function MediaText({
   className,
 }: MediaTextProps) {
   return (
-    <section className={cn(styles.root, className)}>
-      <Container size="xl" className={cn(styles.inner, reverse && styles.reverse)}>
-        <div className={cn(styles.media, styles[shape])}>
+    <section className={cn(styles.mediaText, className)}>
+      <Container
+        size="xl"
+        className={cn(styles.mediaTextLayout, reverse && styles.mediaTextIsReversed)}
+      >
+        <div className={cn(styles.mediaTextMedia, shapeClass[shape])}>
           <Image
             src={image.src}
             alt={image.alt}
             fill
             sizes="(min-width: 960px) 45vw, 100vw"
-            className={styles.image}
+            className={styles.mediaTextImage}
           />
         </div>
-        <div className={styles.content}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <h2 className={styles.title}>{title}</h2>
-          <div className={styles.body}>{children}</div>
+        <div className={styles.mediaTextContent}>
+          {eyebrow && <p className={styles.mediaTextEyebrow}>{eyebrow}</p>}
+          <h2 className={styles.mediaTextTitle}>{title}</h2>
+          <div className={styles.mediaTextBody}>{children}</div>
         </div>
       </Container>
     </section>

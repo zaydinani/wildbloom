@@ -1,0 +1,69 @@
+@use 'abstracts' as *;
+
+.pagination {
+  margin-block-start: space(12);
+  @include flex-center;
+  gap: space(2);
+}
+
+.paginationPages {
+  @include flex-row-center;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paginationPage,
+.paginationStep {
+  @include inline-flex-center;
+  gap: space(1);
+  min-inline-size: token(control-height-md);
+  min-block-size: token(control-height-md);
+  padding-inline: space(3);
+  border: token(border-thin) solid transparent;
+  border-radius: radius(pill);
+  color: color(text);
+  @include text(sm, $weight: medium);
+  text-decoration: none;
+  transition:
+    background-color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .paginationPage:hover,
+  a.paginationStep:hover {
+    border-color: color(border-strong);
+  }
+}
+
+.paginationIsCurrent {
+  background-color: color(text);
+  color: color(text-inverse);
+}
+
+@include on-hover {
+  .paginationIsCurrent:hover {
+    border-color: transparent;
+  }
+}
+
+.paginationIsDisabled {
+  color: color(text-subtle);
+}
+
+.paginationGap {
+  padding-inline: space(1);
+  color: color(text-muted);
+}
+
+.paginationStepLabel {
+  display: none;
+}
+
+@include mq(sm) {
+  .paginationStepLabel {
+    display: inline;
+  }
+}

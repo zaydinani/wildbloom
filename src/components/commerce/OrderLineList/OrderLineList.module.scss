@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.orderLineList {
+  @include flex-column;
+  gap: space(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orderLineListLine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: space(3);
+  align-items: center;
+}
+
+.orderLineListThumb {
+  position: relative;
+  inline-size: rem(56);
+  block-size: rem(56);
+  border-radius: radius(sm);
+  background-color: color(surface-sunken);
+}
+
+.orderLineListThumb img {
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.orderLineListQuantity {
+  position: absolute;
+  inset-block-start: rem(-6.4);
+  inset-inline-end: rem(-6.4);
+  display: grid;
+  place-items: center;
+  min-inline-size: rem(20);
+  block-size: rem(20);
+  padding-inline: space(1);
+  border-radius: radius(pill);
+  background-color: color(text);
+  color: color(text-inverse);
+  @include text(2xs, $weight: semibold);
+}
+
+.orderLineListInfo {
+  min-inline-size: 0;
+}
+
+.orderLineListName {
+  @include text(sm, $weight: medium);
+}
+
+.orderLineListDetails {
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.orderLineListTotal {
+  @include text(sm);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.orderLineListSrOnly {
+  position: absolute;
+  inline-size: token(pixel);
+  block-size: token(pixel);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

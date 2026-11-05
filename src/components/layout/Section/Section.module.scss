@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+.sectionSpacingNone {
+  padding-block: 0;
+}
+
+.sectionSpacingSm {
+  padding-block: space(8);
+}
+
+.sectionSpacingMd {
+  padding-block: space(12);
+}
+
+.sectionSpacingLg {
+  padding-block: space(16);
+}
+
+@include mq(md) {
+  .sectionSpacingMd {
+    padding-block: space(16);
+  }
+
+  .sectionSpacingLg {
+    padding-block: space(24);
+  }
+}
+
+.sectionToneDefault {
+  background-color: transparent;
+}
+
+.sectionToneMuted {
+  background-color: color(surface-muted);
+}
+
+.sectionToneSoft {
+  background-color: color(primary-soft);
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: space(4) space(8);
+  margin-block-end: space(8);
+}
+
+.sectionAlignCenter {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sectionHeading {
+  @include flex-column;
+  gap: space(3);
+  max-inline-size: rem(672);
+}
+
+.sectionAlignCenter .sectionHeading {
+  align-items: center;
+}
+
+.sectionEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary);
+}
+
+.sectionTitle {
+  @include text(3xl);
+}
+
+.sectionDescription {
+  color: color(text-muted);
+}
+
+.sectionAction {
+  flex-shrink: 0;
+}

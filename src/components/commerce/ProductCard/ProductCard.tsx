@@ -7,7 +7,7 @@ import type { Product } from '@/lib/data/types';
 import { getProductBadges, hasSizeChoice, type ProductBadge } from '@/lib/product';
 import { cn } from '@/lib/utils/cn';
 import { PriceTag } from '../PriceTag';
-import styles from './ProductCard.module.css';
+import styles from './ProductCard.module.scss';
 
 const badgeVariant: Record<ProductBadge, BadgeVariant> = {
   soldOut: 'neutral',
@@ -44,8 +44,10 @@ export function ProductCard({
   const badges = getProductBadges(product).slice(0, 2);
 
   return (
-    <article className={cn(styles.root, !product.inStock && styles.soldOut, className)}>
-      <div className={styles.media}>
+    <article
+      className={cn(styles.productCard, !product.inStock && styles.productCardIsSoldOut, className)}
+    >
+      <div className={styles.productCardMedia}>
         {image && (
           <Image
             src={image.src}
@@ -53,7 +55,7 @@ export function ProductCard({
             fill
             priority={priority}
             sizes="(min-width: 1200px) 300px, (min-width: 768px) 33vw, 50vw"
-            className={styles.image}
+            className={styles.productCardImage}
           />
         )}
         {hoverImage && (
@@ -62,11 +64,11 @@ export function ProductCard({
             alt=""
             fill
             sizes="(min-width: 1200px) 300px, (min-width: 768px) 33vw, 50vw"
-            className={styles.hoverImage}
+            className={styles.productCardHoverImage}
           />
         )}
         {badges.length > 0 && (
-          <div className={styles.badges}>
+          <div className={styles.productCardBadges}>
             {badges.map((badge) => (
               <Badge key={badge} variant={badgeVariant[badge]} size="sm" tone="solid">
                 {t(`badges.${badge}`)}
@@ -74,19 +76,19 @@ export function ProductCard({
             ))}
           </div>
         )}
-        {action && <div className={styles.action}>{action}</div>}
+        {action && <div className={styles.productCardAction}>{action}</div>}
       </div>
-      <div className={styles.body}>
-        <Heading className={styles.name}>
+      <div className={styles.productCardBody}>
+        <Heading className={styles.productCardName}>
           <Link
             href={{ pathname: '/shop/[slug]', params: { slug: product.slug } }}
-            className={styles.link}
+            className={styles.productCardLink}
           >
             {product.name[locale]}
           </Link>
         </Heading>
         <PriceTag amount={product.price} from={hasSizeChoice(product)} size="sm" />
-        {footer && <div className={styles.footer}>{footer}</div>}
+        {footer && <div className={styles.productCardFooter}>{footer}</div>}
       </div>
     </article>
   );

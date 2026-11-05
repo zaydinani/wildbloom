@@ -1,0 +1,120 @@
+@use 'abstracts' as *;
+
+.collectionCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: radius(lg);
+  isolation: isolate;
+}
+
+.collectionCardMedia {
+  position: relative;
+  background-color: color(surface-muted);
+}
+
+.collectionCardImage {
+  object-fit: cover;
+  transition: transform token(duration-slow) token(ease-out);
+}
+
+@include on-hover {
+  .collectionCard:hover .collectionCardImage {
+    transform: scale(1.04);
+  }
+}
+
+.collectionCardTitle {
+  @include text(2xl);
+}
+
+.collectionCardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.collectionCardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: z(raised);
+}
+
+.collectionCardLink:focus-visible {
+  outline: none;
+}
+
+.collectionCardLink:focus-visible::after {
+  outline: token(focus-width) solid color(focus);
+  outline-offset: token(focus-offset-inset);
+  border-radius: radius(lg);
+}
+
+.collectionCardDescription {
+  @include text(sm);
+}
+
+.collectionCardArrow {
+  transition: transform token(duration-normal) token(ease-out);
+}
+
+@include on-hover {
+  .collectionCard:hover .collectionCardArrow {
+    transform: translateX(token(shift-md));
+  }
+
+  :dir(rtl) .collectionCard:hover .collectionCardArrow {
+    transform: scaleX(-1) translateX(token(shift-md));
+  }
+}
+
+/* Tall: text over a gradient on the image. */
+.collectionCardVariantTall .collectionCardMedia {
+  aspect-ratio: 3 / 4;
+}
+
+.collectionCardVariantTall .collectionCardMedia::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, color(scrim), color(scrim-soft) 45%, transparent 70%);
+}
+
+.collectionCardVariantTall .collectionCardBody {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  @include flex-column;
+  gap: space(1);
+  padding: space(5);
+  color: color(text-inverse);
+}
+
+.collectionCardVariantTall .collectionCardDescription {
+  opacity: 0.9;
+}
+
+/* Compact: square image, text below. */
+.collectionCardVariantCompact {
+  border-radius: 0;
+  overflow: visible;
+}
+
+.collectionCardVariantCompact .collectionCardMedia {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: radius(lg);
+}
+
+.collectionCardVariantCompact .collectionCardBody {
+  @include flex-row-center;
+  gap: space(2);
+  padding-block-start: space(3);
+}
+
+.collectionCardVariantCompact .collectionCardTitle {
+  @include text(xl);
+}
+
+.collectionCardVariantCompact .collectionCardDescription {
+  display: none;
+}

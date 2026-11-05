@@ -1,0 +1,84 @@
+@use 'abstracts' as *;
+
+.shopFilterPanel {
+  @include flex-column;
+}
+
+.shopFilterPanelFieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.shopFilterPanelSrOnly {
+  position: absolute;
+  inline-size: token(pixel);
+  block-size: token(pixel);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.shopFilterPanelCheckList {
+  @include flex-column;
+  gap: space(3);
+}
+
+.shopFilterPanelSwatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.shopFilterPanelSwatch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  padding-block: space(1);
+  padding-inline: space(1) space(3);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  color: color(text);
+  @include text(sm);
+  cursor: pointer;
+  transition: border-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .shopFilterPanelSwatch:hover {
+    border-color: color(text-muted);
+  }
+}
+
+.shopFilterPanelSwatchIsChecked {
+  border-color: color(primary);
+  box-shadow: inset 0 0 0 token(border-thin) color(primary);
+  background-color: color(primary-soft);
+}
+
+.shopFilterPanelSwatch:has(:focus-visible) {
+  box-shadow: shadow(focus);
+}
+
+.shopFilterPanelSwatchInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.shopFilterPanelSwatchDot {
+  inline-size: rem(20);
+  block-size: rem(20);
+  border: token(border-thin) solid color(swatch-border);
+  border-radius: radius(circle);
+}
+
+.shopFilterPanelStock {
+  padding-block: space(5);
+  border-block-end: token(border-thin) solid color(border);
+}

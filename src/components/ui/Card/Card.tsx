@@ -1,6 +1,19 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './Card.module.css';
+import styles from './Card.module.scss';
+
+const variantClass = {
+  outlined: styles.cardVariantOutlined,
+  elevated: styles.cardVariantElevated,
+  flat: styles.cardVariantFlat,
+};
+
+const paddingClass = {
+  none: styles.cardPaddingNone,
+  sm: styles.cardPaddingSm,
+  md: styles.cardPaddingMd,
+  lg: styles.cardPaddingLg,
+};
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
   children: ReactNode;
@@ -30,10 +43,10 @@ export function Card({
   return (
     <Component
       className={cn(
-        styles.root,
-        styles[variant],
-        styles[`padding-${padding}`],
-        interactive && styles.interactive,
+        styles.card,
+        variantClass[variant],
+        paddingClass[padding],
+        interactive && styles.cardIsInteractive,
         className,
       )}
       {...rest}

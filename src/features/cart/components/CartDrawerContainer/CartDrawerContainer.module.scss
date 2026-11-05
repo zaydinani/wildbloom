@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+.cartDrawerContainerEmptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: rem(64);
+  block-size: rem(64);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.cartDrawerContainerEmptyTitle {
+  font-family: token(font-display);
+  @include text(2xl);
+}
+
+.cartDrawerContainerEmptyText {
+  max-inline-size: rem(352);
+  color: color(text-muted);
+  @include text(sm);
+}

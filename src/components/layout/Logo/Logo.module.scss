@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  color: color(text);
+  text-decoration: none;
+  border-radius: radius(xs);
+}
+
+.logoMark {
+  flex-shrink: 0;
+  inline-size: rem(28);
+  block-size: rem(28);
+  transition: transform token(duration-slow) token(ease-out);
+}
+
+@include on-hover {
+  .logo:hover .logoMark {
+    transform: rotate(36deg);
+  }
+}
+
+.logoPetal {
+  fill: color(primary-soft);
+  stroke: color(primary);
+  stroke-width: 1.2;
+}
+
+.logoHeart {
+  fill: color(accent);
+}
+
+.logoWordmark {
+  font-family: token(font-display);
+  @include text(logo, $weight: medium, $tracking: xs, $leading: none);
+}
+
+.logoSizeLg .logoMark {
+  inline-size: rem(36);
+  block-size: rem(36);
+}
+
+.logoSizeLg .logoWordmark {
+  @include text(logo-lg);
+}
+
+.logoImage {
+  block-size: rem(40);
+  inline-size: auto;
+}

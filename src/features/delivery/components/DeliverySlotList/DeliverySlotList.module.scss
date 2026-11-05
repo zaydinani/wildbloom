@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+.deliverySlotList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deliverySlotListSlot {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  padding: space(3) space(5);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  font-weight: token(weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.deliverySlotListSlot svg {
+  color: color(primary);
+}

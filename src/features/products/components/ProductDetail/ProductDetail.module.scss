@@ -1,0 +1,90 @@
+@use 'abstracts' as *;
+
+.productDetail {
+  display: grid;
+  gap: space(8);
+}
+
+.productDetailBreadcrumbs {
+  grid-column: 1 / -1;
+  margin-block-end: calc(space(4) * -1);
+}
+
+.productDetailInfo {
+  @include flex-column;
+  gap: space(8);
+  min-inline-size: 0;
+}
+
+.productDetailHeader {
+  @include flex-column;
+  gap: space(3);
+}
+
+.productDetailBadges {
+  display: flex;
+  gap: space(2);
+}
+
+.productDetailTitle {
+  @include text(4xl);
+}
+
+.productDetailLead {
+  @include text(lg);
+  color: color(text-muted);
+}
+
+.productDetailDetails p {
+  line-height: token(leading-normal);
+}
+
+.productDetailDetails a {
+  color: color(primary);
+}
+
+.productDetailOccasionsTitle {
+  margin-block-end: space(3);
+  font-family: token(font-body);
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.productDetailOccasionList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.productDetailOccasionLink {
+  display: inline-flex;
+  padding: space(1) space(3);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(pill);
+  @include text(sm);
+  text-decoration: none;
+}
+
+@include on-hover {
+  .productDetailOccasionLink:hover {
+    border-color: color(primary);
+    color: color(primary);
+  }
+}
+
+@include mq(xl) {
+  .productDetail {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: space(16);
+    align-items: start;
+  }
+
+  .productDetailGallery {
+    position: sticky;
+    inset-block-start: calc(token(header-height) + space(6));
+  }
+}

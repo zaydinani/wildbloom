@@ -1,7 +1,7 @@
 import NextLink from 'next/link';
 import { cn } from '@/lib/utils/cn';
 import { Icon } from '../Icon';
-import styles from './Pagination.module.css';
+import styles from './Pagination.module.scss';
 
 export interface PaginationProps {
   currentPage: number;
@@ -39,30 +39,33 @@ export function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label={labels.nav} className={cn(styles.root, className)}>
+    <nav aria-label={labels.nav} className={cn(styles.pagination, className)}>
       {currentPage > 1 ? (
-        <NextLink href={getHref(currentPage - 1)} className={styles.step} rel="prev">
+        <NextLink href={getHref(currentPage - 1)} className={styles.paginationStep} rel="prev">
           <Icon name="chevronStart" size="sm" />
-          <span className={styles.stepLabel}>{labels.previous}</span>
+          <span className={styles.paginationStepLabel}>{labels.previous}</span>
         </NextLink>
       ) : (
-        <span className={cn(styles.step, styles.disabled)} aria-hidden="true">
+        <span className={cn(styles.paginationStep, styles.paginationIsDisabled)} aria-hidden="true">
           <Icon name="chevronStart" size="sm" />
-          <span className={styles.stepLabel}>{labels.previous}</span>
+          <span className={styles.paginationStepLabel}>{labels.previous}</span>
         </span>
       )}
 
-      <ol className={styles.pages}>
+      <ol className={styles.paginationPages}>
         {pageItems(currentPage, totalPages).map((page, index) =>
           page === null ? (
-            <li key={`gap-${index}`} className={styles.gap} aria-hidden="true">
+            <li key={`gap-${index}`} className={styles.paginationGap} aria-hidden="true">
               …
             </li>
           ) : (
             <li key={page}>
               <NextLink
                 href={getHref(page)}
-                className={cn(styles.page, page === currentPage && styles.current)}
+                className={cn(
+                  styles.paginationPage,
+                  page === currentPage && styles.paginationIsCurrent,
+                )}
                 aria-current={page === currentPage ? 'page' : undefined}
                 aria-label={labels.page(page)}
               >
@@ -74,13 +77,13 @@ export function Pagination({
       </ol>
 
       {currentPage < totalPages ? (
-        <NextLink href={getHref(currentPage + 1)} className={styles.step} rel="next">
-          <span className={styles.stepLabel}>{labels.next}</span>
+        <NextLink href={getHref(currentPage + 1)} className={styles.paginationStep} rel="next">
+          <span className={styles.paginationStepLabel}>{labels.next}</span>
           <Icon name="chevronEnd" size="sm" />
         </NextLink>
       ) : (
-        <span className={cn(styles.step, styles.disabled)} aria-hidden="true">
-          <span className={styles.stepLabel}>{labels.next}</span>
+        <span className={cn(styles.paginationStep, styles.paginationIsDisabled)} aria-hidden="true">
+          <span className={styles.paginationStepLabel}>{labels.next}</span>
           <Icon name="chevronEnd" size="sm" />
         </span>
       )}

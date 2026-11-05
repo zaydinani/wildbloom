@@ -1,0 +1,37 @@
+@use 'abstracts' as *;
+
+.priceTag {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 space(2);
+  font-variant-numeric: tabular-nums;
+}
+
+.priceTagFrom {
+  @include text(ratio-sm);
+  color: color(text-muted);
+}
+
+.priceTagAmount {
+  font-weight: token(weight-semibold);
+  color: color(text);
+  white-space: nowrap;
+}
+
+.priceTagCompareAt {
+  @include text(ratio-md);
+  color: color(text-subtle);
+}
+
+.priceTagSizeSm {
+  @include text(sm);
+}
+
+.priceTagSizeMd {
+  @include text(md);
+}
+
+.priceTagSizeLg {
+  @include text(xl);
+}

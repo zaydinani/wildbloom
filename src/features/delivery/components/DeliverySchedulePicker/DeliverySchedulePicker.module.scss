@@ -1,0 +1,110 @@
+@use 'abstracts' as *;
+
+.deliverySchedulePicker {
+  @include flex-column;
+  gap: space(6);
+}
+
+.deliverySchedulePickerFieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.deliverySchedulePickerLegend {
+  padding: 0;
+  @include text(sm, $weight: semibold);
+}
+
+.deliverySchedulePickerRequired {
+  margin-inline-start: space(1);
+  color: color(primary);
+}
+
+.deliverySchedulePickerHint {
+  @include flex-row-center;
+  gap: space(2);
+  margin-block: space(2) space(3);
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.deliverySchedulePickerDays {
+  display: flex;
+  gap: space(2);
+  margin: 0;
+  padding: space(1) space(1) space(3);
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+  list-style: none;
+}
+
+.deliverySchedulePickerDays li {
+  scroll-snap-align: start;
+}
+
+.deliverySchedulePickerDay {
+  position: relative;
+  @include flex-column;
+  align-items: center;
+  justify-content: center;
+  gap: rem(2.4);
+  inline-size: rem(84);
+  padding: space(3) space(2);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(md);
+  background-color: color(surface);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color token(duration-fast) token(ease-out),
+    background-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .deliverySchedulePickerDay:hover:not(.deliverySchedulePickerDayIsDisabled) {
+    border-color: color(text-muted);
+  }
+}
+
+.deliverySchedulePickerDayIsChecked {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+  box-shadow: inset 0 0 0 token(border-thin) color(primary);
+}
+
+.deliverySchedulePickerDay:has(:focus-visible) {
+  box-shadow: shadow(focus);
+}
+
+.deliverySchedulePickerDayIsDisabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.deliverySchedulePickerDayInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.deliverySchedulePickerDayName {
+  @include text(xs, $weight: semibold);
+  text-transform: capitalize;
+}
+
+.deliverySchedulePickerDayNumber {
+  @include text(sm);
+  color: color(text-muted);
+  white-space: nowrap;
+}
+
+.deliverySchedulePickerError {
+  @include text(xs, $weight: medium);
+  color: color(danger);
+}

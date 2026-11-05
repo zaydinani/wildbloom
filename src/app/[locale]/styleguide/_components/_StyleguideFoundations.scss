@@ -1,0 +1,159 @@
+@use 'abstracts' as *;
+
+.styleguidePage {
+  max-inline-size: token(container-lg);
+  margin-inline: auto;
+  padding: space(12) token(gutter) space(24);
+}
+
+.styleguideIntro {
+  @include flex-column;
+  gap: space(4);
+  margin-block-end: space(12);
+}
+
+.styleguidePageTitle {
+  @include text(4xl);
+}
+
+.styleguideLead {
+  max-inline-size: 60ch;
+  color: color(text-muted);
+}
+
+.styleguideToc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}
+
+.styleguideTocLink {
+  padding: space(1) space(3);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(pill);
+  @include text(sm);
+  text-decoration: none;
+  transition: border-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .styleguideTocLink:hover {
+    border-color: color(primary);
+  }
+}
+
+.styleguideSection {
+  @include flex-column;
+  gap: space(6);
+  padding-block: space(10);
+  border-block-start: token(border-thin) solid color(border);
+  scroll-margin-block-start: space(8);
+}
+
+.styleguideSectionTitle {
+  @include text(3xl);
+}
+
+.styleguideRowBlock {
+  @include flex-column;
+  gap: space(3);
+}
+
+.styleguideRowLabel {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.styleguideRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(3);
+}
+
+/* Colors */
+.styleguideSwatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(144), 1fr));
+  gap: space(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.styleguideSwatch {
+  @include flex-column;
+  gap: space(2);
+}
+
+.styleguideSwatchColor {
+  block-size: rem(72);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(md);
+}
+
+.styleguideSwatchName {
+  @include text(xs);
+  color: color(text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Typography */
+.styleguideTypeStack {
+  @include flex-column;
+  gap: space(4);
+  max-inline-size: 65ch;
+}
+
+.styleguideTypeDisplay,
+.styleguideTypeH2,
+.styleguideTypeH3 {
+  font-family: token(font-display);
+  font-weight: token(weight-medium);
+  line-height: token(leading-tight);
+  letter-spacing: token(tracking-tight);
+}
+
+.styleguideTypeDisplay {
+  @include text(4xl);
+  font-style: italic;
+}
+
+.styleguideTypeH2 {
+  @include text(3xl);
+}
+
+.styleguideTypeH3 {
+  @include text(2xl);
+}
+
+.styleguideTypeBody {
+  @include text(lg);
+}
+
+.styleguideTypeSmall {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+/* Forms */
+.styleguideFormGrid {
+  display: grid;
+  gap: space(6);
+}
+
+@include mq(md) {
+  .styleguideFormGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .styleguideFormWide {
+    grid-column: 1 / -1;
+  }
+}
+
+.styleguideFormStack {
+  @include flex-column;
+  gap: space(3);
+}

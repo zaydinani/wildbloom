@@ -10,7 +10,7 @@ import { getDefaultVariant, getVariant, hasSizeChoice } from '@/lib/product';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { useAddToCart } from '@/features/cart/useAddToCart';
 import { WishlistToggle } from '@/features/wishlist/components/WishlistToggle';
-import styles from './ProductPurchase.module.css';
+import styles from './ProductPurchase.module.scss';
 
 export interface ProductPurchaseProps {
   product: Product;
@@ -43,7 +43,7 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
   });
 
   return (
-    <div className={styles.root}>
+    <div className={styles.productPurchase}>
       <PriceTag amount={variant.price} size="lg" />
 
       {hasSizeChoice(product) && (
@@ -52,17 +52,17 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
 
       {addOns.length > 0 && <AddOnPicker addOns={addOns} value={addOnIds} onChange={setAddOnIds} />}
 
-      <p className={styles.note}>
+      <p className={styles.productPurchaseNote}>
         <Icon name="gift" size="sm" />
         {t('messageCardNote')}
       </p>
 
-      <div className={styles.buy}>
+      <div className={styles.productPurchaseBuy}>
         <QuantitySelector value={quantity} onChange={setQuantity} />
         <Button
           size="lg"
           iconStart="bag"
-          className={styles.addToCart}
+          className={styles.productPurchaseAddToCart}
           disabled={!product.inStock}
           onClick={() => addToCart({ product, size: variant.id, addOns: selectedAddOns, quantity })}
         >
@@ -72,11 +72,11 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
           productId={product.id}
           productName={product.name}
           variant="outline"
-          className={styles.wishlist}
+          className={styles.productPurchaseWishlist}
         />
       </div>
 
-      <p className={styles.total} aria-live="polite">
+      <p className={styles.productPurchaseTotal} aria-live="polite">
         <span>{t('total')}</span>
         <strong>{formatMoney(total, locale)}</strong>
       </p>
@@ -85,7 +85,7 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
         href={whatsappUrl(whatsappMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className={styles.whatsapp}
+        className={styles.productPurchaseWhatsapp}
       >
         <Icon name="whatsapp" />
         {t('orderWhatsapp')}

@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.whatsAppButton {
+  position: fixed;
+  inset-block-end: space(4);
+  inset-inline-end: space(4);
+  z-index: z(floating);
+  display: grid;
+  place-items: center;
+  inline-size: rem(56);
+  block-size: rem(56);
+  border-radius: radius(circle);
+  background-color: color(whatsapp);
+  color: color(on-whatsapp);
+  box-shadow: shadow(lg);
+  transition:
+    transform token(duration-normal) token(ease-out),
+    box-shadow token(duration-normal) token(ease-out);
+}
+
+@include on-hover {
+  .whatsAppButton:hover {
+    transform: translateY(calc(token(shift-sm) * -1)) scale(1.04);
+  }
+}
+
+.whatsAppButton:focus-visible {
+  outline-offset: token(focus-offset-md);
+}
+
+.whatsAppButtonIcon {
+  inline-size: rem(28);
+  block-size: rem(28);
+  stroke-width: 1.75;
+}
+
+@include mq(sm) {
+  .whatsAppButton {
+    inset-block-end: space(6);
+    inset-inline-end: space(6);
+  }
+}

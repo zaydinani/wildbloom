@@ -1,0 +1,108 @@
+@use 'abstracts' as *;
+
+.modalDialog {
+  inline-size: calc(100% - 2 * space(4));
+  max-block-size: calc(100dvh - 2 * space(8));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: radius(lg);
+  background-color: color(surface);
+  color: color(text);
+  box-shadow: shadow(lg);
+  opacity: 0;
+  transform: translateY(token(shift-lg)) scale(0.98);
+  transition:
+    opacity token(duration-normal) token(ease-out),
+    transform token(duration-normal) token(ease-out),
+    overlay token(duration-normal) allow-discrete,
+    display token(duration-normal) allow-discrete;
+}
+
+.modalDialog[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  .modalDialog[open] {
+    opacity: 0;
+    transform: translateY(token(shift-lg)) scale(0.98);
+  }
+}
+
+.modalDialog::backdrop {
+  background-color: transparent;
+  backdrop-filter: blur(0);
+  transition:
+    background-color token(duration-normal) token(ease-out),
+    backdrop-filter token(duration-normal) token(ease-out),
+    overlay token(duration-normal) allow-discrete,
+    display token(duration-normal) allow-discrete;
+}
+
+.modalDialog[open]::backdrop {
+  background-color: color(overlay);
+  backdrop-filter: blur(token(blur-sm));
+}
+
+@starting-style {
+  .modalDialog[open]::backdrop {
+    background-color: transparent;
+    backdrop-filter: blur(0);
+  }
+}
+
+.modalSizeSm {
+  max-inline-size: token(panel-sm);
+}
+
+.modalSizeMd {
+  max-inline-size: token(panel-lg);
+}
+
+.modalSizeLg {
+  max-inline-size: token(panel-xl);
+}
+
+.modalPanel {
+  @include flex-column;
+  max-block-size: inherit;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: space(4);
+  padding: space(6) space(6) space(4);
+}
+
+.modalHeading {
+  @include flex-column;
+  gap: space(1);
+}
+
+.modalTitle {
+  @include text(2xl);
+}
+
+.modalDescription {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.modalBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 space(6) space(6);
+}
+
+.modalFooter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: space(3);
+  padding: space(4) space(6);
+  border-block-start: token(border-thin) solid color(border);
+}

@@ -5,7 +5,12 @@ import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonLd';
 import { cn } from '@/lib/utils/cn';
 import { Container } from '../Container';
-import styles from './PageHeader.module.css';
+import styles from './PageHeader.module.scss';
+
+const alignClass = {
+  start: undefined,
+  center: styles.pageHeaderAlignCenter,
+};
 
 export interface PageHeaderProps {
   title: ReactNode;
@@ -30,16 +35,16 @@ export function PageHeader({
   const t = useTranslations('breadcrumbs');
 
   return (
-    <header className={cn(styles.root, styles[align], className)}>
-      <Container size="xl" className={styles.inner}>
+    <header className={cn(styles.pageHeader, alignClass[align], className)}>
+      <Container size="xl" className={styles.pageHeaderLayout}>
         {breadcrumbs && breadcrumbs.length > 0 && (
           <>
             <Breadcrumbs items={breadcrumbs} label={t('label')} />
             <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
           </>
         )}
-        <h1 className={styles.title}>{title}</h1>
-        {description && <p className={styles.description}>{description}</p>}
+        <h1 className={styles.pageHeaderTitle}>{title}</h1>
+        {description && <p className={styles.pageHeaderDescription}>{description}</p>}
         {children}
       </Container>
     </header>

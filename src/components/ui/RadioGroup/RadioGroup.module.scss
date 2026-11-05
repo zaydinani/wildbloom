@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.radioGroup {
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radioGroupLegend {
+  margin-block-end: space(3);
+  padding: 0;
+  @include text(sm, $weight: semibold);
+}
+
+.radioGroupLegendIsHidden {
+  position: absolute;
+  inline-size: token(pixel);
+  block-size: token(pixel);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.radioGroupRequired {
+  margin-inline-start: space(1);
+  color: color(primary);
+}
+
+.radioGroupOptions {
+  display: flex;
+  gap: space(3);
+}
+
+.radioGroupOrientationVertical {
+  flex-direction: column;
+}
+
+.radioGroupOrientationHorizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.radioGroupVariantCards.radioGroupOrientationHorizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(104), 1fr));
+}
+
+.radioGroupError {
+  margin-block-start: space(2);
+  @include text(xs, $weight: medium);
+  color: color(danger);
+}

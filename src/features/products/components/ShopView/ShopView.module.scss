@@ -1,0 +1,136 @@
+@use 'abstracts' as *;
+
+.shopView {
+  display: grid;
+  gap: space(8);
+}
+
+.shopViewSidebar {
+  display: none;
+}
+
+.shopViewSidebarTitle {
+  margin-block-end: space(2);
+  @include text(xl);
+}
+
+.shopViewMain {
+  min-inline-size: 0;
+}
+
+.shopViewToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(3);
+  margin-block-end: space(4);
+}
+
+.shopViewCount {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.shopViewToolbarActions {
+  @include flex-row-center;
+  gap: space(2);
+}
+
+.shopViewSort {
+  flex-direction: row;
+  align-items: center;
+  gap: space(2);
+}
+
+.shopViewSort select {
+  inline-size: auto;
+}
+
+.shopViewSortLabel {
+  font-weight: token(weight-regular);
+  color: color(text-muted);
+  white-space: nowrap;
+}
+
+.shopViewChips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(2);
+  margin: 0 0 space(6);
+  padding: 0;
+  list-style: none;
+}
+
+.shopViewChip {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding-block: space(1);
+  padding-inline: space(3) space(2);
+  border: 0;
+  border-radius: radius(pill);
+  background-color: color(surface-sunken);
+  @include text(xs, $weight: medium);
+}
+
+@include on-hover {
+  .shopViewChip:hover {
+    background-color: color(border);
+  }
+}
+
+.shopViewClear {
+  padding: space(1) space(2);
+  border: 0;
+  background: none;
+  color: color(text-muted);
+  @include text(xs);
+  text-decoration: underline;
+  text-underline-offset: token(underline-offset-sm);
+}
+
+@include on-hover {
+  .shopViewClear:hover {
+    color: color(text);
+  }
+}
+
+.shopViewResults {
+  transition: opacity token(duration-normal) token(ease-out);
+}
+
+.shopViewIsPending {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.shopViewDrawerFooter {
+  display: flex;
+  gap: space(2);
+}
+
+@include mq(xl) {
+  .shopView {
+    grid-template-columns: rem(240) minmax(0, 1fr);
+    gap: space(12);
+  }
+
+  .shopViewSidebar {
+    display: block;
+    position: sticky;
+    inset-block-start: calc(token(header-height) + space(6));
+    align-self: start;
+    max-block-size: calc(100dvh - token(header-height) - space(12));
+    overflow-y: auto;
+    padding-inline-end: space(2);
+  }
+
+  .shopViewFilterButton {
+    display: none;
+  }
+}

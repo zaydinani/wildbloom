@@ -1,6 +1,12 @@
 import { cn } from '@/lib/utils/cn';
 import { VisuallyHidden } from '../VisuallyHidden';
-import styles from './Spinner.module.css';
+import styles from './Spinner.module.scss';
+
+const sizeClass = {
+  sm: styles.spinnerSizeSm,
+  md: styles.spinnerSizeMd,
+  lg: styles.spinnerSizeLg,
+};
 
 export interface SpinnerProps {
   size?: 'sm' | 'md' | 'lg';
@@ -12,8 +18,11 @@ export interface SpinnerProps {
 /** Circular loading indicator that inherits the current text color. */
 export function Spinner({ size = 'md', label, className }: SpinnerProps) {
   return (
-    <span className={cn(styles.root, styles[size], className)} role={label ? 'status' : undefined}>
-      <span className={styles.ring} aria-hidden="true" />
+    <span
+      className={cn(styles.spinner, sizeClass[size], className)}
+      role={label ? 'status' : undefined}
+    >
+      <span className={styles.spinnerRing} aria-hidden="true" />
       {label && <VisuallyHidden>{label}</VisuallyHidden>}
     </span>
   );

@@ -1,0 +1,67 @@
+@use 'abstracts' as *;
+
+.productGallery {
+  @include flex-column;
+  gap: space(3);
+}
+
+.productGalleryMain {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: radius(xl);
+  background-color: color(surface-muted);
+}
+
+.productGalleryMainImage {
+  object-fit: cover;
+  animation: fade token(duration-slow) token(ease-out);
+}
+
+.productGalleryThumbs {
+  display: flex;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.productGalleryThumb {
+  position: relative;
+  display: block;
+  inline-size: rem(72);
+  block-size: rem(72);
+  padding: 0;
+  overflow: hidden;
+  border: token(border-thick) solid transparent;
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+  opacity: 0.7;
+  transition:
+    opacity token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out);
+}
+
+.productGalleryThumb img {
+  object-fit: cover;
+}
+
+.productGalleryThumbIsActive {
+  opacity: 1;
+}
+
+@include on-hover {
+  .productGalleryThumb:hover {
+    opacity: 1;
+  }
+}
+
+.productGalleryThumbIsActive {
+  border-color: color(primary);
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,55 @@
+@use 'abstracts' as *;
+
+.card {
+  position: relative;
+  @include flex-column;
+  border-radius: radius(lg);
+  background-color: color(surface);
+  overflow: hidden;
+}
+
+.cardVariantOutlined {
+  border: token(border-thin) solid color(border);
+}
+
+.cardVariantElevated {
+  box-shadow: shadow(md);
+}
+
+.cardVariantFlat {
+  background-color: color(surface-muted);
+}
+
+.cardPaddingNone {
+  padding: 0;
+}
+
+.cardPaddingSm {
+  padding: space(4);
+}
+
+.cardPaddingMd {
+  padding: space(6);
+}
+
+.cardPaddingLg {
+  padding: space(8);
+}
+
+.cardIsInteractive {
+  transition:
+    transform token(duration-normal) token(ease-out),
+    box-shadow token(duration-normal) token(ease-out);
+}
+
+.cardIsInteractive:focus-within {
+  transform: translateY(calc(token(shift-sm) * -1));
+  box-shadow: shadow(lg);
+}
+
+@include on-hover {
+  .cardIsInteractive:hover {
+    transform: translateY(calc(token(shift-sm) * -1));
+    box-shadow: shadow(lg);
+  }
+}

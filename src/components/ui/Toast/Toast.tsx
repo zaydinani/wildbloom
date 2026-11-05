@@ -4,7 +4,14 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Icon, type IconName } from '../Icon';
 import { IconButton } from '../IconButton';
-import styles from './Toast.module.css';
+import styles from './Toast.module.scss';
+
+const variantClass = {
+  success: styles.toastVariantSuccess,
+  error: styles.toastVariantError,
+  info: styles.toastVariantInfo,
+  warning: styles.toastVariantWarning,
+};
 
 export type ToastVariant = 'success' | 'error' | 'info' | 'warning';
 
@@ -68,20 +75,20 @@ export function Toast({
 
   return (
     <li
-      className={cn(styles.toast, styles[variant])}
+      className={cn(styles.toast, variantClass[variant])}
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}
       onBlur={resume}
     >
-      <Icon name={variantIcon[variant]} className={styles.icon} />
-      <div className={styles.content}>
-        <p className={styles.title}>{title}</p>
-        {description && <p className={styles.description}>{description}</p>}
+      <Icon name={variantIcon[variant]} className={styles.toastIcon} />
+      <div className={styles.toastContent}>
+        <p className={styles.toastTitle}>{title}</p>
+        {description && <p className={styles.toastDescription}>{description}</p>}
         {action && (
           <button
             type="button"
-            className={styles.action}
+            className={styles.toastAction}
             onClick={() => {
               action.onClick();
               onDismiss(id);

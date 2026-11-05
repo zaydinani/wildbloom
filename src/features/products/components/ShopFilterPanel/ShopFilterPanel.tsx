@@ -7,7 +7,7 @@ import type { Category, Color, FlowerType, Occasion } from '@/lib/data/types';
 import { cn } from '@/lib/utils/cn';
 import type { ShopFilters } from '../../shopParams';
 import { usePriceRangeLabel } from '../../usePriceRangeLabel';
-import styles from './ShopFilterPanel.module.css';
+import styles from './ShopFilterPanel.module.scss';
 
 export interface ShopFilterOptions {
   categories: Category[];
@@ -35,7 +35,7 @@ export function ShopFilterPanel({ filters, options, onChange, className }: ShopF
     list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.shopFilterPanel, className)}>
       <Accordion
         headingLevel={3}
         defaultOpen={['occasion', 'category', 'flower', 'color', 'price']}
@@ -82,9 +82,9 @@ export function ShopFilterPanel({ filters, options, onChange, className }: ShopF
             id: 'flower',
             title: t('flower'),
             content: (
-              <fieldset className={styles.fieldset}>
-                <legend className={styles.srOnly}>{t('flower')}</legend>
-                <div className={styles.checkList}>
+              <fieldset className={styles.shopFilterPanelFieldset}>
+                <legend className={styles.shopFilterPanelSrOnly}>{t('flower')}</legend>
+                <div className={styles.shopFilterPanelCheckList}>
                   {options.flowerTypes.map((flower) => (
                     <Checkbox
                       key={flower.id}
@@ -101,24 +101,27 @@ export function ShopFilterPanel({ filters, options, onChange, className }: ShopF
             id: 'color',
             title: t('color'),
             content: (
-              <fieldset className={styles.fieldset}>
-                <legend className={styles.srOnly}>{t('color')}</legend>
-                <div className={styles.swatches}>
+              <fieldset className={styles.shopFilterPanelFieldset}>
+                <legend className={styles.shopFilterPanelSrOnly}>{t('color')}</legend>
+                <div className={styles.shopFilterPanelSwatches}>
                   {options.colors.map((color) => {
                     const checked = filters.colors.includes(color.id);
                     return (
                       <label
                         key={color.id}
-                        className={cn(styles.swatch, checked && styles.swatchChecked)}
+                        className={cn(
+                          styles.shopFilterPanelSwatch,
+                          checked && styles.shopFilterPanelSwatchIsChecked,
+                        )}
                       >
                         <input
                           type="checkbox"
-                          className={styles.swatchInput}
+                          className={styles.shopFilterPanelSwatchInput}
                           checked={checked}
                           onChange={() => onChange({ colors: toggle(filters.colors, color.id) })}
                         />
                         <span
-                          className={styles.swatchDot}
+                          className={styles.shopFilterPanelSwatchDot}
                           style={{ background: color.swatch }}
                           aria-hidden="true"
                         />
@@ -151,7 +154,7 @@ export function ShopFilterPanel({ filters, options, onChange, className }: ShopF
           },
         ]}
       />
-      <div className={styles.stock}>
+      <div className={styles.shopFilterPanelStock}>
         <Checkbox
           label={t('inStock')}
           checked={filters.inStock}

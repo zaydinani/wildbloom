@@ -1,7 +1,19 @@
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Icon, type IconName } from '../Icon';
-import styles from './IconButton.module.css';
+import styles from './IconButton.module.scss';
+
+const variantClass = {
+  solid: styles.iconButtonVariantSolid,
+  outline: styles.iconButtonVariantOutline,
+  ghost: styles.iconButtonVariantGhost,
+};
+
+const sizeClass = {
+  sm: styles.iconButtonSizeSm,
+  md: styles.iconButtonSizeMd,
+  lg: styles.iconButtonSizeLg,
+};
 
 export type IconButtonVariant = 'solid' | 'outline' | 'ghost';
 export type IconButtonSize = 'sm' | 'md' | 'lg';
@@ -15,7 +27,7 @@ export function iconButtonStyles({
   size = 'md',
   className,
 }: { variant?: IconButtonVariant; size?: IconButtonSize; className?: string } = {}): string {
-  return cn(styles.root, styles[variant], styles[size], className);
+  return cn(styles.iconButton, variantClass[variant], sizeClass[size], className);
 }
 
 export interface IconButtonProps extends Omit<

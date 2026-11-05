@@ -1,0 +1,42 @@
+@use 'abstracts' as *;
+
+.spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.spinnerRing {
+  inline-size: 100%;
+  block-size: 100%;
+  border: token(border-thick) solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: radius(circle);
+  animation: spin token(duration-spin) linear infinite;
+}
+
+.spinnerSizeSm {
+  inline-size: token(icon-xs);
+  block-size: token(icon-xs);
+}
+
+.spinnerSizeMd {
+  inline-size: token(icon-md);
+  block-size: token(icon-md);
+}
+
+.spinnerSizeLg {
+  inline-size: token(icon-xl);
+  block-size: token(icon-xl);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@include reduced-motion {
+  .spinnerRing {
+    animation: none;
+  }
+}

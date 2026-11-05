@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.cartDrawerList {
+  @include flex-column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cartDrawerItem {
+  padding-block: space(5);
+  border-block-end: token(border-thin) solid color(border);
+}
+
+.cartDrawerItem:first-child {
+  padding-block-start: 0;
+}
+
+.cartDrawerFooter {
+  @include flex-column;
+  gap: space(3);
+}
+
+.cartDrawerSubtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.cartDrawerSubtotal strong {
+  @include text(lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cartDrawerNote {
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.cartDrawerActions {
+  display: grid;
+  gap: space(2);
+}
+
+.cartDrawerEmpty {
+  @include flex-column;
+  align-items: center;
+  justify-content: center;
+  gap: space(4);
+  min-block-size: 60%;
+  text-align: center;
+}

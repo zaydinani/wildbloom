@@ -1,0 +1,110 @@
+@use 'abstracts' as *;
+
+.radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: space(3);
+  cursor: pointer;
+}
+
+.radio:has(:disabled) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.radioInput {
+  appearance: none;
+  flex-shrink: 0;
+  inline-size: rem(20);
+  block-size: rem(20);
+  margin: 0;
+  margin-block-start: rem(1.6);
+  border: token(border-regular) solid color(border-strong);
+  border-radius: radius(circle);
+  background-color: color(surface);
+  cursor: inherit;
+  transition:
+    border-color token(duration-fast) token(ease-out),
+    box-shadow token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .radioInput:hover:not(:disabled) {
+    border-color: color(text-muted);
+  }
+}
+
+.radioInput:checked {
+  border-color: color(primary);
+  box-shadow: inset 0 0 0 token(ring-inset) color(surface);
+  background-color: color(primary);
+}
+
+.radioInput:focus-visible {
+  outline: none;
+  box-shadow:
+    inset 0 0 0 token(ring-inset) color(surface),
+    shadow(focus);
+}
+
+.radioText {
+  @include flex-column;
+  gap: space(1);
+  padding-block-start: rem(1.6);
+}
+
+.radioLabel {
+  @include text(sm, $weight: medium, $leading: snug);
+}
+
+.radioDescription {
+  @include text(xs);
+  color: color(text-muted);
+}
+
+/* Card variant: the whole tile is the hit area, the dot is hidden. */
+.radioVariantCard {
+  position: relative;
+  padding: space(3) space(4);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(md);
+  background-color: color(surface);
+  transition:
+    border-color token(duration-fast) token(ease-out),
+    background-color token(duration-fast) token(ease-out),
+    box-shadow token(duration-fast) token(ease-out);
+}
+
+.radioVariantCard .radioInput {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  opacity: 0;
+}
+
+.radioVariantCard .radioText {
+  padding: 0;
+}
+
+@include on-hover {
+  .radioVariantCard:hover:not(:has(:disabled)) {
+    border-color: color(text-muted);
+  }
+}
+
+.radioVariantCard:has(:checked) {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+  box-shadow: inset 0 0 0 token(border-thin) color(primary);
+}
+
+.radioVariantCard:has(:focus-visible) {
+  box-shadow:
+    inset 0 0 0 token(border-thin) color(primary),
+    shadow(focus);
+}

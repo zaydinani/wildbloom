@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { Input } from '@/components/ui';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import type { FieldErrors } from '../../schema';
-import styles from './CustomerFields.module.css';
+import styles from './CustomerFields.module.scss';
 
 export interface CustomerFieldsProps {
   values: CheckoutForm['customer'];
@@ -18,10 +18,10 @@ export function CustomerFields({ values, errors, onChange }: CustomerFieldsProps
   const errorFor = useFieldError(errors);
 
   return (
-    <div className={styles.grid}>
+    <div className={styles.customerFieldsGrid}>
       <Input
         id={fieldId('fullName')}
-        className={styles.wide}
+        className={styles.customerFieldsWide}
         label={t('fullName')}
         autoComplete="name"
         required

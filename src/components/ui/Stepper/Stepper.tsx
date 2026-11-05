@@ -1,6 +1,12 @@
 import { cn } from '@/lib/utils/cn';
 import { Icon } from '../Icon';
-import styles from './Stepper.module.css';
+import styles from './Stepper.module.scss';
+
+const stateClass = {
+  done: styles.stepperIsDone,
+  current: styles.stepperIsCurrent,
+  upcoming: styles.stepperIsUpcoming,
+};
 
 export interface StepperProps {
   steps: string[];
@@ -16,30 +22,34 @@ export interface StepperProps {
 /** Numbered progress indicator for multi-step flows. Completed steps can be revisited. */
 export function Stepper({ steps, current, label, onStepClick, className }: StepperProps) {
   return (
-    <nav aria-label={label} className={cn(styles.root, className)}>
-      <ol className={styles.list}>
+    <nav aria-label={label} className={className}>
+      <ol className={styles.stepperList}>
         {steps.map((step, index) => {
           const state = index < current ? 'done' : index === current ? 'current' : 'upcoming';
           const content = (
             <>
-              <span className={styles.marker} aria-hidden="true">
+              <span className={styles.stepperMarker} aria-hidden="true">
                 {state === 'done' ? <Icon name="check" size="sm" /> : index + 1}
               </span>
-              <span className={styles.label}>{step}</span>
+              <span className={styles.stepperLabel}>{step}</span>
             </>
           );
           return (
             <li
               key={step}
-              className={cn(styles.step, styles[state])}
+              className={cn(styles.stepperStep, stateClass[state])}
               aria-current={state === 'current' ? 'step' : undefined}
             >
               {state === 'done' && onStepClick ? (
-                <button type="button" className={styles.button} onClick={() => onStepClick(index)}>
+                <button
+                  type="button"
+                  className={styles.stepperButton}
+                  onClick={() => onStepClick(index)}
+                >
                   {content}
                 </button>
               ) : (
-                <span className={styles.button}>{content}</span>
+                <span className={styles.stepperButton}>{content}</span>
               )}
             </li>
           );

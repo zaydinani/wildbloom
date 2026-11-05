@@ -1,0 +1,105 @@
+@use 'abstracts' as *;
+
+.productCard {
+  position: relative;
+  @include flex-column;
+  gap: space(3);
+}
+
+.productCardMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: radius(lg);
+  background-color: color(surface-muted);
+}
+
+.productCardImage,
+.productCardHoverImage {
+  object-fit: cover;
+  transition:
+    opacity token(duration-slow) token(ease-out),
+    transform token(duration-slow) token(ease-out);
+}
+
+.productCardHoverImage {
+  opacity: 0;
+}
+
+@include on-hover {
+  .productCard:hover .productCardImage {
+    transform: scale(1.03);
+  }
+
+  .productCard:hover .productCardHoverImage {
+    opacity: 1;
+  }
+}
+
+.productCardIsSoldOut .productCardImage {
+  filter: grayscale(0.4);
+  opacity: 0.75;
+}
+
+.productCardBadges {
+  position: absolute;
+  inset-block-start: space(3);
+  inset-inline-start: space(3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(1);
+  pointer-events: none;
+}
+
+/* Sits above the stretched link so it stays independently clickable. */
+.productCardAction {
+  position: absolute;
+  z-index: z(raised);
+  inset-block-start: space(2);
+  inset-inline-end: space(2);
+}
+
+.productCardBody {
+  @include flex-column;
+  gap: space(1);
+}
+
+.productCardFooter {
+  position: relative;
+  z-index: z(raised);
+  margin-block-start: space(2);
+}
+
+.productCardName {
+  @include text(xl, $leading: snug);
+}
+
+.productCardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stretch the link over the whole card. */
+.productCardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: radius(lg);
+}
+
+.productCardLink:focus-visible {
+  outline: none;
+}
+
+.productCardLink:focus-visible::after {
+  outline: token(focus-width) solid color(focus);
+  outline-offset: token(focus-offset-md);
+}
+
+@include on-hover {
+  .productCard:hover .productCardLink {
+    text-decoration: underline;
+    text-decoration-thickness: token(border-thin);
+    text-underline-offset: token(underline-offset-sm);
+  }
+}

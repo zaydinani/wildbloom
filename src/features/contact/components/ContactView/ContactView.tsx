@@ -4,7 +4,7 @@ import { MapEmbed } from '@/components/sections';
 import { mapEmbedUrl } from '@/lib/maps';
 import { ContactDetails } from '../ContactDetails';
 import { ContactForm } from '../ContactForm';
-import styles from './ContactView.module.css';
+import styles from './ContactView.module.scss';
 
 /** Contact page body: message form, shop details and map. */
 export function ContactView() {
@@ -12,19 +12,19 @@ export function ContactView() {
   const t = useTranslations('contact');
 
   return (
-    <Container size="xl" className={styles.root}>
-      <div className={styles.grid}>
-        <section aria-labelledby="contact-form-title" className={styles.form}>
-          <h2 id="contact-form-title" className={styles.title}>
+    <Container size="xl" className={styles.contactView}>
+      <div className={styles.contactViewGrid}>
+        <section aria-labelledby="contact-form-title" className={styles.contactViewForm}>
+          <h2 id="contact-form-title" className={styles.contactViewTitle}>
             {t('form.title')}
           </h2>
-          <p className={styles.intro}>{t('form.intro')}</p>
+          <p className={styles.contactViewIntro}>{t('form.intro')}</p>
           <ContactForm />
         </section>
         <ContactDetails />
       </div>
-      <section aria-labelledby="contact-map-title" className={styles.map}>
-        <h2 id="contact-map-title" className={styles.title}>
+      <section aria-labelledby="contact-map-title" className={styles.contactViewMap}>
+        <h2 id="contact-map-title" className={styles.contactViewTitle}>
           {t('mapTitle')}
         </h2>
         <MapEmbed src={mapEmbedUrl(locale)} title={t('mapLabel')} />

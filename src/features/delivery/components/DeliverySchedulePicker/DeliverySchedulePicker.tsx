@@ -15,7 +15,7 @@ import {
   isSameDayOpen,
   type ShopClock,
 } from '../../schedule';
-import styles from './DeliverySchedulePicker.module.css';
+import styles from './DeliverySchedulePicker.module.scss';
 
 export interface DeliverySchedulePickerProps {
   clock: ShopClock;
@@ -45,19 +45,22 @@ export function DeliverySchedulePicker({
   const cutoff = formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale);
 
   return (
-    <div className={styles.root}>
-      <fieldset className={styles.fieldset} aria-describedby={`${groupName}-hint`}>
-        <legend className={styles.legend}>
+    <div className={styles.deliverySchedulePicker}>
+      <fieldset
+        className={styles.deliverySchedulePickerFieldset}
+        aria-describedby={`${groupName}-hint`}
+      >
+        <legend className={styles.deliverySchedulePickerLegend}>
           {t('dateLegend')}
-          <span className={styles.required} aria-hidden="true">
+          <span className={styles.deliverySchedulePickerRequired} aria-hidden="true">
             *
           </span>
         </legend>
-        <p id={`${groupName}-hint`} className={styles.hint}>
+        <p id={`${groupName}-hint`} className={styles.deliverySchedulePickerHint}>
           <Icon name="clock" size="sm" />
           {isSameDayOpen(clock) ? t('sameDayOpen', { cutoff }) : t('sameDayClosed', { cutoff })}
         </p>
-        <ul className={styles.days}>
+        <ul className={styles.deliverySchedulePickerDays}>
           {days.map((day, index) => {
             const { weekday, dayMonth } = formatDayParts(day.date, intlLocale[locale]);
             const label = index === 0 ? t('today') : index === 1 ? t('tomorrow') : weekday;
@@ -65,9 +68,9 @@ export function DeliverySchedulePicker({
               <li key={day.date}>
                 <label
                   className={cn(
-                    styles.day,
-                    date === day.date && styles.dayChecked,
-                    !day.available && styles.dayDisabled,
+                    styles.deliverySchedulePickerDay,
+                    date === day.date && styles.deliverySchedulePickerDayIsChecked,
+                    !day.available && styles.deliverySchedulePickerDayIsDisabled,
                   )}
                 >
                   <input
@@ -77,17 +80,17 @@ export function DeliverySchedulePicker({
                     checked={date === day.date}
                     disabled={!day.available}
                     onChange={() => onDateChange(day.date)}
-                    className={styles.dayInput}
+                    className={styles.deliverySchedulePickerDayInput}
                     aria-label={formatDeliveryDate(day.date, intlLocale[locale])}
                   />
-                  <span className={styles.dayName}>{label}</span>
-                  <span className={styles.dayNumber}>{dayMonth}</span>
+                  <span className={styles.deliverySchedulePickerDayName}>{label}</span>
+                  <span className={styles.deliverySchedulePickerDayNumber}>{dayMonth}</span>
                 </label>
               </li>
             );
           })}
         </ul>
-        {dateError && <p className={styles.error}>{dateError}</p>}
+        {dateError && <p className={styles.deliverySchedulePickerError}>{dateError}</p>}
       </fieldset>
 
       {date && (

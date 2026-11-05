@@ -1,0 +1,115 @@
+@use 'abstracts' as *;
+
+.addOnPicker {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.addOnPickerLegend {
+  margin-block-end: space(3);
+  padding: 0;
+  @include text(sm, $weight: semibold);
+}
+
+.addOnPickerOptional {
+  font-weight: token(weight-regular);
+  color: color(text-muted);
+}
+
+.addOnPickerList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(208), 1fr));
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.addOnPickerTile {
+  position: relative;
+  @include flex-row-center;
+  gap: space(3);
+  padding: space(2);
+  padding-inline-end: space(3);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(md);
+  background-color: color(surface);
+  cursor: pointer;
+  transition:
+    border-color token(duration-fast) token(ease-out),
+    background-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .addOnPickerTile:hover {
+    border-color: color(text-muted);
+  }
+}
+
+.addOnPickerIsChecked {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+  box-shadow: inset 0 0 0 token(border-thin) color(primary);
+}
+
+.addOnPickerTile:has(:focus-visible) {
+  box-shadow: shadow(focus);
+}
+
+/* Native checkbox covers the tile: keeps keyboard and screen readers working. */
+.addOnPickerInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.addOnPickerThumb {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: rem(56);
+  block-size: rem(56);
+  overflow: hidden;
+  border-radius: radius(sm);
+  background-color: color(surface-muted);
+}
+
+.addOnPickerThumb img {
+  object-fit: cover;
+}
+
+.addOnPickerText {
+  flex: 1;
+  @include flex-column;
+  min-inline-size: 0;
+}
+
+.addOnPickerName {
+  @include text(sm, $weight: medium, $leading: snug);
+}
+
+.addOnPickerPrice {
+  @include text(xs);
+  color: color(text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.addOnPickerCheck {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: rem(28);
+  block-size: rem(28);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(circle);
+  color: color(text-muted);
+}
+
+.addOnPickerIsChecked .addOnPickerCheck {
+  border-color: color(primary);
+  background-color: color(primary);
+  color: color(on-primary);
+}

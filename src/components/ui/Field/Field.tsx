@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './Field.module.css';
+import styles from './Field.module.scss';
 
 export interface FieldProps {
   /** id of the control inside; the label points to it. */
@@ -27,12 +27,12 @@ export function Field({ id, label, hint, error, required, children, className }:
   const { hintId, errorId } = fieldDescriptionIds(id, hint, error);
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.field, className)}>
       {label && (
-        <label htmlFor={id} className={styles.label}>
+        <label htmlFor={id} className={styles.fieldLabel}>
           {label}
           {required && (
-            <span className={styles.required} aria-hidden="true">
+            <span className={styles.fieldRequired} aria-hidden="true">
               *
             </span>
           )}
@@ -40,12 +40,12 @@ export function Field({ id, label, hint, error, required, children, className }:
       )}
       {children}
       {error && (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles.fieldError}>
           {error}
         </p>
       )}
       {hint && (
-        <p id={hintId} className={styles.hint}>
+        <p id={hintId} className={styles.fieldHint}>
           {hint}
         </p>
       )}

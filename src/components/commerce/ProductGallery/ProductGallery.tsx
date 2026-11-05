@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils/cn';
-import styles from './ProductGallery.module.css';
+import styles from './ProductGallery.module.scss';
 
 export interface ProductGalleryProps {
   images: { src: string; alt: string }[];
@@ -18,8 +18,8 @@ export function ProductGallery({ images, className }: ProductGalleryProps) {
   const active = images[activeIndex] ?? images[0];
 
   return (
-    <div className={cn(styles.root, className)}>
-      <div className={styles.main}>
+    <div className={cn(styles.productGallery, className)}>
+      <div className={styles.productGalleryMain}>
         {active && (
           <Image
             key={active.src}
@@ -28,17 +28,20 @@ export function ProductGallery({ images, className }: ProductGalleryProps) {
             fill
             priority
             sizes="(min-width: 960px) 50vw, 100vw"
-            className={styles.mainImage}
+            className={styles.productGalleryMainImage}
           />
         )}
       </div>
       {images.length > 1 && (
-        <ul className={styles.thumbs} aria-label={t('gallery')}>
+        <ul className={styles.productGalleryThumbs} aria-label={t('gallery')}>
           {images.map((image, index) => (
             <li key={image.src}>
               <button
                 type="button"
-                className={cn(styles.thumb, index === activeIndex && styles.thumbActive)}
+                className={cn(
+                  styles.productGalleryThumb,
+                  index === activeIndex && styles.productGalleryThumbIsActive,
+                )}
                 aria-label={t('showImage', { index: index + 1 })}
                 aria-pressed={index === activeIndex}
                 onClick={() => setActiveIndex(index)}

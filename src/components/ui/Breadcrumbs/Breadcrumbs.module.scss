@@ -1,0 +1,45 @@
+@use 'abstracts' as *;
+
+.breadcrumbsList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  @include text(xs);
+}
+
+.breadcrumbsItem {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  min-inline-size: 0;
+}
+
+.breadcrumbsLink {
+  color: color(text-muted);
+  text-decoration: none;
+}
+
+@include on-hover {
+  .breadcrumbsLink:hover {
+    color: color(text);
+    text-decoration: underline;
+    text-underline-offset: token(underline-offset-sm);
+  }
+}
+
+.breadcrumbsIsCurrent {
+  color: color(text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.breadcrumbsSeparator {
+  inline-size: token(icon-2xs);
+  block-size: token(icon-2xs);
+  color: color(text-subtle);
+}

@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { lineTotal, type CartLine } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { cn } from '@/lib/utils/cn';
-import styles from './OrderLineList.module.css';
+import styles from './OrderLineList.module.scss';
 
 export interface OrderLineListProps {
   lines: CartLine[];
@@ -18,23 +18,23 @@ export function OrderLineList({ lines, className }: OrderLineListProps) {
   const t = useTranslations('product');
 
   return (
-    <ul className={cn(styles.root, className)}>
+    <ul className={cn(styles.orderLineList, className)}>
       {lines.map((line) => (
-        <li key={line.key} className={styles.line}>
-          <div className={styles.thumb}>
+        <li key={line.key} className={styles.orderLineListLine}>
+          <div className={styles.orderLineListThumb}>
             {line.image.src && (
               <Image src={line.image.src} alt={line.image.alt[locale]} fill sizes="56px" />
             )}
-            <span className={styles.quantity} aria-hidden="true">
+            <span className={styles.orderLineListQuantity} aria-hidden="true">
               {line.quantity}
             </span>
           </div>
-          <div className={styles.info}>
-            <p className={styles.name}>
-              <span className={styles.srOnly}>{line.quantity} × </span>
+          <div className={styles.orderLineListInfo}>
+            <p className={styles.orderLineListName}>
+              <span className={styles.orderLineListSrOnly}>{line.quantity} × </span>
               {line.name[locale]}
             </p>
-            <p className={styles.details}>
+            <p className={styles.orderLineListDetails}>
               {[
                 line.showSize ? t(`sizes.${line.size}`) : null,
                 ...line.addOns.map((addOn) => `+ ${addOn.name[locale]}`),
@@ -43,7 +43,7 @@ export function OrderLineList({ lines, className }: OrderLineListProps) {
                 .join(' · ')}
             </p>
           </div>
-          <p className={styles.total}>{formatMoney(lineTotal(line), locale)}</p>
+          <p className={styles.orderLineListTotal}>{formatMoney(lineTotal(line), locale)}</p>
         </li>
       ))}
     </ul>

@@ -1,0 +1,53 @@
+@use 'abstracts' as *;
+
+.skeleton {
+  display: block;
+  inline-size: 100%;
+  background-color: color(surface-sunken);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, color(surface) 70%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: shimmer token(duration-shimmer) ease-in-out infinite;
+}
+
+.skeletonVariantText {
+  block-size: 0.875em;
+  border-radius: radius(xs);
+}
+
+.skeletonVariantRect {
+  block-size: rem(128);
+  border-radius: radius(md);
+}
+
+.skeletonVariantCircle {
+  inline-size: rem(48);
+  block-size: rem(48);
+  border-radius: radius(circle);
+}
+
+.skeletonStack {
+  @include flex-column;
+  gap: space(2);
+  inline-size: 100%;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+@include reduced-motion {
+  .skeleton {
+    animation: none;
+  }
+}

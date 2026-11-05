@@ -3,7 +3,12 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Radio, type RadioVariant } from '../Radio';
-import styles from './RadioGroup.module.css';
+import styles from './RadioGroup.module.scss';
+
+const orientationClass = {
+  vertical: styles.radioGroupOrientationVertical,
+  horizontal: styles.radioGroupOrientationHorizontal,
+};
 
 export interface RadioGroupOption {
   value: string;
@@ -54,20 +59,28 @@ export function RadioGroup({
 
   return (
     <fieldset
-      className={cn(styles.root, className)}
+      className={cn(styles.radioGroup, className)}
       disabled={disabled}
       aria-describedby={errorId}
       aria-invalid={error ? true : undefined}
     >
-      <legend className={cn(styles.legend, hideLegend && styles.legendHidden)}>
+      <legend
+        className={cn(styles.radioGroupLegend, hideLegend && styles.radioGroupLegendIsHidden)}
+      >
         {legend}
         {required && (
-          <span className={styles.required} aria-hidden="true">
+          <span className={styles.radioGroupRequired} aria-hidden="true">
             *
           </span>
         )}
       </legend>
-      <div className={cn(styles.options, styles[orientation], variant === 'card' && styles.cards)}>
+      <div
+        className={cn(
+          styles.radioGroupOptions,
+          orientationClass[orientation],
+          variant === 'card' && styles.radioGroupVariantCards,
+        )}
+      >
         {options.map((option) => (
           <Radio
             key={option.value}
@@ -86,7 +99,7 @@ export function RadioGroup({
         ))}
       </div>
       {error && (
-        <p id={errorId} className={styles.error}>
+        <p id={errorId} className={styles.radioGroupError}>
           {error}
         </p>
       )}

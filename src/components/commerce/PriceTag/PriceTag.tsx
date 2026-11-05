@@ -2,7 +2,13 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { Money } from '@/config/types';
 import { formatMoney } from '@/lib/format/money';
 import { cn } from '@/lib/utils/cn';
-import styles from './PriceTag.module.css';
+import styles from './PriceTag.module.scss';
+
+const sizeClass = {
+  sm: styles.priceTagSizeSm,
+  md: styles.priceTagSizeMd,
+  lg: styles.priceTagSizeLg,
+};
 
 export interface PriceTagProps {
   /** Price in minor units (centimes). */
@@ -27,11 +33,11 @@ export function PriceTag({
   const t = useTranslations('product');
 
   return (
-    <p className={cn(styles.root, styles[size], className)}>
-      {from && <span className={styles.from}>{t('from')}</span>}{' '}
-      <span className={styles.amount}>{formatMoney(amount, locale)}</span>
+    <p className={cn(styles.priceTag, sizeClass[size], className)}>
+      {from && <span className={styles.priceTagFrom}>{t('from')}</span>}{' '}
+      <span className={styles.priceTagAmount}>{formatMoney(amount, locale)}</span>
       {compareAt !== undefined && compareAt > amount && (
-        <s className={styles.compareAt}>{formatMoney(compareAt, locale)}</s>
+        <s className={styles.priceTagCompareAt}>{formatMoney(compareAt, locale)}</s>
       )}
     </p>
   );

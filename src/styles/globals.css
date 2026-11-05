@@ -1,4 +1,4 @@
-/* Minimal reset + base element styles. Everything else lives in CSS Modules. */
+/* Minimal reset + base element styles. Everything else lives in SCSS Modules. */
 
 *,
 *::before,

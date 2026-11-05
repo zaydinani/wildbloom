@@ -15,7 +15,7 @@ import {
 import { cartLineKey, type CartLine } from '@/lib/cart';
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { getDefaultVariant, hasSizeChoice } from '@/lib/product';
-import styles from './Styleguide.module.css';
+import styles from './Styleguide.module.scss';
 import { Row, Section } from './StyleguideSection';
 
 /** Demo cart line built from a real product (what the cart stores). */
@@ -74,7 +74,7 @@ export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {
       </Row>
 
       <Row label="WishlistButton">
-        <div className={styles.darkTile}>
+        <div className={styles.styleguideDarkTile}>
           <WishlistButton
             active={liked.includes('demo-a')}
             onToggle={() => toggleLike('demo-a')}
@@ -101,19 +101,19 @@ export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {
       </Row>
 
       <Row label="VariantPicker">
-        <div className={styles.fullRow}>
+        <div className={styles.styleguideFullRow}>
           <VariantPicker variants={first.variants} value={size} onChange={setSize} />
         </div>
       </Row>
 
       <Row label="AddOnPicker">
-        <div className={styles.fullRow}>
+        <div className={styles.styleguideFullRow}>
           <AddOnPicker addOns={addOns} value={selectedAddOns} onChange={setSelectedAddOns} />
         </div>
       </Row>
 
       <Row label="ProductCard / ProductGrid">
-        <div className={styles.fullRow}>
+        <div className={styles.styleguideFullRow}>
           <ProductGrid
             products={products}
             renderAction={(product) => (
@@ -128,8 +128,8 @@ export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {
       </Row>
 
       <Row label="CartItem (compact / full)">
-        <div className={styles.fullRow}>
-          <div className={styles.cartDemo}>
+        <div className={styles.styleguideFullRow}>
+          <div className={styles.styleguideCartDemo}>
             <CartItem line={lines[0]!} onQuantityChange={setQuantity} onRemove={() => undefined} />
             <CartItem
               variant="full"
@@ -142,7 +142,7 @@ export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {
       </Row>
 
       <Row label="OrderLineList">
-        <div className={styles.orderDemo}>
+        <div className={styles.styleguideOrderDemo}>
           <OrderLineList lines={lines} />
         </div>
       </Row>

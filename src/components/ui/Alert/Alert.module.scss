@@ -1,0 +1,50 @@
+@use 'abstracts' as *;
+
+.alert {
+  --alert-color: var(--color-info);
+  --alert-soft: var(--color-info-soft);
+
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  padding: space(4);
+  border: token(border-thin) solid color-mix(in srgb, var(--alert-color) 30%, transparent);
+  border-radius: radius(md);
+  background-color: var(--alert-soft);
+}
+
+.alertVariantSuccess {
+  --alert-color: var(--color-success);
+  --alert-soft: var(--color-success-soft);
+}
+
+.alertVariantWarning {
+  --alert-color: var(--color-warning);
+  --alert-soft: var(--color-warning-soft);
+}
+
+.alertVariantDanger {
+  --alert-color: var(--color-danger);
+  --alert-soft: var(--color-danger-soft);
+}
+
+.alertIcon {
+  flex-shrink: 0;
+  margin-block-start: rem(1.6);
+  color: var(--alert-color);
+}
+
+.alertContent {
+  @include flex-column;
+  gap: space(1);
+  min-inline-size: 0;
+}
+
+.alertTitle {
+  @include text(sm, $weight: semibold);
+}
+
+.alertBody {
+  @include text(sm);
+  color: color(text);
+}

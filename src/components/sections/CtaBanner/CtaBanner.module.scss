@@ -1,0 +1,52 @@
+@use 'abstracts' as *;
+
+.ctaBanner {
+  padding-block: space(12);
+}
+
+.ctaBannerPanel {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(6);
+  padding: space(10) space(6);
+  border-radius: radius(xl);
+}
+
+.ctaBannerToneDark {
+  background-color: color(text);
+  color: color(text-inverse);
+}
+
+.ctaBannerToneSoft {
+  background-color: color(primary-soft);
+  color: color(text);
+}
+
+.ctaBannerText {
+  @include flex-column;
+  gap: space(3);
+  max-inline-size: rem(608);
+}
+
+.ctaBannerTitle {
+  @include text(3xl);
+}
+
+.ctaBannerDescription {
+  opacity: 0.85;
+}
+
+.ctaBannerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
+
+@include mq(md) {
+  .ctaBannerPanel {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: space(12);
+  }
+}

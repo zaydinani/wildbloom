@@ -1,0 +1,70 @@
+@use 'abstracts' as *;
+
+.cartSummary {
+  @include flex-column;
+  gap: space(5);
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(surface-muted);
+}
+
+.cartSummaryTitle {
+  @include text(2xl);
+}
+
+.cartSummaryRows {
+  @include flex-column;
+  gap: space(3);
+  margin: 0;
+}
+
+.cartSummaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: space(4);
+  @include text(sm);
+}
+
+.cartSummaryRow dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.cartSummaryZone {
+  padding-block: space(1);
+}
+
+.cartSummaryMuted {
+  color: color(text-muted);
+}
+
+.cartSummaryTotal {
+  padding-block-start: space(3);
+  border-block-start: token(border-thin) solid color(border-strong);
+  @include text(md, $weight: semibold);
+}
+
+.cartSummaryTotal dd {
+  @include text(xl);
+}
+
+.cartSummaryHint,
+.cartSummaryPayment {
+  @include flex-row-center;
+  gap: space(2);
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.cartSummaryHint svg,
+.cartSummaryPayment svg {
+  flex-shrink: 0;
+  color: color(secondary);
+}
+
+.cartSummaryActions {
+  display: grid;
+  gap: space(2);
+}

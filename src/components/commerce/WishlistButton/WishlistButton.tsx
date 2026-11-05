@@ -3,7 +3,12 @@
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui';
 import { cn } from '@/lib/utils/cn';
-import styles from './WishlistButton.module.css';
+import styles from './WishlistButton.module.scss';
+
+const variantClass = {
+  overlay: styles.wishlistButtonVariantOverlay,
+  outline: styles.wishlistButtonVariantOutline,
+};
 
 export interface WishlistButtonProps {
   /** True when the product is in the wishlist. */
@@ -29,13 +34,18 @@ export function WishlistButton({
   return (
     <button
       type="button"
-      className={cn(styles.root, styles[variant], active && styles.active, className)}
+      className={cn(
+        styles.wishlistButton,
+        variantClass[variant],
+        active && styles.wishlistButtonIsActive,
+        className,
+      )}
       aria-pressed={active}
       aria-label={t('toggleLabel', { name: productName })}
       title={active ? t('remove') : t('add')}
       onClick={onToggle}
     >
-      <Icon name={active ? 'heartFilled' : 'heart'} className={styles.icon} />
+      <Icon name={active ? 'heartFilled' : 'heart'} className={styles.wishlistButtonIcon} />
     </button>
   );
 }

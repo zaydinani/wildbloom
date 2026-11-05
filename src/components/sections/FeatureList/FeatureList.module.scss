@@ -1,0 +1,62 @@
+@use 'abstracts' as *;
+
+.featureList {
+  display: grid;
+  gap: space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@include mq(sm) {
+  .featureList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include mq(2xl) {
+  .featureList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.featureListItem {
+  display: flex;
+  align-items: flex-start;
+  gap: space(4);
+}
+
+.featureListVariantCards .featureListItem {
+  flex-direction: column;
+  padding: space(6);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.featureListIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: rem(48);
+  block-size: rem(48);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.featureListText {
+  @include flex-column;
+  gap: space(1);
+}
+
+.featureListTitle {
+  font-family: token(font-body);
+  @include text(md, $weight: semibold);
+  letter-spacing: normal;
+}
+
+.featureListBody {
+  @include text(sm);
+  color: color(text-muted);
+}

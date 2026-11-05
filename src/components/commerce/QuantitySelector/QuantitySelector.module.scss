@@ -1,0 +1,62 @@
+@use 'abstracts' as *;
+
+.quantitySelector {
+  display: inline-flex;
+  flex-direction: column;
+  gap: space(2);
+}
+
+.quantitySelectorLabel {
+  @include text(sm, $weight: semibold);
+}
+
+.quantitySelectorSrOnly {
+  position: absolute;
+  inline-size: token(pixel);
+  block-size: token(pixel);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.quantitySelectorControl {
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  padding: space(1);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(pill);
+  background-color: color(surface);
+}
+
+.quantitySelectorInput {
+  inline-size: rem(40);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+  font-weight: token(weight-semibold);
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.quantitySelectorInput::-webkit-outer-spin-button,
+.quantitySelectorInput::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.quantitySelectorInput:focus-visible {
+  outline: token(focus-width) solid color(focus);
+  border-radius: radius(xs);
+}
+
+.quantitySelectorSizeSm .quantitySelectorInput {
+  inline-size: rem(32);
+  @include text(sm);
+}
+
+.quantitySelectorSizeMd {
+  min-block-size: token(control-height-lg);
+}

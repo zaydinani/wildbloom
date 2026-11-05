@@ -1,7 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Icon } from '../Icon';
-import styles from './Accordion.module.css';
+import styles from './Accordion.module.scss';
 
 export interface AccordionItem {
   id: string;
@@ -32,19 +32,19 @@ export function Accordion({
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.accordion, className)}>
       {items.map((item) => (
         <details
           key={item.id}
-          className={styles.item}
+          className={styles.accordionItem}
           name={type === 'single' ? groupName : undefined}
           open={defaultOpen.includes(item.id) || undefined}
         >
-          <summary className={styles.summary}>
-            <Heading className={styles.title}>{item.title}</Heading>
-            <Icon name="chevronDown" size="sm" className={styles.chevron} />
+          <summary className={styles.accordionSummary}>
+            <Heading className={styles.accordionTitle}>{item.title}</Heading>
+            <Icon name="chevronDown" size="sm" className={styles.accordionChevron} />
           </summary>
-          <div className={styles.content}>{item.content}</div>
+          <div className={styles.accordionContent}>{item.content}</div>
         </details>
       ))}
     </div>

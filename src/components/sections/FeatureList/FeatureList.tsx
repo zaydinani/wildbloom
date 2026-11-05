@@ -1,7 +1,12 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui';
 import { cn } from '@/lib/utils/cn';
-import styles from './FeatureList.module.css';
+import styles from './FeatureList.module.scss';
+
+const variantClass = {
+  cards: styles.featureListVariantCards,
+  plain: undefined,
+};
 
 export interface FeatureItem {
   icon: IconName;
@@ -19,15 +24,15 @@ export interface FeatureListProps {
 /** Row of selling points (same-day delivery, hand-made…), 1→2→4 columns. */
 export function FeatureList({ items, variant = 'plain', className }: FeatureListProps) {
   return (
-    <ul className={cn(styles.root, styles[variant], className)}>
+    <ul className={cn(styles.featureList, variantClass[variant], className)}>
       {items.map((item, index) => (
-        <li key={index} className={styles.item}>
-          <span className={styles.icon}>
+        <li key={index} className={styles.featureListItem}>
+          <span className={styles.featureListIcon}>
             <Icon name={item.icon} size="lg" />
           </span>
-          <div className={styles.text}>
-            <h3 className={styles.title}>{item.title}</h3>
-            <p className={styles.body}>{item.text}</p>
+          <div className={styles.featureListText}>
+            <h3 className={styles.featureListTitle}>{item.title}</h3>
+            <p className={styles.featureListBody}>{item.text}</p>
           </div>
         </li>
       ))}

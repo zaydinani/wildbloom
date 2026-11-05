@@ -9,7 +9,7 @@ import { whatsappUrl } from '@/lib/whatsapp';
 import { Container } from '../Container';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { Logo } from '../Logo';
-import styles from './Footer.module.css';
+import styles from './Footer.module.scss';
 
 const socialIcons: Record<keyof typeof siteConfig.social, IconName> = {
   instagram: 'instagram',
@@ -29,19 +29,19 @@ export async function Footer() {
   const socialLinks = Object.entries(social) as [keyof typeof social, string][];
 
   return (
-    <footer className={styles.root}>
+    <footer className={styles.footer}>
       <Container size="xl">
-        <div className={styles.grid}>
-          <div className={styles.brand}>
+        <div className={styles.footerGrid}>
+          <div className={styles.footerBrand}>
             <Logo size="lg" />
-            <p className={styles.tagline}>{t('tagline', { city })}</p>
+            <p className={styles.footerTagline}>{t('tagline', { city })}</p>
             {socialLinks.length > 0 && (
-              <ul className={styles.social} aria-label={t('followUs')}>
+              <ul className={styles.footerSocial} aria-label={t('followUs')}>
                 {socialLinks.map(([network, url]) => (
                   <li key={network}>
                     <a
                       href={url}
-                      className={styles.socialLink}
+                      className={styles.footerSocialLink}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t(`social.${network}`)}
@@ -56,13 +56,13 @@ export async function Footer() {
 
           {footerNav.map((column) => (
             <nav key={column.titleKey} aria-labelledby={`footer-${column.titleKey}`}>
-              <h2 id={`footer-${column.titleKey}`} className={styles.heading}>
+              <h2 id={`footer-${column.titleKey}`} className={styles.footerHeading}>
                 {tNav(column.titleKey)}
               </h2>
-              <ul className={styles.links}>
+              <ul className={styles.footerLinks}>
                 {column.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className={styles.link}>
+                    <Link href={item.href} className={styles.footerLink}>
                       {tNav(item.labelKey)}
                     </Link>
                   </li>
@@ -72,9 +72,9 @@ export async function Footer() {
           ))}
 
           <div>
-            <h2 className={styles.heading}>{t('contact')}</h2>
-            <address className={styles.contact}>
-              <p className={styles.contactRow}>
+            <h2 className={styles.footerHeading}>{t('contact')}</h2>
+            <address className={styles.footerContact}>
+              <p className={styles.footerContactRow}>
                 <Icon name="mapPin" size="sm" />
                 <span>
                   {location.streetAddress}
@@ -82,20 +82,23 @@ export async function Footer() {
                   {location.postalCode} {city}, {location.country[locale]}
                 </span>
               </p>
-              <a href={`tel:${contact.phone.replace(/\s/g, '')}`} className={styles.contactRow}>
+              <a
+                href={`tel:${contact.phone.replace(/\s/g, '')}`}
+                className={styles.footerContactRow}
+              >
                 <Icon name="phone" size="sm" />
                 <span dir="ltr">{contact.phone}</span>
               </a>
               <a
                 href={whatsappUrl()}
-                className={styles.contactRow}
+                className={styles.footerContactRow}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 <Icon name="whatsapp" size="sm" />
                 <span>{t('whatsapp')}</span>
               </a>
-              <a href={`mailto:${contact.email}`} className={styles.contactRow}>
+              <a href={`mailto:${contact.email}`} className={styles.footerContactRow}>
                 <Icon name="mail" size="sm" />
                 <span>{contact.email}</span>
               </a>
@@ -103,10 +106,10 @@ export async function Footer() {
           </div>
 
           <div>
-            <h2 className={styles.heading}>{t('hours')}</h2>
-            <dl className={styles.hours}>
+            <h2 className={styles.footerHeading}>{t('hours')}</h2>
+            <dl className={styles.footerHours}>
               {hours.map((row) => (
-                <div key={row.days} className={styles.hoursRow}>
+                <div key={row.days} className={styles.footerHoursRow}>
                   <dt>{row.days}</dt>
                   <dd>{row.time}</dd>
                 </div>
@@ -115,9 +118,9 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className={styles.bottom}>
+        <div className={styles.footerBottom}>
           <p>{t('copyright', { year: new Date().getFullYear(), name: siteConfig.name })}</p>
-          <p className={styles.payment}>
+          <p className={styles.footerPayment}>
             <Icon name="truck" size="sm" />
             {t('cashOnDelivery')}
           </p>

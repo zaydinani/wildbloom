@@ -4,7 +4,12 @@ import { useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { IconButton } from '@/components/ui';
 import { cn } from '@/lib/utils/cn';
-import styles from './QuantitySelector.module.css';
+import styles from './QuantitySelector.module.scss';
+
+const sizeClass = {
+  sm: styles.quantitySelectorSizeSm,
+  md: styles.quantitySelectorSizeMd,
+};
 
 export interface QuantitySelectorProps {
   value: number;
@@ -32,11 +37,14 @@ export function QuantitySelector({
   const clamp = (quantity: number) => Math.min(max, Math.max(min, quantity));
 
   return (
-    <div className={cn(styles.root, className)}>
-      <label htmlFor={inputId} className={showLabel ? styles.label : styles.srOnly}>
+    <div className={cn(styles.quantitySelector, className)}>
+      <label
+        htmlFor={inputId}
+        className={showLabel ? styles.quantitySelectorLabel : styles.quantitySelectorSrOnly}
+      >
         {t('quantity')}
       </label>
-      <div className={cn(styles.control, styles[size])}>
+      <div className={cn(styles.quantitySelectorControl, sizeClass[size])}>
         <IconButton
           icon="minus"
           label={t('decrease')}
@@ -55,7 +63,7 @@ export function QuantitySelector({
             const parsed = Number.parseInt(event.target.value, 10);
             if (!Number.isNaN(parsed)) onChange(clamp(parsed));
           }}
-          className={styles.input}
+          className={styles.quantitySelectorInput}
         />
         <IconButton
           icon="plus"

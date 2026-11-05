@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils/cn';
 import { Container } from '../Container';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { Logo } from '../Logo';
-import styles from './Header.module.css';
+import styles from './Header.module.scss';
 
 export interface HeaderProps {
   /** Items in the cart, shown as a badge. */
@@ -33,13 +33,13 @@ export function Header({ cartCount = 0, wishlistCount = 0, onCartClick, classNam
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className={cn(styles.root, className)}>
-      <Container size="xl" className={styles.bar}>
-        <div className={styles.start}>
+    <header className={cn(styles.header, className)}>
+      <Container size="xl" className={styles.headerBar}>
+        <div className={styles.headerStart}>
           <IconButton
             icon="menu"
             label={t('openMenu')}
-            className={styles.menuButton}
+            className={styles.headerMenuButton}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen(true)}
@@ -47,13 +47,16 @@ export function Header({ cartCount = 0, wishlistCount = 0, onCartClick, classNam
           <Logo label={t('home', { name: siteConfig.name })} />
         </div>
 
-        <nav aria-label={t('mainNav')} className={styles.nav}>
-          <ul className={styles.navList}>
+        <nav aria-label={t('mainNav')} className={styles.headerNav}>
+          <ul className={styles.headerNavList}>
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={cn(styles.navLink, isActive(item.href) && styles.navLinkActive)}
+                  className={cn(
+                    styles.headerNavLink,
+                    isActive(item.href) && styles.headerNavLinkIsActive,
+                  )}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                 >
                   {tNav(item.labelKey)}
@@ -63,15 +66,15 @@ export function Header({ cartCount = 0, wishlistCount = 0, onCartClick, classNam
           </ul>
         </nav>
 
-        <div className={styles.actions}>
-          <LanguageSwitcher className={styles.desktopOnly} />
+        <div className={styles.headerActions}>
+          <LanguageSwitcher className={styles.headerDesktopOnly} />
           <Link
             href="/wishlist"
             className={iconButtonStyles()}
             aria-label={t('wishlist', { count: wishlistCount })}
           >
             <Icon name="heart" />
-            {wishlistCount > 0 && <span className={styles.count}>{wishlistCount}</span>}
+            {wishlistCount > 0 && <span className={styles.headerCount}>{wishlistCount}</span>}
           </Link>
           <Link
             href="/cart"
@@ -86,7 +89,7 @@ export function Header({ cartCount = 0, wishlistCount = 0, onCartClick, classNam
             }}
           >
             <Icon name="bag" />
-            {cartCount > 0 && <span className={styles.count}>{cartCount}</span>}
+            {cartCount > 0 && <span className={styles.headerCount}>{cartCount}</span>}
           </Link>
         </div>
       </Container>
@@ -101,12 +104,15 @@ export function Header({ cartCount = 0, wishlistCount = 0, onCartClick, classNam
         footer={<LanguageSwitcher variant="full" />}
       >
         <nav id="mobile-menu" aria-label={t('mainNav')}>
-          <ul className={styles.mobileList}>
+          <ul className={styles.headerMobileList}>
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={cn(styles.mobileLink, isActive(item.href) && styles.navLinkActive)}
+                  className={cn(
+                    styles.headerMobileLink,
+                    isActive(item.href) && styles.headerNavLinkIsActive,
+                  )}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   onClick={() => setMenuOpen(false)}
                 >

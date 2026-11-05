@@ -31,7 +31,7 @@ import { CheckoutStep } from '../CheckoutStep';
 import { CustomerFields } from '../CustomerFields';
 import { DeliveryFields } from '../DeliveryFields';
 import { ReviewFields } from '../ReviewFields';
-import styles from './CheckoutView.module.css';
+import styles from './CheckoutView.module.scss';
 
 const STEPS = ['customer', 'delivery', 'review'] as const;
 
@@ -265,12 +265,12 @@ export function CheckoutView() {
 
   if (lines.length === 0 && !placing) {
     return (
-      <div className={styles.empty}>
-        <span className={styles.emptyIcon}>
+      <div className={styles.checkoutViewEmpty}>
+        <span className={styles.checkoutViewEmptyIcon}>
           <Icon name="bag" size="lg" />
         </span>
-        <h2 className={styles.emptyTitle}>{t('emptyTitle')}</h2>
-        <p className={styles.emptyText}>{t('emptyText')}</p>
+        <h2 className={styles.checkoutViewEmptyTitle}>{t('emptyTitle')}</h2>
+        <p className={styles.checkoutViewEmptyText}>{t('emptyText')}</p>
         <Link href="/shop" className={buttonStyles({ size: 'lg' })}>
           {t('emptyAction')}
         </Link>
@@ -281,8 +281,8 @@ export function CheckoutView() {
   const fee = deliveryFee(zoneId, subtotal);
 
   return (
-    <div className={styles.root}>
-      <div className={styles.main}>
+    <div className={styles.checkoutView}>
+      <div className={styles.checkoutViewMain}>
         <Stepper
           label={t('stepsLabel')}
           steps={STEPS.map((key) => t(`steps.${key}`))}
@@ -357,11 +357,11 @@ export function CheckoutView() {
         )}
       </div>
 
-      <aside className={styles.aside} aria-label={t('summaryLabel')}>
+      <aside className={styles.checkoutViewAside} aria-label={t('summaryLabel')}>
         <CartSummary title={t('summaryTitle')} subtotal={subtotal} zoneId={zoneId}>
-          <OrderLineList lines={lines} className={styles.lines} />
+          <OrderLineList lines={lines} className={styles.checkoutViewLines} />
         </CartSummary>
-        <Link href="/cart" className={styles.editCart}>
+        <Link href="/cart" className={styles.checkoutViewEditCart}>
           {t('editCart')}
         </Link>
       </aside>

@@ -1,0 +1,21 @@
+@use 'abstracts' as *;
+
+.skipLink {
+  position: fixed;
+  inset-block-start: space(2);
+  inset-inline-start: space(2);
+  z-index: z(toast);
+  padding: space(3) space(5);
+  border-radius: radius(pill);
+  background-color: color(text);
+  color: color(text-inverse);
+  @include text(sm, $weight: semibold);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform token(duration-fast) token(ease-out);
+}
+
+.skipLink:focus-visible {
+  transform: none;
+  outline-offset: token(focus-offset-sm);
+}

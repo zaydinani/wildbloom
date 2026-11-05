@@ -1,0 +1,17 @@
+// Compile-time values only. Design tokens stay in tokens.css as custom properties.
+
+// Media queries can't read custom properties, so breakpoints have to live here.
+$breakpoints: (
+  2xs: 480px,
+  xs: 560px,
+  sm: 640px,
+  md: 768px,
+  lg: 900px,
+  xl: 960px,
+  2xl: 1024px,
+  3xl: 1100px,
+  4xl: 1200px,
+);
+
+// Pixels per rem at the browser's default font size.
+$rem-base: 16;

@@ -1,0 +1,17 @@
+@use 'abstracts' as *;
+
+.inputField {
+  position: relative;
+  @include flex-row-center;
+}
+
+.inputIcon {
+  position: absolute;
+  inset-inline-start: space(3);
+  color: color(text-muted);
+  pointer-events: none;
+}
+
+.inputHasIcon {
+  padding-inline-start: space(10);
+}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type FormEvent, type ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
-import styles from './CheckoutStep.module.css';
+import styles from './CheckoutStep.module.scss';
 
 export interface CheckoutStepProps {
   title: string;
@@ -39,15 +39,15 @@ export function CheckoutStep({
   };
 
   return (
-    <form className={styles.root} onSubmit={handleSubmit} noValidate>
-      <header className={styles.header}>
-        <h2 ref={headingRef} tabIndex={-1} className={styles.title}>
+    <form className={styles.checkoutStep} onSubmit={handleSubmit} noValidate>
+      <header className={styles.checkoutStepHeader}>
+        <h2 ref={headingRef} tabIndex={-1} className={styles.checkoutStepTitle}>
           {title}
         </h2>
-        {description && <p className={styles.description}>{description}</p>}
+        {description && <p className={styles.checkoutStepDescription}>{description}</p>}
       </header>
-      <div className={styles.body}>{children}</div>
-      <div className={styles.nav}>
+      <div className={styles.checkoutStepBody}>{children}</div>
+      <div className={styles.checkoutStepNav}>
         {onBack && (
           <Button variant="ghost" iconStart="arrowStart" onClick={onBack} disabled={submitting}>
             {t('back')}
@@ -58,7 +58,7 @@ export function CheckoutStep({
           size="lg"
           iconEnd="arrowEnd"
           loading={submitting}
-          className={styles.submit}
+          className={styles.checkoutStepSubmit}
         >
           {submitLabel}
         </Button>

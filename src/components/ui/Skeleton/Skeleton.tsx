@@ -1,6 +1,12 @@
 import type { CSSProperties } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './Skeleton.module.css';
+import styles from './Skeleton.module.scss';
+
+const variantClass = {
+  text: styles.skeletonVariantText,
+  rect: styles.skeletonVariantRect,
+  circle: styles.skeletonVariantCircle,
+};
 
 export interface SkeletonProps {
   /** `text` = line of text, `rect` = block (images, cards), `circle` = avatar. */
@@ -18,11 +24,11 @@ export interface SkeletonProps {
 export function Skeleton({ variant = 'text', width, height, lines = 1, className }: SkeletonProps) {
   if (variant === 'text' && lines > 1) {
     return (
-      <span className={cn(styles.stack, className)} aria-hidden="true">
+      <span className={cn(styles.skeletonStack, className)} aria-hidden="true">
         {Array.from({ length: lines }, (_, index) => (
           <span
             key={index}
-            className={cn(styles.root, styles.text)}
+            className={cn(styles.skeleton, styles.skeletonVariantText)}
             style={{ width: index === lines - 1 ? '60%' : width, height }}
           />
         ))}
@@ -32,7 +38,7 @@ export function Skeleton({ variant = 'text', width, height, lines = 1, className
 
   return (
     <span
-      className={cn(styles.root, styles[variant], className)}
+      className={cn(styles.skeleton, variantClass[variant], className)}
       style={{ width, height: variant === 'circle' ? (height ?? width) : height }}
       aria-hidden="true"
     />

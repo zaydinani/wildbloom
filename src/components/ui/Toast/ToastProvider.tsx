@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { Toast, type ToastData } from './Toast';
-import styles from './Toast.module.css';
+import styles from './Toast.module.scss';
 
 export type ToastOptions = Omit<ToastData, 'id'>;
 
@@ -51,8 +51,8 @@ export function ToastProvider({
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <section aria-label={regionLabel} className={styles.region}>
-        <ol className={styles.viewport} aria-live="polite" aria-relevant="additions">
+      <section aria-label={regionLabel} className={styles.toastRegion}>
+        <ol className={styles.toastViewport} aria-live="polite" aria-relevant="additions">
           {toasts.map((data) => (
             <Toast key={data.id} {...data} onDismiss={dismiss} dismissLabel={dismissLabel} />
           ))}

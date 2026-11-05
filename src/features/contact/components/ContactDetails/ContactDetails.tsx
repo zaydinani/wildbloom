@@ -6,17 +6,17 @@ import { formatOpeningHours } from '@/lib/format/hours';
 import { directionsUrl } from '@/lib/maps';
 import { cn } from '@/lib/utils/cn';
 import { whatsappUrl } from '@/lib/whatsapp';
-import styles from './ContactDetails.module.css';
+import styles from './ContactDetails.module.scss';
 
 function Row({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) {
   return (
-    <div className={styles.row}>
-      <span className={styles.icon}>
+    <div className={styles.contactDetailsRow}>
+      <span className={styles.contactDetailsIcon}>
         <Icon name={icon} />
       </span>
       <div>
-        <p className={styles.rowTitle}>{title}</p>
-        <div className={styles.rowBody}>{children}</div>
+        <p className={styles.contactDetailsRowTitle}>{title}</p>
+        <div className={styles.contactDetailsRowBody}>{children}</div>
       </div>
     </div>
   );
@@ -34,7 +34,7 @@ export function ContactDetails({ className }: ContactDetailsProps) {
   const hours = formatOpeningHours(siteConfig.hours, locale);
 
   return (
-    <address className={cn(styles.root, className)}>
+    <address className={cn(styles.contactDetails, className)}>
       <Row icon="mapPin" title={t('address')}>
         <p>
           {location.streetAddress}
@@ -59,7 +59,7 @@ export function ContactDetails({ className }: ContactDetailsProps) {
         <a href={`mailto:${contact.email}`}>{contact.email}</a>
       </Row>
       <Row icon="clock" title={t('hours')}>
-        <dl className={styles.hours}>
+        <dl className={styles.contactDetailsHours}>
           {hours.map((row) => (
             <div key={row.days}>
               <dt>{row.days}</dt>

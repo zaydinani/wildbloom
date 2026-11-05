@@ -1,6 +1,13 @@
 import type { ElementType, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
-import styles from './Container.module.css';
+import styles from './Container.module.scss';
+
+const sizeClass = {
+  sm: styles.containerSizeSm,
+  md: styles.containerSizeMd,
+  lg: styles.containerSizeLg,
+  xl: styles.containerSizeXl,
+};
 
 export interface ContainerProps {
   children: ReactNode;
@@ -17,5 +24,7 @@ export function Container({
   as: Component = 'div',
   className,
 }: ContainerProps) {
-  return <Component className={cn(styles.root, styles[size], className)}>{children}</Component>;
+  return (
+    <Component className={cn(styles.container, sizeClass[size], className)}>{children}</Component>
+  );
 }

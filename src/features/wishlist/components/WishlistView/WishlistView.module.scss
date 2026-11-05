@@ -1,0 +1,51 @@
+@use 'abstracts' as *;
+
+.wishlistView {
+  @include flex-column;
+  gap: space(6);
+}
+
+.wishlistViewToolbar {
+  @include flex-row-center;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.wishlistViewCount {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.wishlistViewSkeletons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(rem(192), 1fr));
+  gap: space(6);
+}
+
+.wishlistViewEmpty {
+  @include flex-column;
+  align-items: center;
+  gap: space(4);
+  padding-block: space(12);
+  text-align: center;
+}
+
+.wishlistViewEmptyIcon {
+  display: grid;
+  place-items: center;
+  inline-size: rem(72);
+  block-size: rem(72);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.wishlistViewEmptyTitle {
+  @include text(3xl);
+}
+
+.wishlistViewEmptyText {
+  max-inline-size: rem(416);
+  margin-block-end: space(2);
+  color: color(text-muted);
+}

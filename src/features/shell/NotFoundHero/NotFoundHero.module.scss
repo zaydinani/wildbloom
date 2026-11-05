@@ -1,0 +1,55 @@
+@use 'abstracts' as *;
+
+.notFoundHero {
+  @include flex-column;
+  align-items: center;
+  gap: space(4);
+  padding: space(16) token(gutter);
+  text-align: center;
+}
+
+.notFoundHeroIcon {
+  display: grid;
+  place-items: center;
+  inline-size: rem(72);
+  block-size: rem(72);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+  animation: droop token(duration-droop) token(ease-in-out) infinite alternate;
+}
+
+.notFoundHeroCode {
+  @include text(xs, $weight: semibold, $tracking: 2xl);
+  color: color(primary);
+}
+
+.notFoundHeroTitle {
+  @include text(4xl);
+}
+
+.notFoundHeroText {
+  max-inline-size: rem(512);
+  @include text(lg);
+  color: color(text-muted);
+}
+
+.notFoundHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: space(3);
+  margin-block-start: space(2);
+}
+
+@keyframes droop {
+  to {
+    transform: rotate(-12deg);
+  }
+}
+
+@include reduced-motion {
+  .notFoundHeroIcon {
+    animation: none;
+  }
+}

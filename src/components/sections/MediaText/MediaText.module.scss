@@ -1,0 +1,72 @@
+@use 'abstracts' as *;
+
+.mediaText {
+  padding-block: space(12);
+}
+
+.mediaTextLayout {
+  display: grid;
+  gap: space(8);
+  align-items: center;
+}
+
+.mediaTextMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: color(surface-muted);
+}
+
+.mediaTextShapeRounded {
+  border-radius: radius(xl);
+}
+
+.mediaTextShapeArch {
+  border-radius: radius(pill) radius(pill) radius(xl) radius(xl);
+}
+
+.mediaTextImage {
+  object-fit: cover;
+}
+
+.mediaTextContent {
+  @include flex-column;
+  gap: space(4);
+}
+
+.mediaTextEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary);
+}
+
+.mediaTextTitle {
+  @include text(3xl);
+}
+
+.mediaTextBody {
+  @include flex-column;
+  gap: space(4);
+  max-inline-size: rem(576);
+  color: color(text-muted);
+  @include text(lg);
+}
+
+@include mq(xl) {
+  .mediaText {
+    padding-block: space(16);
+  }
+
+  .mediaTextLayout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: space(16);
+  }
+
+  .mediaTextMedia {
+    max-block-size: rem(640);
+  }
+
+  .mediaTextIsReversed .mediaTextMedia {
+    order: 2;
+  }
+}

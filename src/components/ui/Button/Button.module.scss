@@ -1,0 +1,128 @@
+@use 'abstracts' as *;
+
+.button {
+  @include inline-flex-center;
+  gap: space(2);
+  border: token(border-thin) solid transparent;
+  border-radius: radius(pill);
+  font-family: token(font-body);
+  font-weight: token(weight-semibold);
+  line-height: token(leading-none);
+  letter-spacing: token(tracking-xs);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out),
+    color token(duration-fast) token(ease-out),
+    box-shadow token(duration-fast) token(ease-out),
+    transform token(duration-fast) token(ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(token(shift-xs));
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow: shadow(focus);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.buttonLabel {
+  display: inline-block;
+}
+
+/* Sizes */
+.buttonSizeSm {
+  min-block-size: token(control-height-sm);
+  padding-inline: space(4);
+  @include text(sm);
+}
+
+.buttonSizeMd {
+  min-block-size: token(control-height-md);
+  padding-inline: space(6);
+  @include text(sm);
+}
+
+.buttonSizeLg {
+  min-block-size: token(control-height-lg);
+  padding-inline: space(8);
+  @include text(md);
+}
+
+.buttonIsFullWidth {
+  inline-size: 100%;
+}
+
+/* Variants */
+.buttonVariantPrimary {
+  background-color: color(primary);
+  color: color(on-primary);
+}
+
+@include on-hover {
+  .buttonVariantPrimary:hover:not(:disabled) {
+    background-color: color(primary-hover);
+  }
+}
+
+.buttonVariantSecondary {
+  background-color: color(secondary);
+  color: color(on-secondary);
+}
+
+@include on-hover {
+  .buttonVariantSecondary:hover:not(:disabled) {
+    background-color: color(secondary-hover);
+  }
+}
+
+.buttonVariantOutline {
+  background-color: transparent;
+  border-color: color(border-strong);
+  color: color(text);
+}
+
+@include on-hover {
+  .buttonVariantOutline:hover:not(:disabled) {
+    border-color: color(text);
+    background-color: color(surface);
+  }
+}
+
+.buttonVariantGhost {
+  background-color: transparent;
+  color: color(text);
+}
+
+@include on-hover {
+  .buttonVariantGhost:hover:not(:disabled) {
+    background-color: color(surface-muted);
+  }
+}
+
+.buttonVariantLink {
+  min-block-size: auto;
+  padding-inline: 0;
+  border-radius: radius(xs);
+  background-color: transparent;
+  color: color(primary);
+  text-decoration: underline;
+  text-decoration-thickness: token(border-thin);
+  text-underline-offset: token(underline-offset-md);
+}
+
+@include on-hover {
+  .buttonVariantLink:hover:not(:disabled) {
+    color: color(primary-hover);
+  }
+}

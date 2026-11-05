@@ -6,7 +6,7 @@ import { z } from 'zod';
 import { Alert, Button, Input, Select, Textarea } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { whatsappUrl } from '@/lib/whatsapp';
-import styles from './ContactForm.module.css';
+import styles from './ContactForm.module.scss';
 
 const topics = ['order', 'event', 'other'] as const;
 type Topic = (typeof topics)[number];
@@ -72,7 +72,7 @@ export function ContactForm() {
   };
 
   return (
-    <form className={styles.root} onSubmit={onSubmit} noValidate>
+    <form className={styles.contactForm} onSubmit={onSubmit} noValidate>
       {sent && (
         <Alert variant="success" title={t('sentTitle')}>
           {t('sentText')}
@@ -85,7 +85,7 @@ export function ContactForm() {
         onChange={(event) => update('topic', event.target.value as Topic)}
         options={topics.map((topic) => ({ value: topic, label: t(`topics.${topic}`) }))}
       />
-      <div className={styles.grid}>
+      <div className={styles.contactFormGrid}>
         <Input
           id="contact-name"
           label={t('name')}
@@ -115,11 +115,11 @@ export function ContactForm() {
         error={errorFor('message')}
         onChange={(event) => update('message', event.target.value)}
       />
-      <div className={styles.actions}>
+      <div className={styles.contactFormActions}>
         <Button type="submit" size="lg" iconStart="whatsapp">
           {t('submit')}
         </Button>
-        <p className={styles.alt}>
+        <p className={styles.contactFormAlt}>
           {t('orEmail')}{' '}
           <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
         </p>

@@ -1,0 +1,71 @@
+@use 'abstracts' as *;
+
+.contactDetails {
+  @include flex-column;
+  gap: space(5);
+  padding: space(6);
+  border-radius: radius(lg);
+  background-color: color(surface-muted);
+  font-style: normal;
+}
+
+.contactDetailsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: space(4);
+}
+
+.contactDetailsIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: radius(circle);
+  background-color: color(surface);
+  color: color(primary);
+}
+
+.contactDetailsRowTitle {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.contactDetailsRowBody {
+  @include flex-column;
+  gap: space(1);
+  overflow-wrap: anywhere;
+}
+
+.contactDetailsRowBody a {
+  color: color(text);
+  text-underline-offset: token(underline-offset-sm);
+}
+
+@include on-hover {
+  .contactDetailsRowBody a:hover {
+    color: color(primary);
+  }
+}
+
+.contactDetailsHours {
+  @include flex-column;
+  gap: space(1);
+  margin: 0;
+}
+
+.contactDetailsHours div {
+  display: flex;
+  justify-content: space-between;
+  gap: space(4);
+}
+
+.contactDetailsHours dt {
+  text-transform: capitalize;
+}
+
+.contactDetailsHours dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

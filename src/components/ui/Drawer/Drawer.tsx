@@ -4,7 +4,18 @@ import { useId, type ReactNode } from 'react';
 import { useDialog } from '@/lib/hooks/useDialog';
 import { cn } from '@/lib/utils/cn';
 import { IconButton } from '../IconButton';
-import styles from './Drawer.module.css';
+import styles from './Drawer.module.scss';
+
+const sideClass = {
+  start: styles.drawerSideStart,
+  end: styles.drawerSideEnd,
+};
+
+const sizeClass = {
+  sm: styles.drawerSizeSm,
+  md: styles.drawerSizeMd,
+  lg: styles.drawerSizeLg,
+};
 
 export interface DrawerProps {
   open: boolean;
@@ -39,19 +50,19 @@ export function Drawer({
   return (
     <dialog
       ref={ref}
-      className={cn(styles.dialog, styles[side], styles[size], className)}
+      className={cn(styles.drawerDialog, sideClass[side], sizeClass[size], className)}
       aria-labelledby={titleId}
       onClick={onBackdropClick}
     >
-      <div className={styles.panel}>
-        <header className={styles.header}>
-          <h2 id={titleId} className={styles.title}>
+      <div className={styles.drawerPanel}>
+        <header className={styles.drawerHeader}>
+          <h2 id={titleId} className={styles.drawerTitle}>
             {title}
           </h2>
           <IconButton icon="close" label={closeLabel} size="sm" onClick={onClose} />
         </header>
-        <div className={styles.body}>{children}</div>
-        {footer && <footer className={styles.footer}>{footer}</footer>}
+        <div className={styles.drawerBody}>{children}</div>
+        {footer && <footer className={styles.drawerFooter}>{footer}</footer>}
       </div>
     </dialog>
   );

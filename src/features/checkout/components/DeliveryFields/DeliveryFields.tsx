@@ -8,7 +8,7 @@ import type { ShopClock } from '@/features/delivery/schedule';
 import { formatMoney } from '@/lib/format/money';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import { GIFT_MESSAGE_MAX, type FieldErrors } from '../../schema';
-import styles from './DeliveryFields.module.css';
+import styles from './DeliveryFields.module.scss';
 
 type DeliveryValues = CheckoutForm['delivery'];
 
@@ -34,8 +34,8 @@ export function DeliveryFields({
 
   return (
     <>
-      <fieldset className={styles.group}>
-        <legend className={styles.groupTitle}>{t('whereWhen')}</legend>
+      <fieldset className={styles.deliveryFieldsGroup}>
+        <legend className={styles.deliveryFieldsGroupTitle}>{t('whereWhen')}</legend>
         <Select
           id={fieldId('zoneId')}
           label={t('zone')}
@@ -81,8 +81,8 @@ export function DeliveryFields({
         </div>
       </fieldset>
 
-      <fieldset className={styles.group}>
-        <legend className={styles.groupTitle}>{t('recipient')}</legend>
+      <fieldset className={styles.deliveryFieldsGroup}>
+        <legend className={styles.deliveryFieldsGroupTitle}>{t('recipient')}</legend>
         <div data-field="sendToSelf">
           <Checkbox
             label={t('sendToSelf')}
@@ -92,7 +92,7 @@ export function DeliveryFields({
           />
         </div>
         {!values.sendToSelf && (
-          <div className={styles.grid}>
+          <div className={styles.deliveryFieldsGrid}>
             <Input
               id={fieldId('recipientName')}
               label={t('recipientName')}
@@ -116,8 +116,8 @@ export function DeliveryFields({
         )}
       </fieldset>
 
-      <fieldset className={styles.group}>
-        <legend className={styles.groupTitle}>{t('card')}</legend>
+      <fieldset className={styles.deliveryFieldsGroup}>
+        <legend className={styles.deliveryFieldsGroupTitle}>{t('card')}</legend>
         <Textarea
           id={fieldId('giftMessage')}
           label={t('giftMessage')}

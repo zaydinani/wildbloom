@@ -1,6 +1,6 @@
 import { Icon } from '@/components/ui';
 import { whatsappUrl } from '@/lib/whatsapp';
-import styles from './WhatsAppButton.module.css';
+import styles from './WhatsAppButton.module.scss';
 
 export interface WhatsAppButtonProps {
   /** Accessible name and tooltip, e.g. "Écrivez-nous sur WhatsApp". */
@@ -14,13 +14,13 @@ export function WhatsAppButton({ label, message }: WhatsAppButtonProps) {
   return (
     <a
       href={whatsappUrl(message)}
-      className={styles.root}
+      className={styles.whatsAppButton}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
     >
-      <Icon name="whatsapp" size="lg" className={styles.icon} />
+      <Icon name="whatsapp" size="lg" className={styles.whatsAppButtonIcon} />
     </a>
   );
 }

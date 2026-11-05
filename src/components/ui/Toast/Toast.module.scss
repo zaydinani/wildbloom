@@ -1,0 +1,101 @@
+@use 'abstracts' as *;
+
+.toastRegion {
+  position: fixed;
+  /* --floating-reserved keeps toasts above floating buttons (0 if none). */
+  inset-block-end: calc(space(4) + token(floating-reserved));
+  inset-inline: space(4);
+  z-index: z(toast);
+  pointer-events: none;
+}
+
+@include mq(sm) {
+  .toastRegion {
+    inset-inline-start: auto;
+    inset-inline-end: space(6);
+    inset-block-end: calc(space(6) + token(floating-reserved));
+    inline-size: token(panel-xs);
+  }
+}
+
+.toastViewport {
+  @include flex-column;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toast {
+  --toast-accent: var(--color-info);
+
+  display: flex;
+  align-items: flex-start;
+  gap: space(3);
+  padding: space(4);
+  padding-inline-end: space(2);
+  border: token(border-thin) solid color(border);
+  border-inline-start: token(border-accent) solid var(--toast-accent);
+  border-radius: radius(md);
+  background-color: color(surface);
+  box-shadow: shadow(lg);
+  pointer-events: auto;
+  animation: enter token(duration-slow) token(ease-out);
+}
+
+.toastVariantSuccess {
+  --toast-accent: var(--color-success);
+}
+
+.toastVariantError {
+  --toast-accent: var(--color-danger);
+}
+
+.toastVariantWarning {
+  --toast-accent: var(--color-warning);
+}
+
+.toastVariantInfo {
+  --toast-accent: var(--color-info);
+}
+
+.toastIcon {
+  margin-block-start: rem(1.6);
+  color: var(--toast-accent);
+}
+
+.toastContent {
+  flex: 1;
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(1);
+  min-inline-size: 0;
+  padding-block-start: rem(1.6);
+}
+
+.toastTitle {
+  @include text(sm, $weight: semibold);
+}
+
+.toastDescription {
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.toastAction {
+  margin-block-start: space(1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(primary);
+  @include text(sm, $weight: semibold);
+  text-decoration: underline;
+  text-underline-offset: token(underline-offset-sm);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(token(shift-lg));
+  }
+}

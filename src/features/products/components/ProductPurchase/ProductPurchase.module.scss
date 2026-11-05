@@ -1,0 +1,82 @@
+@use 'abstracts' as *;
+
+.productPurchase {
+  @include flex-column;
+  gap: space(6);
+}
+
+.productPurchaseNote {
+  @include flex-row-center;
+  gap: space(2);
+  padding: space(3) space(4);
+  border-radius: radius(md);
+  background-color: color(secondary-soft);
+  color: color(secondary-hover);
+  @include text(sm);
+}
+
+.productPurchaseNote svg {
+  flex-shrink: 0;
+}
+
+.productPurchaseBuy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
+
+.productPurchaseAddToCart {
+  flex: 1 1 rem(176);
+  order: 2;
+  padding-inline: space(4);
+}
+
+.productPurchaseWishlist {
+  order: 3;
+}
+
+/* Narrow phones: quantity + heart on the first row, full-width button below. */
+@include mq-down(2xs) {
+  .productPurchaseWishlist {
+    order: 2;
+    margin-inline-start: auto;
+  }
+
+  .productPurchaseAddToCart {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+.productPurchaseTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-block-start: calc(space(2) * -1);
+  @include text(sm);
+  color: color(text-muted);
+}
+
+.productPurchaseTotal strong {
+  @include text(lg);
+  color: color(text);
+  font-variant-numeric: tabular-nums;
+}
+
+.productPurchaseWhatsapp {
+  @include inline-flex-center;
+  gap: space(2);
+  min-block-size: token(control-height-lg);
+  border: token(border-thin) solid color(whatsapp);
+  border-radius: radius(pill);
+  color: color(whatsapp-text);
+  @include text(sm, $weight: semibold);
+  text-decoration: none;
+  transition: background-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .productPurchaseWhatsapp:hover {
+    background-color: color(whatsapp-soft);
+  }
+}

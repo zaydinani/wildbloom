@@ -3,7 +3,7 @@ import { Icon } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { formatMoney } from '@/lib/format/money';
 import { cn } from '@/lib/utils/cn';
-import styles from './DeliveryZoneList.module.css';
+import styles from './DeliveryZoneList.module.scss';
 
 export interface DeliveryZoneListProps {
   className?: string;
@@ -15,14 +15,14 @@ export function DeliveryZoneList({ className }: DeliveryZoneListProps) {
   const t = useTranslations('delivery');
 
   return (
-    <ul className={cn(styles.root, className)}>
+    <ul className={cn(styles.deliveryZoneList, className)}>
       {siteConfig.delivery.zones.map((zone) => (
-        <li key={zone.id} className={styles.zone}>
-          <span className={styles.name}>
+        <li key={zone.id} className={styles.deliveryZoneListZone}>
+          <span className={styles.deliveryZoneListName}>
             <Icon name="mapPin" size="sm" />
             {zone.name[locale]}
           </span>
-          <span className={styles.fee}>
+          <span className={styles.deliveryZoneListFee}>
             {zone.fee === 0 ? t('free') : formatMoney(zone.fee, locale)}
           </span>
         </li>

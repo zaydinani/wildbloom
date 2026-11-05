@@ -1,0 +1,14 @@
+@use 'abstracts' as *;
+
+.textarea {
+  padding: space(3) space(4);
+  line-height: token(leading-normal);
+  resize: vertical;
+}
+
+.textareaCount {
+  align-self: flex-end;
+  @include text(xs);
+  color: color(text-muted);
+  font-variant-numeric: tabular-nums;
+}

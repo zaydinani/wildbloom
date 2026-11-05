@@ -10,7 +10,7 @@ import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { getProductBadges } from '@/lib/product';
 import { ProductPurchase } from '../ProductPurchase';
-import styles from './ProductDetail.module.css';
+import styles from './ProductDetail.module.scss';
 
 export interface ProductDetailProps {
   product: Product;
@@ -34,17 +34,17 @@ export async function ProductDetail({
   const badges = getProductBadges(product).filter((badge) => badge !== 'soldOut');
 
   return (
-    <div className={styles.root}>
-      {breadcrumbs && <div className={styles.breadcrumbs}>{breadcrumbs}</div>}
+    <div className={styles.productDetail}>
+      {breadcrumbs && <div className={styles.productDetailBreadcrumbs}>{breadcrumbs}</div>}
       <ProductGallery
-        className={styles.gallery}
+        className={styles.productDetailGallery}
         images={product.images.map((image) => ({ src: image.src, alt: image.alt[locale] }))}
       />
 
-      <div className={styles.info}>
-        <header className={styles.header}>
+      <div className={styles.productDetailInfo}>
+        <header className={styles.productDetailHeader}>
           {badges.length > 0 && (
-            <div className={styles.badges}>
+            <div className={styles.productDetailBadges}>
               {badges.map((badge) => (
                 <Badge key={badge} variant={badge === 'new' ? 'primary' : 'secondary'} size="sm">
                   {t(`badges.${badge}`)}
@@ -52,14 +52,14 @@ export async function ProductDetail({
               ))}
             </div>
           )}
-          <h1 className={styles.title}>{product.name[locale]}</h1>
-          <p className={styles.lead}>{product.shortDescription[locale]}</p>
+          <h1 className={styles.productDetailTitle}>{product.name[locale]}</h1>
+          <p className={styles.productDetailLead}>{product.shortDescription[locale]}</p>
         </header>
 
         <ProductPurchase product={product} addOns={addOns} />
 
         <Accordion
-          className={styles.details}
+          className={styles.productDetailDetails}
           headingLevel={2}
           defaultOpen={['description']}
           items={[
@@ -88,14 +88,14 @@ export async function ProductDetail({
         />
 
         {occasions.length > 0 && (
-          <div className={styles.occasions}>
-            <h2 className={styles.occasionsTitle}>{t('occasions')}</h2>
-            <ul className={styles.occasionList}>
+          <div>
+            <h2 className={styles.productDetailOccasionsTitle}>{t('occasions')}</h2>
+            <ul className={styles.productDetailOccasionList}>
               {occasions.map((occasion) => (
                 <li key={occasion.id}>
                   <Link
                     href={{ pathname: '/occasions/[slug]', params: { slug: occasion.slug } }}
-                    className={styles.occasionLink}
+                    className={styles.productDetailOccasionLink}
                   >
                     {occasion.name[locale]}
                   </Link>

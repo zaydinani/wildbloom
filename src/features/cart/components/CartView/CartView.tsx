@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { useHydrated } from '@/lib/hooks/useHydrated';
 import { useCart } from '../../CartProvider';
 import { CartSummary } from '../CartSummary';
-import styles from './CartView.module.css';
+import styles from './CartView.module.scss';
 
 /** Full cart page: editable lines and the order summary with delivery zone. */
 export function CartView() {
@@ -17,10 +17,10 @@ export function CartView() {
 
   if (!hydrated) {
     return (
-      <div className={styles.root} aria-busy="true">
-        <div className={styles.lines}>
+      <div className={styles.cartView} aria-busy="true">
+        <div className={styles.cartViewLines}>
           {[0, 1].map((index) => (
-            <div key={index} className={styles.skeletonLine}>
+            <div key={index} className={styles.cartViewSkeletonLine}>
               <Skeleton variant="rect" width="7.5rem" height="9rem" />
               <Skeleton lines={3} />
             </div>
@@ -33,12 +33,12 @@ export function CartView() {
 
   if (lines.length === 0) {
     return (
-      <div className={styles.empty}>
-        <span className={styles.emptyIcon}>
+      <div className={styles.cartViewEmpty}>
+        <span className={styles.cartViewEmptyIcon}>
           <Icon name="bag" size="lg" />
         </span>
-        <h2 className={styles.emptyTitle}>{t('emptyTitle')}</h2>
-        <p className={styles.emptyText}>{t('emptyText')}</p>
+        <h2 className={styles.cartViewEmptyTitle}>{t('emptyTitle')}</h2>
+        <p className={styles.cartViewEmptyText}>{t('emptyText')}</p>
         <Link href="/shop" className={buttonStyles({ size: 'lg' })}>
           {t('startShopping')}
         </Link>
@@ -47,11 +47,11 @@ export function CartView() {
   }
 
   return (
-    <div className={styles.root}>
+    <div className={styles.cartView}>
       <div>
-        <ul className={styles.lines}>
+        <ul className={styles.cartViewLines}>
           {lines.map((line) => (
-            <li key={line.key} className={styles.line}>
+            <li key={line.key} className={styles.cartViewLine}>
               <CartItem
                 variant="full"
                 line={line}
@@ -61,7 +61,7 @@ export function CartView() {
             </li>
           ))}
         </ul>
-        <div className={styles.lineActions}>
+        <div className={styles.cartViewLineActions}>
           <Link href="/shop" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>
             <Icon name="arrowStart" size="sm" />
             {t('continueShopping')}
@@ -73,7 +73,7 @@ export function CartView() {
       </div>
 
       <CartSummary
-        className={styles.summary}
+        className={styles.cartViewSummary}
         subtotal={subtotal}
         zoneId={zoneId}
         onZoneChange={setZone}

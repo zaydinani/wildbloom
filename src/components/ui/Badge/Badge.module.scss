@@ -1,0 +1,74 @@
+@use 'abstracts' as *;
+
+.badge {
+  /* Each variant sets --badge-color and --badge-soft; tone decides how they're used. */
+  --badge-color: var(--color-text-muted);
+  --badge-soft: var(--color-surface-muted);
+  --badge-on: var(--color-surface);
+
+  display: inline-flex;
+  align-items: center;
+  gap: space(1);
+  border-radius: radius(pill);
+  font-weight: token(weight-semibold);
+  line-height: token(leading-none);
+  letter-spacing: token(tracking-sm);
+  white-space: nowrap;
+}
+
+.badgeSizeSm {
+  padding: space(1) space(2);
+  @include text(2xs);
+}
+
+.badgeSizeMd {
+  padding: rem(6) space(3);
+  @include text(xs);
+}
+
+.badgeToneSoft {
+  background-color: var(--badge-soft);
+  color: var(--badge-color);
+}
+
+.badgeToneSolid {
+  background-color: var(--badge-color);
+  color: var(--badge-on);
+}
+
+.badgeVariantNeutral {
+  --badge-color: var(--color-text);
+  --badge-soft: var(--color-surface-muted);
+}
+
+.badgeVariantPrimary {
+  --badge-color: var(--color-primary);
+  --badge-soft: var(--color-primary-soft);
+  --badge-on: var(--color-on-primary);
+}
+
+.badgeVariantSecondary {
+  --badge-color: var(--color-secondary-hover);
+  --badge-soft: var(--color-secondary-soft);
+  --badge-on: var(--color-on-secondary);
+}
+
+.badgeVariantSuccess {
+  --badge-color: var(--color-success);
+  --badge-soft: var(--color-success-soft);
+}
+
+.badgeVariantWarning {
+  --badge-color: var(--color-warning);
+  --badge-soft: var(--color-warning-soft);
+}
+
+.badgeVariantDanger {
+  --badge-color: var(--color-danger);
+  --badge-soft: var(--color-danger-soft);
+}
+
+.badgeVariantInfo {
+  --badge-color: var(--color-info);
+  --badge-soft: var(--color-info-soft);
+}

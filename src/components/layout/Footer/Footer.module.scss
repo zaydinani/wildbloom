@@ -1,0 +1,169 @@
+@use 'abstracts' as *;
+
+.footer {
+  margin-block-start: space(16);
+  padding-block: space(16) space(8);
+  padding-block-end: calc(space(8) + token(floating-reserved));
+  background-color: color(surface-muted);
+  border-block-start: token(border-thin) solid color(border);
+}
+
+.footerGrid {
+  display: grid;
+  gap: space(10) space(8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.footerBrand {
+  grid-column: 1 / -1;
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(4);
+}
+
+@include mq(md) {
+  .footerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@include mq(4xl) {
+  .footerGrid {
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 0.8fr)) minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .footerBrand {
+    grid-column: auto;
+  }
+}
+
+.footerTagline {
+  max-inline-size: 30ch;
+  color: color(text-muted);
+  @include text(sm);
+}
+
+.footerSocial {
+  display: flex;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerSocialLink {
+  display: grid;
+  place-items: center;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border: token(border-thin) solid color(border-strong);
+  border-radius: radius(circle);
+  color: color(text);
+  transition:
+    color token(duration-fast) token(ease-out),
+    border-color token(duration-fast) token(ease-out);
+}
+
+@include on-hover {
+  .footerSocialLink:hover {
+    border-color: color(primary);
+    color: color(primary);
+  }
+}
+
+.footerHeading {
+  margin-block-end: space(4);
+  font-family: token(font-body);
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(text-muted);
+}
+
+.footerLinks {
+  @include flex-column;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footerLink {
+  color: color(text);
+  @include text(sm);
+  text-decoration: none;
+}
+
+@include on-hover {
+  .footerLink:hover {
+    color: color(primary);
+    text-decoration: underline;
+    text-underline-offset: token(underline-offset-md);
+  }
+}
+
+.footerContact {
+  @include flex-column;
+  gap: space(3);
+  font-style: normal;
+  @include text(sm);
+}
+
+.footerContactRow {
+  display: flex;
+  align-items: flex-start;
+  gap: space(2);
+  color: color(text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.footerContactRow svg {
+  margin-block-start: rem(3.2);
+  color: color(primary);
+}
+
+@include on-hover {
+  a.footerContactRow:hover span {
+    text-decoration: underline;
+    text-underline-offset: token(underline-offset-md);
+  }
+}
+
+.footerHours {
+  @include flex-column;
+  gap: space(2);
+  @include text(sm);
+}
+
+.footerHoursRow {
+  @include flex-column;
+}
+
+.footerHoursRow dt {
+  color: color(text-muted);
+  text-transform: capitalize;
+}
+
+.footerHoursRow dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.footerBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: space(4);
+  margin-block-start: space(12);
+  padding-block-start: space(6);
+  border-block-start: token(border-thin) solid color(border);
+  color: color(text-muted);
+  @include text(xs);
+}
+
+.footerPayment {
+  display: inline-flex;
+  align-items: center;
+  gap: space(2);
+}

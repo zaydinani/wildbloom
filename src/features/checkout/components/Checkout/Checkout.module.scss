@@ -1,0 +1,18 @@
+@use 'abstracts' as *;
+
+.checkoutLoading {
+  display: grid;
+  gap: space(10);
+}
+
+.checkoutColumn {
+  @include flex-column;
+  gap: space(6);
+}
+
+@include mq(xl) {
+  .checkoutLoading {
+    grid-template-columns: minmax(0, 1fr) rem(384);
+    gap: space(12);
+  }
+}

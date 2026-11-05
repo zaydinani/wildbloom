@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils/cn';
-import styles from './MapEmbed.module.css';
+import styles from './MapEmbed.module.scss';
 
 export interface MapEmbedProps {
   /** Embed URL (Google Maps, OpenStreetMap…). */
@@ -12,14 +12,14 @@ export interface MapEmbedProps {
 /** Lazy-loaded map iframe in a rounded frame. */
 export function MapEmbed({ src, title, className }: MapEmbedProps) {
   return (
-    <div className={cn(styles.root, className)}>
+    <div className={cn(styles.mapEmbed, className)}>
       <iframe
         src={src}
         title={title}
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
         allowFullScreen
-        className={styles.frame}
+        className={styles.mapEmbedFrame}
       />
     </div>
   );

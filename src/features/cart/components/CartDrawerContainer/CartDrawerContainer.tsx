@@ -5,7 +5,7 @@ import { CartDrawer } from '@/components/commerce';
 import { buttonStyles, Icon } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useCart } from '../../CartProvider';
-import styles from './CartDrawerContainer.module.css';
+import styles from './CartDrawerContainer.module.scss';
 
 /** The site-wide cart drawer, connected to the cart. Mounted once in the layout. */
 export function CartDrawerContainer() {
@@ -43,11 +43,11 @@ export function CartDrawerContainer() {
       }
       emptyState={
         <>
-          <span className={styles.emptyIcon}>
+          <span className={styles.cartDrawerContainerEmptyIcon}>
             <Icon name="bag" size="lg" />
           </span>
-          <p className={styles.emptyTitle}>{t('emptyTitle')}</p>
-          <p className={styles.emptyText}>{t('emptyText')}</p>
+          <p className={styles.cartDrawerContainerEmptyTitle}>{t('emptyTitle')}</p>
+          <p className={styles.cartDrawerContainerEmptyText}>{t('emptyText')}</p>
           <Link href="/shop" className={buttonStyles()} onClick={closeDrawer}>
             {t('startShopping')}
           </Link>

@@ -1,7 +1,27 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { Icon, type IconName } from '../Icon';
-import styles from './Badge.module.css';
+import styles from './Badge.module.scss';
+
+const variantClass = {
+  danger: styles.badgeVariantDanger,
+  info: styles.badgeVariantInfo,
+  neutral: styles.badgeVariantNeutral,
+  primary: styles.badgeVariantPrimary,
+  secondary: styles.badgeVariantSecondary,
+  success: styles.badgeVariantSuccess,
+  warning: styles.badgeVariantWarning,
+};
+
+const toneClass = {
+  soft: styles.badgeToneSoft,
+  solid: styles.badgeToneSolid,
+};
+
+const sizeClass = {
+  sm: styles.badgeSizeSm,
+  md: styles.badgeSizeMd,
+};
 
 export type BadgeVariant =
   'neutral' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
@@ -28,7 +48,13 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={cn(styles.root, styles[variant], styles[tone], styles[size], className)}
+      className={cn(
+        styles.badge,
+        variantClass[variant],
+        toneClass[tone],
+        sizeClass[size],
+        className,
+      )}
       {...rest}
     >
       {iconStart && <Icon name={iconStart} size="sm" />}

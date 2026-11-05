@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils/cn';
 import { countActiveFilters, sortOptions, toShopHref, type ShopFilters } from '../../shopParams';
 import { usePriceRangeLabel } from '../../usePriceRangeLabel';
 import { ShopFilterPanel, type ShopFilterOptions } from '../ShopFilterPanel';
-import styles from './ShopView.module.css';
+import styles from './ShopView.module.scss';
 
 export interface ShopViewProps {
   filters: ShopFilters;
@@ -101,24 +101,24 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
   ];
 
   return (
-    <div className={styles.root}>
-      <aside className={styles.sidebar} aria-label={t('filters.title')}>
-        <h2 className={styles.sidebarTitle}>{t('filters.title')}</h2>
+    <div className={styles.shopView}>
+      <aside className={styles.shopViewSidebar} aria-label={t('filters.title')}>
+        <h2 className={styles.shopViewSidebarTitle}>{t('filters.title')}</h2>
         <ShopFilterPanel filters={filters} options={options} onChange={update} />
       </aside>
 
-      <div className={styles.main}>
-        <div className={styles.toolbar}>
-          <p className={styles.count} aria-live="polite">
+      <div className={styles.shopViewMain}>
+        <div className={styles.shopViewToolbar}>
+          <p className={styles.shopViewCount} aria-live="polite">
             {isPending && <Spinner size="sm" />}
             {t('resultCount', { count: total })}
           </p>
-          <div className={styles.toolbarActions}>
+          <div className={styles.shopViewToolbarActions}>
             <Button
               variant="outline"
               size="sm"
               iconStart="filter"
-              className={styles.filterButton}
+              className={styles.shopViewFilterButton}
               onClick={() => setDrawerOpen(true)}
               aria-haspopup="dialog"
             >
@@ -128,8 +128,8 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
             </Button>
             <Select
               size="sm"
-              label={<span className={styles.sortLabel}>{t('sort.label')}</span>}
-              className={styles.sort}
+              label={<span className={styles.shopViewSortLabel}>{t('sort.label')}</span>}
+              className={styles.shopViewSort}
               value={filters.sort}
               onChange={(event) => update({ sort: event.target.value as ShopFilters['sort'] })}
               options={sortOptions.map((option) => ({ value: option, label: t(`sort.${option}`) }))}
@@ -138,12 +138,12 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
         </div>
 
         {chips.length > 0 && (
-          <ul className={styles.chips} aria-label={t('filters.active')}>
+          <ul className={styles.shopViewChips} aria-label={t('filters.active')}>
             {chips.map((chip) => (
               <li key={chip.key}>
                 <button
                   type="button"
-                  className={styles.chip}
+                  className={styles.shopViewChip}
                   onClick={chip.remove}
                   aria-label={t('filters.remove', { label: chip.label })}
                 >
@@ -153,14 +153,16 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
               </li>
             ))}
             <li>
-              <button type="button" className={styles.clear} onClick={clearAll}>
+              <button type="button" className={styles.shopViewClear} onClick={clearAll}>
                 {t('filters.clearAll')}
               </button>
             </li>
           </ul>
         )}
 
-        <div className={cn(styles.results, isPending && styles.pending)}>{children}</div>
+        <div className={cn(styles.shopViewResults, isPending && styles.shopViewIsPending)}>
+          {children}
+        </div>
       </div>
 
       <Drawer
@@ -170,7 +172,7 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
         side="start"
         closeLabel={t('filters.close')}
         footer={
-          <div className={styles.drawerFooter}>
+          <div className={styles.shopViewDrawerFooter}>
             {activeCount > 0 && (
               <Button variant="ghost" onClick={clearAll}>
                 {t('filters.clearAll')}

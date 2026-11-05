@@ -2,7 +2,7 @@ import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils/cn';
-import styles from './Hero.module.css';
+import styles from './Hero.module.scss';
 
 export interface HeroProps {
   eyebrow?: ReactNode;
@@ -30,34 +30,34 @@ export function Hero({
   className,
 }: HeroProps) {
   return (
-    <section className={cn(styles.root, className)}>
-      <Container size="xl" className={styles.inner}>
-        <div className={styles.content}>
-          {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-          <h1 className={styles.title}>{title}</h1>
-          {description && <p className={styles.description}>{description}</p>}
-          {actions && <div className={styles.actions}>{actions}</div>}
-          {note && <div className={styles.note}>{note}</div>}
+    <section className={cn(styles.hero, className)}>
+      <Container size="xl" className={styles.heroLayout}>
+        <div className={styles.heroContent}>
+          {eyebrow && <p className={styles.heroEyebrow}>{eyebrow}</p>}
+          <h1 className={styles.heroTitle}>{title}</h1>
+          {description && <p className={styles.heroDescription}>{description}</p>}
+          {actions && <div className={styles.heroActions}>{actions}</div>}
+          {note && <div className={styles.heroNote}>{note}</div>}
         </div>
-        <div className={styles.visual}>
-          <div className={styles.arch}>
+        <div className={styles.heroVisual}>
+          <div className={styles.heroArch}>
             <Image
               src={image.src}
               alt={image.alt}
               fill
               priority
               sizes="(min-width: 960px) 45vw, 100vw"
-              className={styles.image}
+              className={styles.heroImage}
             />
           </div>
           {secondaryImage && (
-            <div className={styles.secondary}>
+            <div className={styles.heroSecondary}>
               <Image
                 src={secondaryImage.src}
                 alt={secondaryImage.alt}
                 fill
                 sizes="(min-width: 960px) 15vw, 35vw"
-                className={styles.image}
+                className={styles.heroImage}
               />
             </div>
           )}
