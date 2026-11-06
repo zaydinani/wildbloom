@@ -12,6 +12,7 @@ import {
   VariantPicker,
   WishlistButton,
 } from '@/components/commerce';
+import { minorUnits } from '@/config/money';
 import { cartLineKey, type CartLine } from '@/lib/cart';
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { getDefaultVariant, hasSizeChoice } from '@/lib/product';
@@ -68,9 +69,9 @@ export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {
   return (
     <Section id="commerce" title={t('sections.commerce')}>
       <Row label="PriceTag">
-        <PriceTag amount={35000} size="sm" />
-        <PriceTag amount={35000} from />
-        <PriceTag amount={29750} compareAt={35000} size="lg" />
+        <PriceTag price={minorUnits(35000)} size="sm" />
+        <PriceTag price={minorUnits(35000)} from />
+        <PriceTag price={minorUnits(29750)} compareAt={minorUnits(35000)} size="lg" />
       </Row>
 
       <Row label="WishlistButton">

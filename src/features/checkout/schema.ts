@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { siteConfig } from '@/config/site.config';
-import { isValidDelivery, type ShopClock } from '@/features/delivery/schedule';
+import { isValidDelivery, type ShopClock } from '@/lib/delivery/schedule';
 
 /*
  * Checkout validation. Error messages are translation keys under
@@ -53,7 +53,11 @@ export function deliverySchema(clock: ShopClock) {
       anonymous: z.boolean(),
     })
     .superRefine((value, context) => {
-      if (value.date && value.slotId && !isValidDelivery(value.date, value.slotId, clock)) {
+      if (
+        value.date &&
+        value.slotId &&
+        !isValidDelivery(value.date, value.slotId, clock, siteConfig.delivery)
+      ) {
         context.addIssue({ code: 'custom', path: ['slotId'], message: 'slotUnavailable' });
       }
     });

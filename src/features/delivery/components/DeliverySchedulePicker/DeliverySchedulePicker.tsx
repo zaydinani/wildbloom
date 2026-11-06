@@ -14,7 +14,7 @@ import {
   getSlotsFor,
   isSameDayOpen,
   type ShopClock,
-} from '../../schedule';
+} from '@/lib/delivery/schedule';
 import styles from './DeliverySchedulePicker.module.scss';
 
 export type DeliverySchedulePickerProps = {
@@ -40,8 +40,8 @@ export function DeliverySchedulePicker({
   const locale = useLocale();
   const t = useTranslations('checkout.schedule');
   const groupName = useId();
-  const days = getDeliveryDays(clock);
-  const slots = date ? getSlotsFor(date, clock) : [];
+  const days = getDeliveryDays(clock, siteConfig.delivery);
+  const slots = date ? getSlotsFor(date, clock, siteConfig.delivery) : [];
   const cutoff = formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale);
 
   return (
@@ -58,7 +58,9 @@ export function DeliverySchedulePicker({
         </legend>
         <p id={`${groupName}-hint`} className={styles.deliverySchedulePickerHint}>
           <Icon name="clock" size="sm" />
-          {isSameDayOpen(clock) ? t('sameDayOpen', { cutoff }) : t('sameDayClosed', { cutoff })}
+          {isSameDayOpen(clock, siteConfig.delivery)
+            ? t('sameDayOpen', { cutoff })
+            : t('sameDayClosed', { cutoff })}
         </p>
         <ul className={styles.deliverySchedulePickerDays}>
           {days.map((day, index) => {

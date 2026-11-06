@@ -96,6 +96,7 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
     test('purchase flow', async ({ page }) => {
       await prepare(page, viewport);
       // Sticky and floating elements follow the scroll position, which focus changes move.
+      // Steps scroll smoothly to the top, so wait it out before clicking: a click lands by coordinates.
       const snap = async (name: string) => {
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
         await page.waitForTimeout(150);
@@ -118,13 +119,13 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await snap(`${viewport}/flow-checkout-customer`);
 
       await page.getByRole('button', { name: 'Continuer' }).click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-customer-errors`);
 
       await page.getByLabel(/Nom complet/).fill('Salma Test');
       await page.getByLabel(/^Téléphone/).fill('0612345678');
       await page.getByRole('button', { name: 'Continuer' }).click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-delivery`);
 
       await page.getByLabel(/Quartier/).selectOption({ index: 1 });
@@ -134,11 +135,11 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await page.locator('input[type="radio"]').last().check({ force: true });
       await page.getByLabel(/Je suis le destinataire/).check({ force: true });
       await page.getByLabel(/Votre message/).fill('Joyeux anniversaire');
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-delivery-filled`);
 
       await page.getByRole('button', { name: 'Continuer' }).click();
-      await page.waitForTimeout(300);
+      await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-review`);
 
       await page.getByLabel(/J’accepte les conditions/).check({ force: true });

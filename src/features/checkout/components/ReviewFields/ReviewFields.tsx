@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Checkbox, RadioGroup } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
-import { formatDeliveryDate } from '@/features/delivery/schedule';
+import { formatDeliveryDate } from '@/lib/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';
 import { findZone } from '@/lib/cart';
 import { formatTimeOfDay } from '@/lib/format/time';
@@ -52,7 +52,7 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
   const t = useTranslations('checkout');
   const errorFor = useFieldError(errors);
   const { customer, delivery } = form;
-  const zone = findZone(delivery.zoneId);
+  const zone = findZone(siteConfig.delivery.zones, delivery.zoneId);
   const slot = siteConfig.delivery.timeSlots.find((candidate) => candidate.id === delivery.slotId);
   const recipientName = delivery.sendToSelf ? customer.fullName : delivery.recipientName;
   const recipientPhone = delivery.sendToSelf ? customer.phone : delivery.recipientPhone;

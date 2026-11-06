@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon, Select } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import type { Money } from '@/config/types';
-import { amountToFreeDelivery, deliveryFee } from '@/lib/cart';
+import { amountToFreeDelivery, deliveryFee, orderTotal } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import clsx from 'clsx';
 import styles from './CartSummary.module.scss';
@@ -35,8 +35,8 @@ export function CartSummary({
 }: CartSummaryProps) {
   const locale = useLocale();
   const t = useTranslations('cart');
-  const fee = deliveryFee(zoneId, subtotal);
-  const toFree = amountToFreeDelivery(subtotal);
+  const fee = deliveryFee(siteConfig.delivery, zoneId, subtotal);
+  const toFree = amountToFreeDelivery(siteConfig.delivery, subtotal);
   const titleId = useId();
 
   return (
@@ -74,7 +74,7 @@ export function CartSummary({
           <dd>
             {fee === null ? (
               <span className={styles.cartSummaryMuted}>{t('deliveryPending')}</span>
-            ) : fee === 0 ? (
+            ) : fee.amount === 0 ? (
               t('free')
             ) : (
               formatMoney(fee, locale)
@@ -84,7 +84,7 @@ export function CartSummary({
 
         <div className={clsx(styles.cartSummaryRow, styles.cartSummaryTotal)}>
           <dt>{t('total')}</dt>
-          <dd>{formatMoney(subtotal + (fee ?? 0), locale)}</dd>
+          <dd>{formatMoney(orderTotal(subtotal, fee), locale)}</dd>
         </div>
       </dl>
 

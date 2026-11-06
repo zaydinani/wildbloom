@@ -1,11 +1,16 @@
-import { siteConfig } from '@/config/site.config';
-import type { DeliveryTimeSlot, TimeOfDay, Weekday } from '@/config/types';
+import type { DeliveryTimeSlot, SiteConfig, TimeOfDay, Weekday } from '@/config/types';
 
 /*
- * Delivery scheduling. Every calculation happens in the shop's time zone
- * (siteConfig.timeZone), not the visitor's: someone ordering from Paris for
- * Tangier sees Tangier's cutoff and slots.
+ * Delivery scheduling. Every calculation happens in the shop's time zone, not
+ * the visitor's: someone ordering from Paris for Tangier sees Tangier's cutoff
+ * and slots. The shop's rules are passed in, so these stay plain, testable functions.
  */
+
+/** The delivery settings that affect scheduling. */
+export type DeliveryRules = Pick<
+  SiteConfig['delivery'],
+  'sameDayCutoff' | 'maxDaysAhead' | 'leadTimeMinutes' | 'closedDays' | 'timeSlots'
+>;
 
 /** "YYYY-MM-DD" calendar date in the shop's time zone. */
 export type IsoDate = string;
@@ -32,9 +37,9 @@ export function toMinutes(time: TimeOfDay): number {
 }
 
 /** Current date and time in the shop's time zone. */
-export function shopClock(now: Date = new Date()): ShopClock {
+export function shopClock(timeZone: string, now: Date = new Date()): ShopClock {
   const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: siteConfig.timeZone,
+    timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -62,41 +67,49 @@ export function weekdayOf(date: IsoDate): Weekday {
 }
 
 /** True when an order placed now can still be delivered today. */
-export function isSameDayOpen(clock: ShopClock): boolean {
-  return clock.minutes < toMinutes(siteConfig.delivery.sameDayCutoff);
+export function isSameDayOpen(clock: ShopClock, rules: DeliveryRules): boolean {
+  return clock.minutes < toMinutes(rules.sameDayCutoff);
 }
 
 /** Time slots for a date; today's slots that start too soon are flagged unavailable. */
 export function getSlotsFor(
   date: IsoDate,
   clock: ShopClock,
+  rules: DeliveryRules,
 ): (DeliveryTimeSlot & { available: boolean })[] {
-  const earliest = clock.minutes + siteConfig.delivery.leadTimeMinutes;
-  return siteConfig.delivery.timeSlots.map((slot) => ({
+  const earliest = clock.minutes + rules.leadTimeMinutes;
+  return rules.timeSlots.map((slot) => ({
     ...slot,
     available: date !== clock.date || toMinutes(slot.start) >= earliest,
   }));
 }
 
 /** The selectable delivery days, starting today. */
-export function getDeliveryDays(clock: ShopClock): DeliveryDay[] {
-  const { maxDaysAhead, closedDays } = siteConfig.delivery;
+export function getDeliveryDays(clock: ShopClock, rules: DeliveryRules): DeliveryDay[] {
+  const { maxDaysAhead, closedDays } = rules;
   return Array.from({ length: maxDaysAhead + 1 }, (_, offset) => {
     const date = addDays(clock.date, offset);
     const weekday = weekdayOf(date);
     const isToday = offset === 0;
     const open = !closedDays.includes(weekday);
     const todayOk =
-      !isToday || (isSameDayOpen(clock) && getSlotsFor(date, clock).some((slot) => slot.available));
+      !isToday ||
+      (isSameDayOpen(clock, rules) &&
+        getSlotsFor(date, clock, rules).some((slot) => slot.available));
     return { date, weekday, isToday, available: open && todayOk };
   });
 }
 
 /** Validates a chosen date + slot against the schedule (used before placing an order). */
-export function isValidDelivery(date: IsoDate, slotId: string, clock: ShopClock): boolean {
-  const day = getDeliveryDays(clock).find((candidate) => candidate.date === date);
+export function isValidDelivery(
+  date: IsoDate,
+  slotId: string,
+  clock: ShopClock,
+  rules: DeliveryRules,
+): boolean {
+  const day = getDeliveryDays(clock, rules).find((candidate) => candidate.date === date);
   if (!day?.available) return false;
-  return getSlotsFor(date, clock).some((slot) => slot.id === slotId && slot.available);
+  return getSlotsFor(date, clock, rules).some((slot) => slot.id === slotId && slot.available);
 }
 
 /** Short weekday and day + month separately, for date chips: { weekday: "sam.", dayMonth: "31 oct." }. */

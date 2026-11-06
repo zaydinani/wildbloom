@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Checkbox, Input, Select, Textarea } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { DeliverySchedulePicker } from '@/features/delivery/components/DeliverySchedulePicker';
-import type { ShopClock } from '@/features/delivery/schedule';
+import type { ShopClock } from '@/lib/delivery/schedule';
 import { formatMoney } from '@/lib/format/money';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import { GIFT_MESSAGE_MAX, type FieldErrors } from '../../schema';

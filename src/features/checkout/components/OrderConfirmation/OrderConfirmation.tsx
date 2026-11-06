@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { OrderLineList } from '@/components/commerce';
 import { buttonStyles, Icon, Skeleton } from '@/components/ui';
-import { formatDeliveryDate } from '@/features/delivery/schedule';
+import { formatDeliveryDate } from '@/lib/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { formatMoney } from '@/lib/format/money';

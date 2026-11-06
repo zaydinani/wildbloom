@@ -1,3 +1,4 @@
+import { currencyCode, minorUnits } from './money';
 import type { SiteConfig } from './types';
 
 /**
@@ -46,7 +47,7 @@ export const siteConfig: SiteConfig = {
   ],
 
   currency: {
-    code: 'MAD',
+    code: currencyCode,
   },
 
   delivery: {
@@ -64,11 +65,15 @@ export const siteConfig: SiteConfig = {
     ],
     // Fees are in centimes: 2000 = 20 MAD.
     zones: [
-      { id: 'centre-ville', name: { fr: 'Centre-ville', en: 'City centre' }, fee: 2000 },
-      { id: 'marshan', name: { fr: 'Marshan', en: 'Marshan' }, fee: 2500 },
-      { id: 'iberia', name: { fr: 'Iberia', en: 'Iberia' }, fee: 2500 },
-      { id: 'malabata', name: { fr: 'Malabata', en: 'Malabata' }, fee: 3000 },
-      { id: 'boukhalef', name: { fr: 'Boukhalef', en: 'Boukhalef' }, fee: 4000 },
+      {
+        id: 'centre-ville',
+        name: { fr: 'Centre-ville', en: 'City centre' },
+        fee: minorUnits(2000),
+      },
+      { id: 'marshan', name: { fr: 'Marshan', en: 'Marshan' }, fee: minorUnits(2500) },
+      { id: 'iberia', name: { fr: 'Iberia', en: 'Iberia' }, fee: minorUnits(2500) },
+      { id: 'malabata', name: { fr: 'Malabata', en: 'Malabata' }, fee: minorUnits(3000) },
+      { id: 'boukhalef', name: { fr: 'Boukhalef', en: 'Boukhalef' }, fee: minorUnits(4000) },
     ],
   },
 

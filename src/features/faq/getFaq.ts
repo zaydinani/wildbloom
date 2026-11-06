@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { siteConfig } from '@/config/site.config';
 import type { Locale } from '@/i18n/locales';
+import { deliveryFeeRange } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import type messages from '@/messages/fr.json';
@@ -34,13 +35,13 @@ export async function getFaq(locale: Locale): Promise<FaqGroup[]> {
     values: Record<string, string | number>,
   ) => string;
   const { delivery, location, contact } = siteConfig;
-  const fees = delivery.zones.map((zone) => zone.fee);
+  const fees = deliveryFeeRange(delivery.zones);
   const values = {
     city: location.city[locale],
     cutoff: formatTimeOfDay(delivery.sameDayCutoff, locale),
     zones: delivery.zones.map((zone) => zone.name[locale]).join(', '),
-    minFee: formatMoney(Math.min(...fees), locale),
-    maxFee: formatMoney(Math.max(...fees), locale),
+    minFee: formatMoney(fees.min, locale),
+    maxFee: formatMoney(fees.max, locale),
     slots: delivery.timeSlots
       .map(
         (slot) => `${formatTimeOfDay(slot.start, locale)} – ${formatTimeOfDay(slot.end, locale)}`,

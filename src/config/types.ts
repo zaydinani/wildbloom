@@ -1,7 +1,10 @@
 import type { Localized } from '@/i18n/locales';
 
-/** Amount in minor units (centimes). 45000 = 450.00 MAD. Avoids float rounding in totals. */
-export type Money = number;
+/**
+ * A price: integer minor units (centimes) plus its ISO 4217 currency.
+ * { amount: 45000, currency: 'MAD' } is 450.00 MAD. Avoids float rounding in totals.
+ */
+export type Money = { amount: number; currency: string };
 
 /** "HH:mm", 24-hour clock, in the shop's time zone. */
 export type TimeOfDay = `${number}:${number}`;

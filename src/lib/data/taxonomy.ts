@@ -1,7 +1,4 @@
-import { addOns } from '@/data/addOns';
-import { categories } from '@/data/categories';
-import { occasions } from '@/data/occasions';
-import { colors, flowerTypes } from '@/data/taxonomy';
+import { addOns, categories, colors, flowerTypes, occasions } from './catalogue';
 import type { AddOn, Category, Color, FlowerType, Occasion } from './types';
 
 export async function getCategories(): Promise<Category[]> {

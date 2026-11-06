@@ -91,7 +91,7 @@ export function ProductCard({
             {product.name[locale]}
           </Link>
         </Heading>
-        <PriceTag amount={product.price} from={hasSizeChoice(product)} size="sm" />
+        <PriceTag price={product.price} from={hasSizeChoice(product)} size="sm" />
         {footer && <div className={styles.productCardFooter}>{footer}</div>}
       </div>
     </article>

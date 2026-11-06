@@ -1,5 +1,6 @@
 import type { CartLine } from '@/lib/cart';
 import type { AddOn, Product } from '@/lib/data/types';
+import { isSameMoney } from '@/lib/money';
 import { getVariant } from '@/lib/product';
 
 export interface CartRevalidation {
@@ -35,9 +36,9 @@ export async function revalidateCart(lines: CartLine[]): Promise<CartRevalidatio
       return current ? [{ id: current.id, name: current.name, price: current.price }] : [];
     });
     const changed =
-      variant.price !== line.unitPrice ||
+      !isSameMoney(variant.price, line.unitPrice) ||
       lineAddOns.length !== line.addOns.length ||
-      lineAddOns.some((addOn, index) => addOn.price !== line.addOns[index]?.price);
+      lineAddOns.some((addOn, index) => !isSameMoney(addOn.price, line.addOns[index]!.price));
     if (changed) pricesChanged = true;
     return [{ ...line, unitPrice: variant.price, addOns: lineAddOns }];
   });

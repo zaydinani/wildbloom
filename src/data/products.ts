@@ -1,10 +1,12 @@
+import { minorUnits } from '@/config/money';
 import type { Money } from '@/config/types';
 import type { Localized } from '@/i18n/locales';
 import type { Product, ProductVariant } from '@/lib/data/types';
+import { minMoney } from '@/lib/money';
 import { unsplash } from './images';
 
 /** MAD → centimes. */
-const mad = (amount: number): Money => Math.round(amount * 100);
+const mad = (amount: number): Money => minorUnits(Math.round(amount * 100));
 
 /** Classic / Deluxe / Grand variants from three MAD prices. */
 function sizes(
@@ -28,7 +30,7 @@ type ProductInput = Omit<Product, 'price'>;
 // `price` is derived from the cheapest variant so it can never drift.
 const withPrice = (product: ProductInput): Product => ({
   ...product,
-  price: Math.min(...product.variants.map((variant) => variant.price)),
+  price: minMoney(product.variants.map((variant) => variant.price)),
 });
 
 const productInputs: ProductInput[] = [

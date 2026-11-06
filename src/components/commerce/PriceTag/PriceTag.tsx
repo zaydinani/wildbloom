@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import type { Money } from '@/config/types';
 import { formatMoney } from '@/lib/format/money';
+import { compareMoney } from '@/lib/money';
 import clsx from 'clsx';
 import styles from './PriceTag.module.scss';
 
@@ -11,8 +12,7 @@ const sizeClass = {
 };
 
 export type PriceTagProps = {
-  /** Price in minor units (centimes). */
-  amount: Money;
+  price: Money;
   /** Former price, shown struck through. */
   compareAt?: Money;
   /** Prefix with "À partir de" when several sizes exist. */
@@ -23,7 +23,7 @@ export type PriceTagProps = {
 
 /** Formatted price in the shop currency, localized. */
 export function PriceTag({
-  amount,
+  price,
   compareAt,
   from = false,
   size = 'md',
@@ -35,8 +35,8 @@ export function PriceTag({
   return (
     <p className={clsx(styles.priceTag, sizeClass[size], className)}>
       {from && <span className={styles.priceTagFrom}>{t('from')}</span>}{' '}
-      <span className={styles.priceTagAmount}>{formatMoney(amount, locale)}</span>
-      {compareAt !== undefined && compareAt > amount && (
+      <span className={styles.priceTagAmount}>{formatMoney(price, locale)}</span>
+      {compareAt !== undefined && compareMoney(compareAt, price) > 0 && (
         <s className={styles.priceTagCompareAt}>{formatMoney(compareAt, locale)}</s>
       )}
     </p>

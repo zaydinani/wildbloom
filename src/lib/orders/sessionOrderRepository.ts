@@ -1,6 +1,6 @@
 import type { Order, OrderDraft, OrderRepository, PaymentStatus } from './types';
 
-const STORAGE_KEY = 'wildbloom:lastOrder:v1';
+const STORAGE_KEY = 'wildbloom:lastOrder:v2';
 // No 0/O/1/I to avoid confusion when read over the phone.
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 

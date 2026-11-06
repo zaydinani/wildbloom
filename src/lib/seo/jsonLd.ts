@@ -1,4 +1,6 @@
 import { siteConfig } from '@/config/site.config';
+import type { Money } from '@/config/types';
+import { maxMoney, minMoney } from '@/lib/money';
 import type { Weekday } from '@/config/types';
 import type { Locale } from '@/i18n/locales';
 import type { Product } from '@/lib/data/types';
@@ -19,7 +21,7 @@ const schemaDay: Record<Weekday, string> = {
   Su: 'Sunday',
 };
 
-const toMajor = (amount: number) => (amount / 100).toFixed(2);
+const toMajor = ({ amount }: Money) => (amount / 100).toFixed(2);
 
 /** The shop as a Florist (a LocalBusiness subtype). */
 export function floristJsonLd(locale: Locale, options: { image: string; priceRange?: string }) {
@@ -97,8 +99,8 @@ export function productJsonLd(product: Product, locale: Locale) {
       '@type': 'AggregateOffer',
       url,
       priceCurrency: siteConfig.currency.code,
-      lowPrice: toMajor(Math.min(...prices)),
-      highPrice: toMajor(Math.max(...prices)),
+      lowPrice: toMajor(minMoney(prices)),
+      highPrice: toMajor(maxMoney(prices)),
       offerCount: product.variants.length,
       availability: product.inStock
         ? 'https://schema.org/InStock'

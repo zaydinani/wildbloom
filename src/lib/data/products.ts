@@ -1,4 +1,6 @@
-import { products } from '@/data/products';
+import { compareMoney, maxMoney, minMoney } from '@/lib/money';
+import { products } from './catalogue';
+import type { Money } from '@/config/types';
 import type { Product, ProductList, ProductQuery, ProductSort } from './types';
 
 /*
@@ -9,8 +11,8 @@ import type { Product, ProductList, ProductQuery, ProductSort } from './types';
 const sorters: Record<ProductSort, (a: Product, b: Product) => number> = {
   featured: (a, b) => Number(b.featured) - Number(a.featured) || newestFirst(a, b),
   newest: (a, b) => newestFirst(a, b),
-  'price-asc': (a, b) => a.price - b.price,
-  'price-desc': (a, b) => b.price - a.price,
+  'price-asc': (a, b) => compareMoney(a.price, b.price),
+  'price-desc': (a, b) => compareMoney(b.price, a.price),
 };
 
 function newestFirst(a: Product, b: Product) {
@@ -28,8 +30,8 @@ function matches(product: Product, query: ProductQuery): boolean {
     (!query.occasion || product.occasionIds.includes(query.occasion)) &&
     matchesAny(product.flowerTypeIds, query.flowerTypes) &&
     matchesAny(product.colorIds, query.colors) &&
-    (query.minPrice === undefined || product.price >= query.minPrice) &&
-    (query.maxPrice === undefined || product.price <= query.maxPrice) &&
+    (query.minPrice === undefined || compareMoney(product.price, query.minPrice) >= 0) &&
+    (query.maxPrice === undefined || compareMoney(product.price, query.maxPrice) <= 0) &&
     (!query.inStockOnly || product.inStock)
   );
 }
@@ -75,7 +77,7 @@ export async function getAllProductSlugs(): Promise<string[]> {
 }
 
 /** Lowest and highest product price, for the price filter. */
-export async function getPriceRange(): Promise<{ min: number; max: number }> {
+export async function getPriceRange(): Promise<{ min: Money; max: Money }> {
   const prices = products.map((product) => product.price);
-  return { min: Math.min(...prices), max: Math.max(...prices) };
+  return { min: minMoney(prices), max: maxMoney(prices) };
 }

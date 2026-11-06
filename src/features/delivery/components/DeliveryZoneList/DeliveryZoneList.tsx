@@ -23,7 +23,7 @@ export function DeliveryZoneList({ className }: DeliveryZoneListProps) {
             {zone.name[locale]}
           </span>
           <span className={styles.deliveryZoneListFee}>
-            {zone.fee === 0 ? t('free') : formatMoney(zone.fee, locale)}
+            {zone.fee.amount === 0 ? t('free') : formatMoney(zone.fee, locale)}
           </span>
         </li>
       ))}

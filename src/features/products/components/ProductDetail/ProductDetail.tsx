@@ -6,6 +6,7 @@ import { siteConfig } from '@/config/site.config';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import type { AddOn, Occasion, Product } from '@/lib/data/types';
+import { deliveryFeeRange } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { getProductBadges } from '@/lib/product';
@@ -30,7 +31,7 @@ export async function ProductDetail({
 }: ProductDetailProps) {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations('product');
-  const fees = siteConfig.delivery.zones.map((zone) => zone.fee);
+  const fees = deliveryFeeRange(siteConfig.delivery.zones);
   const badges = getProductBadges(product).filter((badge) => badge !== 'soldOut');
 
   return (
@@ -76,8 +77,8 @@ export async function ProductDetail({
                   {t('deliveryText', {
                     city: siteConfig.location.city[locale],
                     cutoff: formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale),
-                    minFee: formatMoney(Math.min(...fees), locale),
-                    maxFee: formatMoney(Math.max(...fees), locale),
+                    minFee: formatMoney(fees.min, locale),
+                    maxFee: formatMoney(fees.max, locale),
                   })}{' '}
                   <Link href="/delivery">{t('deliveryLink')}</Link>
                 </p>

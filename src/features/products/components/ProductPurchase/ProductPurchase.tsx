@@ -6,6 +6,7 @@ import { AddOnPicker, PriceTag, QuantitySelector, VariantPicker } from '@/compon
 import { Button, Icon } from '@/components/ui';
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { formatMoney } from '@/lib/format/money';
+import { addMoney, multiplyMoney } from '@/lib/money';
 import { getDefaultVariant, getVariant, hasSizeChoice } from '@/lib/product';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { useAddToCart } from '@/features/cart/useAddToCart';
@@ -29,8 +30,11 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
 
   const variant = getVariant(product, size) ?? getDefaultVariant(product);
   const selectedAddOns = addOns.filter((addOn) => addOnIds.includes(addOn.id));
-  const unitPrice = variant.price + selectedAddOns.reduce((sum, addOn) => sum + addOn.price, 0);
-  const total = unitPrice * quantity;
+  const unitPrice = selectedAddOns.reduce(
+    (sum, addOn) => addMoney(sum, addOn.price),
+    variant.price,
+  );
+  const total = multiplyMoney(unitPrice, quantity);
 
   const whatsappMessage = t('whatsappMessage', {
     name: product.name[locale],
@@ -44,7 +48,7 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
 
   return (
     <div className={styles.productPurchase}>
-      <PriceTag amount={variant.price} size="lg" />
+      <PriceTag price={variant.price} size="lg" />
 
       {hasSizeChoice(product) && (
         <VariantPicker variants={product.variants} value={size} onChange={setSize} />

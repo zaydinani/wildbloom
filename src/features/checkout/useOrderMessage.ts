@@ -1,5 +1,5 @@
 import { useLocale, useTranslations } from 'next-intl';
-import { formatDeliveryDate } from '@/features/delivery/schedule';
+import { formatDeliveryDate } from '@/lib/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';
 import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';

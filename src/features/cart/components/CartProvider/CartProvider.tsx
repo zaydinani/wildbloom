@@ -18,6 +18,7 @@ import {
 } from '@/lib/cart';
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { getVariant, hasSizeChoice } from '@/lib/product';
+import { siteConfig } from '@/config/site.config';
 import type { Money } from '@/config/types';
 import { cartStore } from '../../cartStore';
 
@@ -137,7 +138,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       lines: state.lines,
       itemCount: cartItemCount(state.lines),
-      subtotal: cartSubtotal(state.lines),
+      subtotal: cartSubtotal(state.lines, siteConfig.currency.code),
       zoneId: state.zoneId,
       setZone,
       addItem,

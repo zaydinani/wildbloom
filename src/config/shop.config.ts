@@ -1,3 +1,4 @@
+import { minorUnits } from './money';
 import type { Money } from './types';
 
 export interface PriceRange {
@@ -19,9 +20,9 @@ export const shopConfig = {
   relatedCount: 4,
   /** Price filter buckets (centimes). Labels are built from these values. */
   priceRanges: [
-    { id: '0-300', max: 30000 },
-    { id: '300-500', min: 30000, max: 50000 },
-    { id: '500-800', min: 50000, max: 80000 },
-    { id: '800-plus', min: 80000 },
+    { id: '0-300', max: minorUnits(30000) },
+    { id: '300-500', min: minorUnits(30000), max: minorUnits(50000) },
+    { id: '500-800', min: minorUnits(50000), max: minorUnits(80000) },
+    { id: '800-plus', min: minorUnits(80000) },
   ] satisfies PriceRange[] as PriceRange[],
 };

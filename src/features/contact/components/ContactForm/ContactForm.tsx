@@ -2,24 +2,17 @@
 
 import { useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
-import { z } from 'zod';
 import { Alert, Button, Input, Select, Textarea } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { whatsappUrl } from '@/lib/whatsapp';
+import {
+  contactSchema,
+  contactTopics,
+  type ContactErrorKey,
+  type ContactTopic,
+  type ContactValues,
+} from '../../schema';
 import styles from './ContactForm.module.scss';
-
-const topics = ['order', 'event', 'other'] as const;
-type Topic = (typeof topics)[number];
-
-const schema = z.object({
-  topic: z.enum(topics),
-  name: z.string().trim().min(2, 'name'),
-  phone: z.string().trim().optional(),
-  message: z.string().trim().min(10, 'message').max(1000, 'tooLong'),
-});
-
-type Values = { topic: Topic; name: string; phone: string; message: string };
-type ErrorKey = 'name' | 'message' | 'tooLong';
 
 /**
  * Contact form without a backend: it validates, then opens WhatsApp with the
@@ -27,28 +20,28 @@ type ErrorKey = 'name' | 'message' | 'tooLong';
  */
 export function ContactForm() {
   const t = useTranslations('contact.form');
-  const [values, setValues] = useState<Values>({
+  const [values, setValues] = useState<ContactValues>({
     topic: 'order',
     name: '',
     phone: '',
     message: '',
   });
-  const [errors, setErrors] = useState<Partial<Record<keyof Values, ErrorKey>>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof ContactValues, ContactErrorKey>>>({});
   const [sent, setSent] = useState(false);
 
-  const update = <K extends keyof Values>(field: K, value: Values[K]) => {
+  const update = <K extends keyof ContactValues>(field: K, value: ContactValues[K]) => {
     setValues((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
   };
 
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const result = schema.safeParse(values);
+    const result = contactSchema.safeParse(values);
     if (!result.success) {
       const next: typeof errors = {};
       for (const issue of result.error.issues) {
-        const field = issue.path[0] as keyof Values;
-        next[field] ??= issue.message as ErrorKey;
+        const field = issue.path[0] as keyof ContactValues;
+        next[field] ??= issue.message as ContactErrorKey;
       }
       setErrors(next);
       document.getElementById(`contact-${Object.keys(next)[0]}`)?.focus();
@@ -66,7 +59,7 @@ export function ContactForm() {
     setSent(true);
   };
 
-  const errorFor = (field: keyof Values) => {
+  const errorFor = (field: keyof ContactValues) => {
     const key = errors[field];
     return key ? t(`errors.${key}`) : undefined;
   };
@@ -82,8 +75,8 @@ export function ContactForm() {
         id="contact-topic"
         label={t('topic')}
         value={values.topic}
-        onChange={(event) => update('topic', event.target.value as Topic)}
-        options={topics.map((topic) => ({ value: topic, label: t(`topics.${topic}`) }))}
+        onChange={(event) => update('topic', event.target.value as ContactTopic)}
+        options={contactTopics.map((topic) => ({ value: topic, label: t(`topics.${topic}`) }))}
       />
       <div className={styles.contactFormGrid}>
         <Input

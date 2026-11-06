@@ -1,5 +1,4 @@
-import { homeContent } from '@/data/home';
-import { aboutContent } from '@/data/pages';
+import { aboutContent, homeContent } from './catalogue';
 import type { AboutContent, HomeContent } from './types';
 
 export async function getHomeContent(): Promise<HomeContent> {
