@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Field, fieldDescriptionIds } from '../Field';
 import control from '../Field/control.module.scss';
 import { Icon, type IconName } from '../Icon';
@@ -11,7 +11,7 @@ const sizeClass = {
   lg: control.fieldControlSizeLg,
 };
 
-export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
+export type InputProps = Omit<ComponentProps<'input'>, 'size'> & {
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -20,7 +20,7 @@ export interface InputProps extends Omit<ComponentProps<'input'>, 'size'> {
   iconStart?: IconName;
   /** Applied to the wrapper. */
   className?: string;
-}
+};
 
 /** Text input with label, hint and error message. */
 export function Input({
@@ -54,7 +54,7 @@ export function Input({
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(control.fieldControl, sizeClass[size], iconStart && styles.inputHasIcon)}
+          className={clsx(control.fieldControl, sizeClass[size], iconStart && styles.inputHasIcon)}
           {...rest}
         />
       </div>

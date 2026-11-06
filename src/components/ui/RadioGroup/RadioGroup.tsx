@@ -1,7 +1,7 @@
 'use client';
 
 import { useId, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Radio, type RadioVariant } from '../Radio';
 import styles from './RadioGroup.module.scss';
 
@@ -17,7 +17,7 @@ export interface RadioGroupOption {
   disabled?: boolean;
 }
 
-export interface RadioGroupProps {
+export type RadioGroupProps = {
   /** Shared `name` of the inputs. Generated when omitted. */
   name?: string;
   legend: ReactNode;
@@ -35,7 +35,7 @@ export interface RadioGroupProps {
   required?: boolean;
   disabled?: boolean;
   className?: string;
-}
+};
 
 /** A labelled set of radio options in a fieldset. */
 export function RadioGroup({
@@ -59,13 +59,13 @@ export function RadioGroup({
 
   return (
     <fieldset
-      className={cn(styles.radioGroup, className)}
+      className={clsx(styles.radioGroup, className)}
       disabled={disabled}
       aria-describedby={errorId}
       aria-invalid={error ? true : undefined}
     >
       <legend
-        className={cn(styles.radioGroupLegend, hideLegend && styles.radioGroupLegendIsHidden)}
+        className={clsx(styles.radioGroupLegend, hideLegend && styles.radioGroupLegendIsHidden)}
       >
         {legend}
         {required && (
@@ -75,7 +75,7 @@ export function RadioGroup({
         )}
       </legend>
       <div
-        className={cn(
+        className={clsx(
           styles.radioGroupOptions,
           orientationClass[orientation],
           variant === 'card' && styles.radioGroupVariantCards,

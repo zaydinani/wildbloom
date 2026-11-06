@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { OrderLineList } from '@/components/commerce';
 import { Alert, buttonStyles, Icon, Stepper } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
-import { useCart } from '@/features/cart/CartProvider';
+import { useCart } from '@/features/cart/components/CartProvider';
 import { CartSummary } from '@/features/cart/components/CartSummary';
 import {
   getDeliveryDays,

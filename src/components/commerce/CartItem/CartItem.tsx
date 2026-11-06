@@ -6,7 +6,7 @@ import { IconButton } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { lineTotal, MAX_LINE_QUANTITY, type CartLine } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { QuantitySelector } from '../QuantitySelector';
 import styles from './CartItem.module.scss';
 
@@ -15,7 +15,7 @@ const variantClass = {
   full: styles.cartItemVariantFull,
 };
 
-export interface CartItemProps {
+export type CartItemProps = {
   line: CartLine;
   onQuantityChange: (quantity: number) => void;
   onRemove: () => void;
@@ -24,7 +24,7 @@ export interface CartItemProps {
   /** Called when the product link is followed (e.g. to close the drawer). */
   onNavigate?: () => void;
   className?: string;
-}
+};
 
 /** One cart line: photo, name, size and add-ons, quantity, line total, remove. */
 export function CartItem({
@@ -41,7 +41,7 @@ export function CartItem({
   const name = line.name[locale];
 
   return (
-    <article className={cn(styles.cartItem, variantClass[variant], className)}>
+    <article className={clsx(styles.cartItem, variantClass[variant], className)}>
       <div className={styles.cartItemThumb}>
         {line.image.src && (
           <Image

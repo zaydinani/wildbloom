@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon, type IconName } from '../Icon';
 import styles from './Badge.module.scss';
 
@@ -26,7 +26,7 @@ const sizeClass = {
 export type BadgeVariant =
   'neutral' | 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info';
 
-export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+export type BadgeProps = HTMLAttributes<HTMLSpanElement> & {
   children: ReactNode;
   variant?: BadgeVariant;
   size?: 'sm' | 'md';
@@ -34,7 +34,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   tone?: 'soft' | 'solid';
   iconStart?: IconName;
   className?: string;
-}
+};
 
 /** Small status label: "Nouveau", "Épuisé", "-15 %"… */
 export function Badge({
@@ -48,7 +48,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={cn(
+      className={clsx(
         styles.badge,
         variantClass[variant],
         toneClass[tone],

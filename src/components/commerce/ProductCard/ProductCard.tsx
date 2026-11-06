@@ -5,7 +5,7 @@ import { Badge, type BadgeVariant } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import type { Product } from '@/lib/data/types';
 import { getProductBadges, hasSizeChoice, type ProductBadge } from '@/lib/product';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { PriceTag } from '../PriceTag';
 import styles from './ProductCard.module.scss';
 
@@ -16,7 +16,7 @@ const badgeVariant: Record<ProductBadge, BadgeVariant> = {
   seasonal: 'warning',
 };
 
-export interface ProductCardProps {
+export type ProductCardProps = {
   product: Product;
   /** Slot in the image's top corner, e.g. a wishlist button. */
   action?: ReactNode;
@@ -26,7 +26,7 @@ export interface ProductCardProps {
   priority?: boolean;
   headingLevel?: 2 | 3;
   className?: string;
-}
+};
 
 /** Product tile: image (second photo on hover), badges, name, starting price. Whole card is clickable. */
 export function ProductCard({
@@ -45,7 +45,11 @@ export function ProductCard({
 
   return (
     <article
-      className={cn(styles.productCard, !product.inStock && styles.productCardIsSoldOut, className)}
+      className={clsx(
+        styles.productCard,
+        !product.inStock && styles.productCardIsSoldOut,
+        className,
+      )}
     >
       <div className={styles.productCardMedia}>
         {image && (

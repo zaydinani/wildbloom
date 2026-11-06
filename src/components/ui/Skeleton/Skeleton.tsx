@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Skeleton.module.scss';
 
 const variantClass = {
@@ -8,7 +8,7 @@ const variantClass = {
   circle: styles.skeletonVariantCircle,
 };
 
-export interface SkeletonProps {
+export type SkeletonProps = {
   /** `text` = line of text, `rect` = block (images, cards), `circle` = avatar. */
   variant?: 'text' | 'rect' | 'circle';
   /** Any CSS length. Defaults to 100% (text/rect). */
@@ -18,17 +18,17 @@ export interface SkeletonProps {
   /** For `text`: number of lines. The last one is shorter. */
   lines?: number;
   className?: string;
-}
+};
 
 /** Placeholder shown while content loads. Hidden from screen readers. */
 export function Skeleton({ variant = 'text', width, height, lines = 1, className }: SkeletonProps) {
   if (variant === 'text' && lines > 1) {
     return (
-      <span className={cn(styles.skeletonStack, className)} aria-hidden="true">
+      <span className={clsx(styles.skeletonStack, className)} aria-hidden="true">
         {Array.from({ length: lines }, (_, index) => (
           <span
             key={index}
-            className={cn(styles.skeleton, styles.skeletonVariantText)}
+            className={clsx(styles.skeleton, styles.skeletonVariantText)}
             style={{ width: index === lines - 1 ? '60%' : width, height }}
           />
         ))}
@@ -38,7 +38,7 @@ export function Skeleton({ variant = 'text', width, height, lines = 1, className
 
   return (
     <span
-      className={cn(styles.skeleton, variantClass[variant], className)}
+      className={clsx(styles.skeleton, variantClass[variant], className)}
       style={{ width, height: variant === 'circle' ? (height ?? width) : height }}
       aria-hidden="true"
     />

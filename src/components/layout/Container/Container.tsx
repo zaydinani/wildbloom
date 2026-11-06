@@ -1,5 +1,5 @@
 import type { ElementType, ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Container.module.scss';
 
 const sizeClass = {
@@ -9,13 +9,13 @@ const sizeClass = {
   xl: styles.containerSizeXl,
 };
 
-export interface ContainerProps {
+export type ContainerProps = {
   children: ReactNode;
   /** Max width: sm 640px, md 960px, lg 1200px, xl 1400px. */
   size?: 'sm' | 'md' | 'lg' | 'xl';
   as?: ElementType;
   className?: string;
-}
+};
 
 /** Centers content and applies the page gutter. */
 export function Container({
@@ -25,6 +25,6 @@ export function Container({
   className,
 }: ContainerProps) {
   return (
-    <Component className={cn(styles.container, sizeClass[size], className)}>{children}</Component>
+    <Component className={clsx(styles.container, sizeClass[size], className)}>{children}</Component>
   );
 }

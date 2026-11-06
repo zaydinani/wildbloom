@@ -19,7 +19,7 @@ import {
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { getVariant, hasSizeChoice } from '@/lib/product';
 import type { Money } from '@/config/types';
-import { cartStore } from './cartStore';
+import { cartStore } from '../../cartStore';
 
 export interface AddToCartInput {
   product: Product;

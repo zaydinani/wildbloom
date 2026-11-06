@@ -14,9 +14,9 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { routing } from '@/i18n/routing';
 import { getOccasionBySlug, getOccasions, getProducts } from '@/lib/data';
 
-interface OccasionPageProps {
+type OccasionPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
-}
+};
 
 export async function generateStaticParams() {
   const occasions = await getOccasions();

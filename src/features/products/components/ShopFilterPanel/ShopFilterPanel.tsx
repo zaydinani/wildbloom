@@ -4,9 +4,9 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Accordion, Checkbox, RadioGroup } from '@/components/ui';
 import { shopConfig } from '@/config/shop.config';
 import type { Category, Color, FlowerType, Occasion } from '@/lib/data/types';
-import { cn } from '@/lib/utils/cn';
-import type { ShopFilters } from '../../shopParams';
+import clsx from 'clsx';
 import { usePriceRangeLabel } from '../../usePriceRangeLabel';
+import { useShopFilters } from '../ShopFiltersProvider';
 import styles from './ShopFilterPanel.module.scss';
 
 export interface ShopFilterOptions {
@@ -16,26 +16,24 @@ export interface ShopFilterOptions {
   colors: Color[];
 }
 
-export interface ShopFilterPanelProps {
-  filters: ShopFilters;
-  options: ShopFilterOptions;
-  onChange: (next: Partial<ShopFilters>) => void;
+export type ShopFilterPanelProps = {
   className?: string;
-}
+};
 
 const ALL = '';
 
 /** The filter groups (occasion, category, flower, colour, price, stock). */
-export function ShopFilterPanel({ filters, options, onChange, className }: ShopFilterPanelProps) {
+export function ShopFilterPanel({ className }: ShopFilterPanelProps) {
   const locale = useLocale();
   const t = useTranslations('shop.filters');
   const priceLabel = usePriceRangeLabel();
+  const { filters, options, update: onChange } = useShopFilters();
 
   const toggle = (list: string[], id: string) =>
     list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
 
   return (
-    <div className={cn(styles.shopFilterPanel, className)}>
+    <div className={clsx(styles.shopFilterPanel, className)}>
       <Accordion
         headingLevel={3}
         defaultOpen={['occasion', 'category', 'flower', 'color', 'price']}
@@ -109,7 +107,7 @@ export function ShopFilterPanel({ filters, options, onChange, className }: ShopF
                     return (
                       <label
                         key={color.id}
-                        className={cn(
+                        className={clsx(
                           styles.shopFilterPanelSwatch,
                           checked && styles.shopFilterPanelSwatchIsChecked,
                         )}

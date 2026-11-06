@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon, type IconName } from '../Icon';
 import { Spinner } from '../Spinner';
 import styles from './Button.module.scss';
@@ -38,7 +38,7 @@ export function buttonStyles({
   fullWidth = false,
   className,
 }: ButtonStyleOptions = {}): string {
-  return cn(
+  return clsx(
     styles.button,
     variantClass[variant],
     sizeClass[size],
@@ -47,17 +47,17 @@ export function buttonStyles({
   );
 }
 
-export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>, Omit<ButtonStyleOptions, 'className'> {
-  children: ReactNode;
-  /** Icon before the label (start side, so it flips in RTL). */
-  iconStart?: IconName;
-  /** Icon after the label. */
-  iconEnd?: IconName;
-  /** Shows a spinner, disables the button and sets aria-busy. */
-  loading?: boolean;
-  className?: string;
-}
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+  Omit<ButtonStyleOptions, 'className'> & {
+    children: ReactNode;
+    /** Icon before the label (start side, so it flips in RTL). */
+    iconStart?: IconName;
+    /** Icon after the label. */
+    iconEnd?: IconName;
+    /** Shows a spinner, disables the button and sets aria-busy. */
+    loading?: boolean;
+    className?: string;
+  };
 
 /** Primary action control. Use `buttonStyles()` to style links the same way. */
 export function Button({

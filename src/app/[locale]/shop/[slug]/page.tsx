@@ -22,9 +22,9 @@ import { breadcrumbJsonLd, productJsonLd } from '@/lib/seo/jsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { localizedUrl } from '@/lib/seo/urls';
 
-interface ProductPageProps {
+type ProductPageProps = {
   params: Promise<{ locale: Locale; slug: string }>;
-}
+};
 
 export async function generateStaticParams() {
   const slugs = await getAllProductSlugs();

@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon } from '../Icon';
 import styles from './Stepper.module.scss';
 
@@ -8,7 +8,7 @@ const stateClass = {
   upcoming: styles.stepperIsUpcoming,
 };
 
-export interface StepperProps {
+export type StepperProps = {
   steps: string[];
   /** Index of the current step (0-based). */
   current: number;
@@ -17,7 +17,7 @@ export interface StepperProps {
   /** Lets the user jump back to a completed step. */
   onStepClick?: (index: number) => void;
   className?: string;
-}
+};
 
 /** Numbered progress indicator for multi-step flows. Completed steps can be revisited. */
 export function Stepper({ steps, current, label, onStepClick, className }: StepperProps) {
@@ -37,7 +37,7 @@ export function Stepper({ steps, current, label, onStepClick, className }: Stepp
           return (
             <li
               key={step}
-              className={cn(styles.stepperStep, stateClass[state])}
+              className={clsx(styles.stepperStep, stateClass[state])}
               aria-current={state === 'current' ? 'step' : undefined}
             >
               {state === 'done' && onStepClick ? (

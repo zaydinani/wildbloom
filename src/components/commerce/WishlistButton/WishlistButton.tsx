@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './WishlistButton.module.scss';
 
 const variantClass = {
@@ -10,7 +10,7 @@ const variantClass = {
   outline: styles.wishlistButtonVariantOutline,
 };
 
-export interface WishlistButtonProps {
+export type WishlistButtonProps = {
   /** True when the product is in the wishlist. */
   active: boolean;
   onToggle: () => void;
@@ -19,7 +19,7 @@ export interface WishlistButtonProps {
   /** `overlay` = round button on a photo, `outline` = next to the add-to-cart button. */
   variant?: 'overlay' | 'outline';
   className?: string;
-}
+};
 
 /** Heart toggle. Purely visual: the caller owns the wishlist state. */
 export function WishlistButton({
@@ -34,7 +34,7 @@ export function WishlistButton({
   return (
     <button
       type="button"
-      className={cn(
+      className={clsx(
         styles.wishlistButton,
         variantClass[variant],
         active && styles.wishlistButtonIsActive,

@@ -39,10 +39,10 @@ function demoLine(product: Product, addOns: AddOn[], quantity: number): CartLine
   };
 }
 
-export interface CommerceShowcaseProps {
+export type CommerceShowcaseProps = {
   products: Product[];
   addOns: AddOn[];
-}
+};
 
 /** Every commerce/ component, fed with real catalogue data. Interactions are local only. */
 export function CommerceShowcase({ products, addOns }: CommerceShowcaseProps) {

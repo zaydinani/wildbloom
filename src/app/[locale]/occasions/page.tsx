@@ -9,9 +9,9 @@ import { localizedPath } from '@/i18n/paths';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { getOccasions } from '@/lib/data';
 
-interface OccasionsPageProps {
+type OccasionsPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: OccasionsPageProps): Promise<Metadata> {
   const { locale } = await params;

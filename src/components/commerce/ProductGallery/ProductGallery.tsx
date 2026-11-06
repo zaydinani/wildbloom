@@ -3,13 +3,13 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './ProductGallery.module.scss';
 
-export interface ProductGalleryProps {
+export type ProductGalleryProps = {
   images: { src: string; alt: string }[];
   className?: string;
-}
+};
 
 /** Main product image with selectable thumbnails. Thumbnails hide when there is one image. */
 export function ProductGallery({ images, className }: ProductGalleryProps) {
@@ -18,7 +18,7 @@ export function ProductGallery({ images, className }: ProductGalleryProps) {
   const active = images[activeIndex] ?? images[0];
 
   return (
-    <div className={cn(styles.productGallery, className)}>
+    <div className={clsx(styles.productGallery, className)}>
       <div className={styles.productGalleryMain}>
         {active && (
           <Image
@@ -38,7 +38,7 @@ export function ProductGallery({ images, className }: ProductGalleryProps) {
             <li key={image.src}>
               <button
                 type="button"
-                className={cn(
+                className={clsx(
                   styles.productGalleryThumb,
                   index === activeIndex && styles.productGalleryThumbIsActive,
                 )}

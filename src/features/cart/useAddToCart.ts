@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useToast } from '@/components/ui';
-import { useCart, type AddToCartInput } from './CartProvider';
+import { useCart, type AddToCartInput } from './components/CartProvider';
 
 /** Adds to the cart and confirms with a toast that can open the cart drawer. */
 export function useAddToCart() {

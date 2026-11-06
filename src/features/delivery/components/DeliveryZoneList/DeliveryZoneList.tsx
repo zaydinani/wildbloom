@@ -2,12 +2,12 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { formatMoney } from '@/lib/format/money';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './DeliveryZoneList.module.scss';
 
-export interface DeliveryZoneListProps {
+export type DeliveryZoneListProps = {
   className?: string;
-}
+};
 
 /** Delivery neighbourhoods and their fees, straight from site.config. */
 export function DeliveryZoneList({ className }: DeliveryZoneListProps) {
@@ -15,7 +15,7 @@ export function DeliveryZoneList({ className }: DeliveryZoneListProps) {
   const t = useTranslations('delivery');
 
   return (
-    <ul className={cn(styles.deliveryZoneList, className)}>
+    <ul className={clsx(styles.deliveryZoneList, className)}>
       {siteConfig.delivery.zones.map((zone) => (
         <li key={zone.id} className={styles.deliveryZoneListZone}>
           <span className={styles.deliveryZoneListName}>

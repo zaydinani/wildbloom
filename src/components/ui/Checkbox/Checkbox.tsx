@@ -1,15 +1,15 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { fieldDescriptionIds } from '../Field';
 import { Icon } from '../Icon';
 import styles from './Checkbox.module.scss';
 
-export interface CheckboxProps extends Omit<ComponentProps<'input'>, 'type' | 'size'> {
+export type CheckboxProps = Omit<ComponentProps<'input'>, 'type' | 'size'> & {
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
   className?: string;
-}
+};
 
 /** Checkbox with a custom box; the native input stays in place for accessibility. */
 export function Checkbox({ id, label, hint, error, className, ...rest }: CheckboxProps) {
@@ -18,7 +18,7 @@ export function Checkbox({ id, label, hint, error, className, ...rest }: Checkbo
   const { hintId, errorId, describedBy } = fieldDescriptionIds(inputId, hint, error);
 
   return (
-    <div className={cn(styles.checkbox, className)}>
+    <div className={clsx(styles.checkbox, className)}>
       <label htmlFor={inputId} className={styles.checkboxRow}>
         <span className={styles.checkboxControl}>
           <input

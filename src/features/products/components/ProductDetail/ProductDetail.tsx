@@ -12,14 +12,14 @@ import { getProductBadges } from '@/lib/product';
 import { ProductPurchase } from '../ProductPurchase';
 import styles from './ProductDetail.module.scss';
 
-export interface ProductDetailProps {
+export type ProductDetailProps = {
   product: Product;
   addOns: AddOn[];
   /** The product's occasions (resolved), shown as links. */
   occasions: Occasion[];
   /** Rendered above the gallery and info (typically <Breadcrumbs>). */
   breadcrumbs?: ReactNode;
-}
+};
 
 /** Product page body: gallery, title, purchase panel, details accordion. */
 export async function ProductDetail({

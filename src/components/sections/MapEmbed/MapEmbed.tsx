@@ -1,18 +1,18 @@
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './MapEmbed.module.scss';
 
-export interface MapEmbedProps {
+export type MapEmbedProps = {
   /** Embed URL (Google Maps, OpenStreetMap…). */
   src: string;
   /** Accessible title of the iframe, e.g. "Plan d'accès à l'atelier". */
   title: string;
   className?: string;
-}
+};
 
 /** Lazy-loaded map iframe in a rounded frame. */
 export function MapEmbed({ src, title, className }: MapEmbedProps) {
   return (
-    <div className={cn(styles.mapEmbed, className)}>
+    <div className={clsx(styles.mapEmbed, className)}>
       <iframe
         src={src}
         title={title}

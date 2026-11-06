@@ -5,9 +5,9 @@ import { Checkout } from '@/features/checkout/components/Checkout';
 import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/paths';
 
-interface CheckoutPageProps {
+type CheckoutPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: CheckoutPageProps): Promise<Metadata> {
   const { locale } = await params;

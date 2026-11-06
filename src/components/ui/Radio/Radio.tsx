@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Radio.module.scss';
 
 const variantClass = {
@@ -9,14 +9,14 @@ const variantClass = {
 
 export type RadioVariant = 'default' | 'card';
 
-export interface RadioProps extends Omit<ComponentProps<'input'>, 'type' | 'size'> {
+export type RadioProps = Omit<ComponentProps<'input'>, 'type' | 'size'> & {
   label: ReactNode;
   /** Secondary line under the label (e.g. a price or time range). */
   description?: ReactNode;
   /** `card` renders a bordered, selectable tile — good for sizes and time slots. */
   variant?: RadioVariant;
   className?: string;
-}
+};
 
 /** Single radio option. Usually rendered through `RadioGroup`. */
 export function Radio({
@@ -31,7 +31,7 @@ export function Radio({
   const inputId = id ?? autoId;
 
   return (
-    <label htmlFor={inputId} className={cn(styles.radio, variantClass[variant], className)}>
+    <label htmlFor={inputId} className={clsx(styles.radio, variantClass[variant], className)}>
       <input id={inputId} type="radio" className={styles.radioInput} {...rest} />
       <span className={styles.radioText}>
         <span className={styles.radioLabel}>{label}</span>

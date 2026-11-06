@@ -1,5 +1,5 @@
 import type { SVGAttributes } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { directionalIcons, icons, type IconName } from './icons';
 import styles from './Icon.module.scss';
 
@@ -11,14 +11,14 @@ const sizeClass = {
 
 export type IconSize = 'sm' | 'md' | 'lg';
 
-export interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'children'> {
+export type IconProps = Omit<SVGAttributes<SVGSVGElement>, 'children'> & {
   name: IconName;
   /** sm = 16px, md = 20px, lg = 24px. */
   size?: IconSize;
   /** Accessible name. Omit for decorative icons (they are hidden from screen readers). */
   label?: string;
   className?: string;
-}
+};
 
 /** Inline SVG icon. Color follows the surrounding text (`currentColor`). */
 export function Icon({ name, size = 'md', label, className, ...rest }: IconProps) {
@@ -30,7 +30,7 @@ export function Icon({ name, size = 'md', label, className, ...rest }: IconProps
       strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={cn(
+      className={clsx(
         styles.icon,
         sizeClass[size],
         directionalIcons.has(name) && styles.iconIsDirectional,

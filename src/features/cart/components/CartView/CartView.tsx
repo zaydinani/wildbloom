@@ -5,7 +5,7 @@ import { CartItem } from '@/components/commerce';
 import { Button, buttonStyles, Icon, Skeleton } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useHydrated } from '@/lib/hooks/useHydrated';
-import { useCart } from '../../CartProvider';
+import { useCart } from '../CartProvider';
 import { CartSummary } from '../CartSummary';
 import styles from './CartView.module.scss';
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './CtaBanner.module.scss';
 
 const toneClass = {
@@ -8,14 +8,14 @@ const toneClass = {
   soft: styles.ctaBannerToneSoft,
 };
 
-export interface CtaBannerProps {
+export type CtaBannerProps = {
   title: ReactNode;
   description?: ReactNode;
   actions?: ReactNode;
   /** Background: `dark` (ink) or `soft` (blush). */
   tone?: 'dark' | 'soft';
   className?: string;
-}
+};
 
 /** Full-width call-to-action band with a title, text and buttons. */
 export function CtaBanner({
@@ -26,9 +26,9 @@ export function CtaBanner({
   className,
 }: CtaBannerProps) {
   return (
-    <section className={cn(styles.ctaBanner, className)}>
+    <section className={clsx(styles.ctaBanner, className)}>
       <Container size="xl">
-        <div className={cn(styles.ctaBannerPanel, toneClass[tone])}>
+        <div className={clsx(styles.ctaBannerPanel, toneClass[tone])}>
           <div className={styles.ctaBannerText}>
             <h2 className={styles.ctaBannerTitle}>{title}</h2>
             {description && <p className={styles.ctaBannerDescription}>{description}</p>}

@@ -1,5 +1,5 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Card.module.scss';
 
 const variantClass = {
@@ -15,7 +15,7 @@ const paddingClass = {
   lg: styles.cardPaddingLg,
 };
 
-export interface CardProps extends HTMLAttributes<HTMLElement> {
+export type CardProps = HTMLAttributes<HTMLElement> & {
   children: ReactNode;
   /** Element to render: `article` for standalone items, `div` otherwise. */
   as?: ElementType;
@@ -25,7 +25,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   /** Adds hover lift. Put a link inside; the card itself is not focusable. */
   interactive?: boolean;
   className?: string;
-}
+};
 
 /**
  * Surface container. Compose freely: media on top (padding="none"),
@@ -42,7 +42,7 @@ export function Card({
 }: CardProps) {
   return (
     <Component
-      className={cn(
+      className={clsx(
         styles.card,
         variantClass[variant],
         paddingClass[padding],

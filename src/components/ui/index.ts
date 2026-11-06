@@ -22,4 +22,5 @@ export * from './Spinner';
 export * from './Stepper';
 export * from './Textarea';
 export * from './Toast';
+export * from './ToastProvider';
 export * from './VisuallyHidden';

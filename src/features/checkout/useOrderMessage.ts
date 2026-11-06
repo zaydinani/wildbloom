@@ -1,5 +1,3 @@
-'use client';
-
 import { useLocale, useTranslations } from 'next-intl';
 import { formatDeliveryDate } from '@/features/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';

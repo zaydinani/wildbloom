@@ -12,11 +12,11 @@ import { useAddToCart } from '@/features/cart/useAddToCart';
 import { WishlistToggle } from '@/features/wishlist/components/WishlistToggle';
 import styles from './ProductPurchase.module.scss';
 
-export interface ProductPurchaseProps {
+export type ProductPurchaseProps = {
   product: Product;
   /** Add-ons available for this product (already resolved from product.addOnIds). */
   addOns: AddOn[];
-}
+};
 
 /** Size, add-ons and quantity pickers with a live total, add-to-cart and order-by-WhatsApp. */
 export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {

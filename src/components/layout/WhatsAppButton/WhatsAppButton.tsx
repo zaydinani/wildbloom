@@ -2,12 +2,12 @@ import { Icon } from '@/components/ui';
 import { whatsappUrl } from '@/lib/whatsapp';
 import styles from './WhatsAppButton.module.scss';
 
-export interface WhatsAppButtonProps {
+export type WhatsAppButtonProps = {
   /** Accessible name and tooltip, e.g. "Écrivez-nous sur WhatsApp". */
   label: string;
   /** Pre-filled chat message. */
   message?: string;
-}
+};
 
 /** Floating WhatsApp chat button, fixed to the bottom end corner. Number comes from site.config. */
 export function WhatsAppButton({ label, message }: WhatsAppButtonProps) {

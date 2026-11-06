@@ -1,5 +1,3 @@
-'use client';
-
 import { useLocale, useTranslations } from 'next-intl';
 import type { PriceRange } from '@/config/shop.config';
 import { formatMoney } from '@/lib/format/money';

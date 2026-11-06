@@ -1,8 +1,8 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { Toast, type ToastData } from './Toast';
-import styles from './Toast.module.scss';
+import { Toast, type ToastData } from '../Toast';
+import styles from '../Toast/Toast.module.scss';
 
 export type ToastOptions = Omit<ToastData, 'id'>;
 
@@ -14,7 +14,7 @@ interface ToastContextValue {
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
-export interface ToastProviderProps {
+export type ToastProviderProps = {
   children: ReactNode;
   /** Accessible name of the notifications region (translated). */
   regionLabel: string;
@@ -22,7 +22,7 @@ export interface ToastProviderProps {
   dismissLabel: string;
   /** Oldest toasts are dropped beyond this number. */
   maxVisible?: number;
-}
+};
 
 /** Holds the toast queue and renders the live region. Mount once, near the root. */
 export function ToastProvider({

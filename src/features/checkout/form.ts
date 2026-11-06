@@ -1,5 +1,3 @@
-'use client';
-
 import { useTranslations } from 'next-intl';
 import type messages from '@/messages/fr.json';
 import type { FieldErrors } from './schema';

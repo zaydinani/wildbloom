@@ -6,7 +6,7 @@ import { Icon, RadioGroup } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { intlLocale } from '@/i18n/locales';
 import { formatTimeOfDay } from '@/lib/format/time';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import {
   formatDayParts,
   formatDeliveryDate,
@@ -17,7 +17,7 @@ import {
 } from '../../schedule';
 import styles from './DeliverySchedulePicker.module.scss';
 
-export interface DeliverySchedulePickerProps {
+export type DeliverySchedulePickerProps = {
   clock: ShopClock;
   date: string;
   slotId: string;
@@ -25,7 +25,7 @@ export interface DeliverySchedulePickerProps {
   onSlotChange: (slotId: string) => void;
   dateError?: string;
   slotError?: string;
-}
+};
 
 /** Delivery day chips (today → maxDaysAhead) and the time slots of the chosen day. */
 export function DeliverySchedulePicker({
@@ -67,7 +67,7 @@ export function DeliverySchedulePicker({
             return (
               <li key={day.date}>
                 <label
-                  className={cn(
+                  className={clsx(
                     styles.deliverySchedulePickerDay,
                     date === day.date && styles.deliverySchedulePickerDayIsChecked,
                     !day.available && styles.deliverySchedulePickerDayIsDisabled,

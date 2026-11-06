@@ -5,9 +5,9 @@ import { WishlistView } from '@/features/wishlist/components/WishlistView';
 import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/paths';
 
-interface WishlistPageProps {
+type WishlistPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: WishlistPageProps): Promise<Metadata> {
   const { locale } = await params;

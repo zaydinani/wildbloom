@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { localeLabel } from '@/i18n/locales';
 import { Link, usePathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './LanguageSwitcher.module.scss';
 
 const variantClass = {
@@ -13,11 +13,11 @@ const variantClass = {
   full: styles.languageSwitcherVariantFull,
 };
 
-export interface LanguageSwitcherProps {
+export type LanguageSwitcherProps = {
   /** `compact` shows codes (FR · EN), `full` shows names (Français · English). */
   variant?: 'compact' | 'full';
   className?: string;
-}
+};
 
 /** Links to the current page in every locale, keeping localized slugs and route params. */
 export function LanguageSwitcher({ variant = 'compact', className }: LanguageSwitcherProps) {
@@ -30,7 +30,7 @@ export function LanguageSwitcher({ variant = 'compact', className }: LanguageSwi
   );
 
   return (
-    <nav aria-label={t('label')} className={cn(variantClass[variant], className)}>
+    <nav aria-label={t('label')} className={clsx(variantClass[variant], className)}>
       <ul className={styles.languageSwitcherList}>
         {routing.locales.map((locale) => {
           const isCurrent = locale === currentLocale;
@@ -46,7 +46,7 @@ export function LanguageSwitcher({ variant = 'compact', className }: LanguageSwi
                 hrefLang={locale}
                 aria-current={isCurrent ? 'true' : undefined}
                 aria-label={variant === 'compact' ? long : undefined}
-                className={cn(
+                className={clsx(
                   styles.languageSwitcherLink,
                   isCurrent && styles.languageSwitcherIsCurrent,
                 )}

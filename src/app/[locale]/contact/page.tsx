@@ -7,9 +7,9 @@ import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/paths';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-interface ContactPageProps {
+type ContactPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: ContactPageProps): Promise<Metadata> {
   const { locale } = await params;

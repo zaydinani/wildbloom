@@ -3,7 +3,7 @@ import { useTranslations } from 'next-intl';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs, type BreadcrumbItem } from '@/components/ui';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonLd';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Container } from '../Container';
 import styles from './PageHeader.module.scss';
 
@@ -12,7 +12,7 @@ const alignClass = {
   center: styles.pageHeaderAlignCenter,
 };
 
-export interface PageHeaderProps {
+export type PageHeaderProps = {
   title: ReactNode;
   description?: ReactNode;
   /** Trail from home to the current page (current page last, without href). */
@@ -21,7 +21,7 @@ export interface PageHeaderProps {
   children?: ReactNode;
   align?: 'start' | 'center';
   className?: string;
-}
+};
 
 /** Top of an inner page: breadcrumbs (with BreadcrumbList JSON-LD), h1 and intro text. */
 export function PageHeader({
@@ -35,7 +35,7 @@ export function PageHeader({
   const t = useTranslations('breadcrumbs');
 
   return (
-    <header className={cn(styles.pageHeader, alignClass[align], className)}>
+    <header className={clsx(styles.pageHeader, alignClass[align], className)}>
       <Container size="xl" className={styles.pageHeaderLayout}>
         {breadcrumbs && breadcrumbs.length > 0 && (
           <>

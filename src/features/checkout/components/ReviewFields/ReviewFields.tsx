@@ -13,12 +13,12 @@ import { paymentProviders } from '../../payments';
 import type { FieldErrors } from '../../schema';
 import styles from './ReviewFields.module.scss';
 
-export interface ReviewFieldsProps {
+export type ReviewFieldsProps = {
   form: CheckoutForm;
   errors: FieldErrors;
   onAcceptTerms: (accepted: boolean) => void;
   onEdit: (step: number) => void;
-}
+};
 
 function Block({
   title,

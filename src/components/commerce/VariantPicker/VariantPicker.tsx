@@ -5,12 +5,12 @@ import { RadioGroup } from '@/components/ui';
 import type { ProductVariant, VariantSize } from '@/lib/data/types';
 import { formatMoney } from '@/lib/format/money';
 
-export interface VariantPickerProps {
+export type VariantPickerProps = {
   variants: ProductVariant[];
   value: VariantSize;
   onChange: (size: VariantSize) => void;
   className?: string;
-}
+};
 
 /** Size tiles (Classique / Deluxe / Grand) showing each size's price and details. */
 export function VariantPicker({ variants, value, onChange, className }: VariantPickerProps) {

@@ -2,19 +2,19 @@ import { useLocale } from 'next-intl';
 import { Icon } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { formatTimeOfDay } from '@/lib/format/time';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './DeliverySlotList.module.scss';
 
-export interface DeliverySlotListProps {
+export type DeliverySlotListProps = {
   className?: string;
-}
+};
 
 /** Delivery time slots from site.config, as chips. */
 export function DeliverySlotList({ className }: DeliverySlotListProps) {
   const locale = useLocale();
 
   return (
-    <ul className={cn(styles.deliverySlotList, className)}>
+    <ul className={clsx(styles.deliverySlotList, className)}>
       {siteConfig.delivery.timeSlots.map((slot) => (
         <li key={slot.id} className={styles.deliverySlotListSlot}>
           <Icon name="clock" size="sm" />

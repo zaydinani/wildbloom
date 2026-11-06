@@ -5,9 +5,9 @@ import { CartView } from '@/features/cart/components/CartView';
 import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/paths';
 
-interface CartPageProps {
+type CartPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: CartPageProps): Promise<Metadata> {
   const { locale } = await params;

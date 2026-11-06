@@ -1,5 +1,3 @@
-'use client';
-
 import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Drawer } from '@/components/ui';
@@ -9,7 +7,7 @@ import { formatMoney } from '@/lib/format/money';
 import { CartItem } from '../CartItem';
 import styles from './CartDrawer.module.scss';
 
-export interface CartDrawerProps {
+export type CartDrawerProps = {
   open: boolean;
   onClose: () => void;
   lines: CartLine[];
@@ -23,7 +21,7 @@ export interface CartDrawerProps {
   emptyState: ReactNode;
   /** Small line under the subtotal, e.g. "Delivery calculated at checkout". */
   note?: ReactNode;
-}
+};
 
 /** Slide-out cart: lines with quantity controls, subtotal and actions. */
 export function CartDrawer({

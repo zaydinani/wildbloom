@@ -3,6 +3,7 @@
 export * from './AnnouncementBar';
 export * from './Container';
 export * from './Header';
+export * from './HeaderIconLink';
 export * from './LanguageSwitcher';
 export * from './Logo';
 export * from './PageHeader';

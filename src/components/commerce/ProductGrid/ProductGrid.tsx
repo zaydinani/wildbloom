@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Product } from '@/lib/data/types';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { ProductCard } from '../ProductCard';
 import styles from './ProductGrid.module.scss';
 
@@ -9,7 +9,7 @@ const columnsClass = {
   4: styles.productGridColumns4,
 };
 
-export interface ProductGridProps {
+export type ProductGridProps = {
   products: Product[];
   /** Per-card slot on the image (e.g. a wishlist button). */
   renderAction?: (product: Product) => ReactNode;
@@ -21,7 +21,7 @@ export interface ProductGridProps {
   columns?: 3 | 4;
   headingLevel?: 2 | 3;
   className?: string;
-}
+};
 
 /** Responsive grid of product cards: 2 columns on phones, up to `columns` on desktop. */
 export function ProductGrid({
@@ -34,7 +34,7 @@ export function ProductGrid({
   className,
 }: ProductGridProps) {
   return (
-    <ul className={cn(styles.productGrid, columnsClass[columns], className)}>
+    <ul className={clsx(styles.productGrid, columnsClass[columns], className)}>
       {products.map((product, index) => (
         <li key={product.id}>
           <ProductCard

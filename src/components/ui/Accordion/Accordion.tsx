@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon } from '../Icon';
 import styles from './Accordion.module.scss';
 
@@ -9,7 +9,7 @@ export interface AccordionItem {
   content: ReactNode;
 }
 
-export interface AccordionProps {
+export type AccordionProps = {
   items: AccordionItem[];
   /** `single` closes the others when one opens; `multiple` lets several stay open. */
   type?: 'single' | 'multiple';
@@ -18,7 +18,7 @@ export interface AccordionProps {
   /** Heading level wrapping each title, for a correct document outline. */
   headingLevel?: 2 | 3 | 4;
   className?: string;
-}
+};
 
 /** Expandable list (FAQ, delivery details) built on <details>/<summary> — works without JS. */
 export function Accordion({
@@ -32,7 +32,7 @@ export function Accordion({
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <div className={cn(styles.accordion, className)}>
+    <div className={clsx(styles.accordion, className)}>
       {items.map((item) => (
         <details
           key={item.id}

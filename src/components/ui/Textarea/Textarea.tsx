@@ -1,12 +1,12 @@
 'use client';
 
 import { useId, useState, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Field, fieldDescriptionIds } from '../Field';
 import control from '../Field/control.module.scss';
 import styles from './Textarea.module.scss';
 
-export interface TextareaProps extends ComponentProps<'textarea'> {
+export type TextareaProps = ComponentProps<'textarea'> & {
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -14,7 +14,7 @@ export interface TextareaProps extends ComponentProps<'textarea'> {
   showCount?: boolean;
   /** Applied to the wrapper. */
   className?: string;
-}
+};
 
 /** Multi-line text input (gift messages, delivery notes). */
 export function Textarea({
@@ -60,7 +60,7 @@ export function Textarea({
         }}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
-        className={cn(control.fieldControl, styles.textarea)}
+        className={clsx(control.fieldControl, styles.textarea)}
         {...rest}
       />
       {showCount && maxLength !== undefined && (

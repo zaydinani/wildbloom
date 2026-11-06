@@ -15,9 +15,9 @@ import { getCategories, getFeaturedProducts, getHomeContent, getOccasions } from
 import { formatTimeOfDay } from '@/lib/format/time';
 import { whatsappUrl } from '@/lib/whatsapp';
 
-interface HomePageProps {
+type HomePageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;

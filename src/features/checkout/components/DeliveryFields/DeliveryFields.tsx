@@ -12,13 +12,13 @@ import styles from './DeliveryFields.module.scss';
 
 type DeliveryValues = CheckoutForm['delivery'];
 
-export interface DeliveryFieldsProps {
+export type DeliveryFieldsProps = {
   values: DeliveryValues;
   errors: FieldErrors;
   clock: ShopClock;
   onChange: <K extends keyof DeliveryValues>(field: K, value: DeliveryValues[K]) => void;
   onDateChange: (date: string) => void;
-}
+};
 
 /** Step 2: neighbourhood, day and slot, recipient, address and gift message. */
 export function DeliveryFields({

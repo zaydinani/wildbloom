@@ -1,16 +1,14 @@
-'use client';
-
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { lineTotal, type CartLine } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './OrderLineList.module.scss';
 
-export interface OrderLineListProps {
+export type OrderLineListProps = {
   lines: CartLine[];
   className?: string;
-}
+};
 
 /** Read-only list of ordered items (checkout summary, confirmation). */
 export function OrderLineList({ lines, className }: OrderLineListProps) {
@@ -18,7 +16,7 @@ export function OrderLineList({ lines, className }: OrderLineListProps) {
   const t = useTranslations('product');
 
   return (
-    <ul className={cn(styles.orderLineList, className)}>
+    <ul className={clsx(styles.orderLineList, className)}>
       {lines.map((line) => (
         <li key={line.key} className={styles.orderLineListLine}>
           <div className={styles.orderLineListThumb}>

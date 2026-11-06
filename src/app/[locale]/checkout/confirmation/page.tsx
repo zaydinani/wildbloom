@@ -4,9 +4,9 @@ import { Section } from '@/components/layout';
 import { OrderConfirmation } from '@/features/checkout/components/OrderConfirmation';
 import type { Locale } from '@/i18n/locales';
 
-interface ConfirmationPageProps {
+type ConfirmationPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: ConfirmationPageProps): Promise<Metadata> {
   const { locale } = await params;

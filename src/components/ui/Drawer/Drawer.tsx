@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from 'react';
 import { useDialog } from '@/lib/hooks/useDialog';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { IconButton } from '../IconButton';
 import styles from './Drawer.module.scss';
 
@@ -17,7 +17,7 @@ const sizeClass = {
   lg: styles.drawerSizeLg,
 };
 
-export interface DrawerProps {
+export type DrawerProps = {
   open: boolean;
   onClose: () => void;
   title: ReactNode;
@@ -30,7 +30,7 @@ export interface DrawerProps {
   /** Accessible label of the close button (translated). */
   closeLabel: string;
   className?: string;
-}
+};
 
 /** Full-height side panel (cart, mobile menu, filters) built on native <dialog>. */
 export function Drawer({
@@ -50,7 +50,7 @@ export function Drawer({
   return (
     <dialog
       ref={ref}
-      className={cn(styles.drawerDialog, sideClass[side], sizeClass[size], className)}
+      className={clsx(styles.drawerDialog, sideClass[side], sizeClass[size], className)}
       aria-labelledby={titleId}
       onClick={onBackdropClick}
     >

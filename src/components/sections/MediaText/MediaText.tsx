@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './MediaText.module.scss';
 
 const shapeClass = {
@@ -9,7 +9,7 @@ const shapeClass = {
   rounded: styles.mediaTextShapeRounded,
 };
 
-export interface MediaTextProps {
+export type MediaTextProps = {
   image: { src: string; alt: string };
   eyebrow?: ReactNode;
   title: ReactNode;
@@ -20,7 +20,7 @@ export interface MediaTextProps {
   /** `arch` = rounded top like the home hero, `rounded` = soft corners. */
   shape?: 'arch' | 'rounded';
   className?: string;
-}
+};
 
 /** Image beside text (story, process…). Stacks on mobile with the image first. */
 export function MediaText({
@@ -33,12 +33,12 @@ export function MediaText({
   className,
 }: MediaTextProps) {
   return (
-    <section className={cn(styles.mediaText, className)}>
+    <section className={clsx(styles.mediaText, className)}>
       <Container
         size="xl"
-        className={cn(styles.mediaTextLayout, reverse && styles.mediaTextIsReversed)}
+        className={clsx(styles.mediaTextLayout, reverse && styles.mediaTextIsReversed)}
       >
-        <div className={cn(styles.mediaTextMedia, shapeClass[shape])}>
+        <div className={clsx(styles.mediaTextMedia, shapeClass[shape])}>
           <Image
             src={image.src}
             alt={image.alt}

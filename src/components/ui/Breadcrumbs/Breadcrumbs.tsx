@@ -8,12 +8,12 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
-export interface BreadcrumbsProps {
+export type BreadcrumbsProps = {
   items: BreadcrumbItem[];
   /** Accessible name of the nav, e.g. "Fil d'Ariane". */
   label: string;
   className?: string;
-}
+};
 
 /** Trail of links to parent pages. The last item is marked as the current page. */
 export function Breadcrumbs({ items, label, className }: BreadcrumbsProps) {

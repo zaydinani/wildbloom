@@ -13,9 +13,9 @@ import { faqJsonLd } from '@/lib/seo/jsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { whatsappUrl } from '@/lib/whatsapp';
 
-interface FaqPageProps {
+type FaqPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: FaqPageProps): Promise<Metadata> {
   const { locale } = await params;

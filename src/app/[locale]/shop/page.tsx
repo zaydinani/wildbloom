@@ -18,10 +18,10 @@ import { localizedPath } from '@/i18n/paths';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { getCategories, getColors, getFlowerTypes, getOccasions, getProducts } from '@/lib/data';
 
-interface ShopPageProps {
+type ShopPageProps = {
   params: Promise<{ locale: Locale }>;
   searchParams: Promise<RawSearchParams>;
-}
+};
 
 export async function generateMetadata({ params }: ShopPageProps): Promise<Metadata> {
   const { locale } = await params;

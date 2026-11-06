@@ -4,7 +4,7 @@ import { useTranslations } from 'next-intl';
 import { CartDrawer } from '@/components/commerce';
 import { buttonStyles, Icon } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
-import { useCart } from '../../CartProvider';
+import { useCart } from '../CartProvider';
 import styles from './CartDrawerContainer.module.scss';
 
 /** The site-wide cart drawer, connected to the cart. Mounted once in the layout. */

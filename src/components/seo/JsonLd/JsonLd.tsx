@@ -1,7 +1,7 @@
-export interface JsonLdProps {
+export type JsonLdProps = {
   /** One schema.org object, or several. */
   data: object | object[];
-}
+};
 
 /** Renders structured data as a <script type="application/ld+json">. */
 export function JsonLd({ data }: JsonLdProps) {

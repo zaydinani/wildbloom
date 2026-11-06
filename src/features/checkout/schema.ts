@@ -63,9 +63,7 @@ export const reviewSchema = z.object({
   acceptTerms: z.literal(true, 'terms'),
 });
 
-export type CustomerValues = z.input<typeof customerSchema>;
 export type DeliveryValues = z.input<ReturnType<typeof deliverySchema>>;
-export type ReviewValues = { acceptTerms: boolean };
 
 /** Field → translation key of its first error. */
 export type FieldErrors = Partial<Record<string, string>>;

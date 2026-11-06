@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Icon, type IconName } from '@/components/ui';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './FeatureList.module.scss';
 
 const variantClass = {
@@ -14,17 +14,17 @@ export interface FeatureItem {
   text: ReactNode;
 }
 
-export interface FeatureListProps {
+export type FeatureListProps = {
   items: FeatureItem[];
   /** `cards` = boxed items, `plain` = icons and text only. */
   variant?: 'cards' | 'plain';
   className?: string;
-}
+};
 
 /** Row of selling points (same-day delivery, hand-made…), 1→2→4 columns. */
 export function FeatureList({ items, variant = 'plain', className }: FeatureListProps) {
   return (
-    <ul className={cn(styles.featureList, variantClass[variant], className)}>
+    <ul className={clsx(styles.featureList, variantClass[variant], className)}>
       {items.map((item, index) => (
         <li key={index} className={styles.featureListItem}>
           <span className={styles.featureListIcon}>

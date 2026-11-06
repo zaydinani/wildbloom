@@ -4,7 +4,7 @@ import { Icon, type IconName } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { formatOpeningHours } from '@/lib/format/hours';
 import { directionsUrl } from '@/lib/maps';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { whatsappUrl } from '@/lib/whatsapp';
 import styles from './ContactDetails.module.scss';
 
@@ -22,9 +22,9 @@ function Row({ icon, title, children }: { icon: IconName; title: string; childre
   );
 }
 
-export interface ContactDetailsProps {
+export type ContactDetailsProps = {
   className?: string;
-}
+};
 
 /** Shop address, phone, WhatsApp, email and opening hours — all from site.config. */
 export function ContactDetails({ className }: ContactDetailsProps) {
@@ -34,7 +34,7 @@ export function ContactDetails({ className }: ContactDetailsProps) {
   const hours = formatOpeningHours(siteConfig.hours, locale);
 
   return (
-    <address className={cn(styles.contactDetails, className)}>
+    <address className={clsx(styles.contactDetails, className)}>
       <Row icon="mapPin" title={t('address')}>
         <p>
           {location.streetAddress}

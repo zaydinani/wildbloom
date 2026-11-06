@@ -9,7 +9,7 @@ import { Link } from '@/i18n/navigation';
 import type { Product } from '@/lib/data/types';
 import { useHydrated } from '@/lib/hooks/useHydrated';
 import { getDefaultVariant } from '@/lib/product';
-import { useWishlist } from '../../WishlistProvider';
+import { useWishlist } from '../WishlistProvider';
 import { WishlistToggle } from '../WishlistToggle';
 import styles from './WishlistView.module.scss';
 

@@ -1,9 +1,9 @@
 import NextLink from 'next/link';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon } from '../Icon';
 import styles from './Pagination.module.scss';
 
-export interface PaginationProps {
+export type PaginationProps = {
   currentPage: number;
   totalPages: number;
   /** URL of a given page (keep the other query params). */
@@ -16,7 +16,7 @@ export interface PaginationProps {
     page: (page: number) => string;
   };
   className?: string;
-}
+};
 
 /** Pages to show: first, last, and the current one with its neighbours; `null` = ellipsis. */
 function pageItems(current: number, total: number): (number | null)[] {
@@ -39,14 +39,17 @@ export function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label={labels.nav} className={cn(styles.pagination, className)}>
+    <nav aria-label={labels.nav} className={clsx(styles.pagination, className)}>
       {currentPage > 1 ? (
         <NextLink href={getHref(currentPage - 1)} className={styles.paginationStep} rel="prev">
           <Icon name="chevronStart" size="sm" />
           <span className={styles.paginationStepLabel}>{labels.previous}</span>
         </NextLink>
       ) : (
-        <span className={cn(styles.paginationStep, styles.paginationIsDisabled)} aria-hidden="true">
+        <span
+          className={clsx(styles.paginationStep, styles.paginationIsDisabled)}
+          aria-hidden="true"
+        >
           <Icon name="chevronStart" size="sm" />
           <span className={styles.paginationStepLabel}>{labels.previous}</span>
         </span>
@@ -62,7 +65,7 @@ export function Pagination({
             <li key={page}>
               <NextLink
                 href={getHref(page)}
-                className={cn(
+                className={clsx(
                   styles.paginationPage,
                   page === currentPage && styles.paginationIsCurrent,
                 )}
@@ -82,7 +85,10 @@ export function Pagination({
           <Icon name="chevronEnd" size="sm" />
         </NextLink>
       ) : (
-        <span className={cn(styles.paginationStep, styles.paginationIsDisabled)} aria-hidden="true">
+        <span
+          className={clsx(styles.paginationStep, styles.paginationIsDisabled)}
+          aria-hidden="true"
+        >
           <span className={styles.paginationStepLabel}>{labels.next}</span>
           <Icon name="chevronEnd" size="sm" />
         </span>

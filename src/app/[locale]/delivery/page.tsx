@@ -13,9 +13,9 @@ import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-interface DeliveryPageProps {
+type DeliveryPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: DeliveryPageProps): Promise<Metadata> {
   const { locale } = await params;

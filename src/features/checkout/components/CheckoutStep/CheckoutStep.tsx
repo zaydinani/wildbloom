@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui';
 import styles from './CheckoutStep.module.scss';
 
-export interface CheckoutStepProps {
+export type CheckoutStepProps = {
   title: string;
   description?: ReactNode;
   children: ReactNode;
@@ -14,7 +14,7 @@ export interface CheckoutStepProps {
   onBack?: () => void;
   submitLabel: string;
   submitting?: boolean;
-}
+};
 
 /** One checkout step as a form. Focus moves to its heading when it appears. */
 export function CheckoutStep({

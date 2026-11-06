@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './CollectionGrid.module.scss';
 
 const columnsClass = {
@@ -7,18 +7,18 @@ const columnsClass = {
   4: styles.collectionGridColumns4,
 };
 
-export interface CollectionGridProps {
+export type CollectionGridProps = {
   /** Cards; each child becomes a grid cell. */
   children: ReactNode;
   /** Max columns on wide screens. */
   columns?: 3 | 4;
   className?: string;
-}
+};
 
 /** Responsive grid for collection / category cards: 1 → 2 → 3/4 columns. */
 export function CollectionGrid({ children, columns = 3, className }: CollectionGridProps) {
   return (
-    <ul className={cn(styles.collectionGrid, columnsClass[columns], className)}>
+    <ul className={clsx(styles.collectionGrid, columnsClass[columns], className)}>
       {Children.map(children, (child) => (
         <li>{child}</li>
       ))}

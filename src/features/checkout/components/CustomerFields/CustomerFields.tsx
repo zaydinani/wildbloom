@@ -6,11 +6,11 @@ import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import type { FieldErrors } from '../../schema';
 import styles from './CustomerFields.module.scss';
 
-export interface CustomerFieldsProps {
+export type CustomerFieldsProps = {
   values: CheckoutForm['customer'];
   errors: FieldErrors;
   onChange: (field: keyof CheckoutForm['customer'], value: string) => void;
-}
+};
 
 /** Step 1: who is ordering. */
 export function CustomerFields({ values, errors, onChange }: CustomerFieldsProps) {

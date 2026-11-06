@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { useTranslations } from 'next-intl';
 import { IconButton } from '@/components/ui';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './QuantitySelector.module.scss';
 
 const sizeClass = {
@@ -11,7 +11,7 @@ const sizeClass = {
   md: styles.quantitySelectorSizeMd,
 };
 
-export interface QuantitySelectorProps {
+export type QuantitySelectorProps = {
   value: number;
   onChange: (quantity: number) => void;
   min?: number;
@@ -20,7 +20,7 @@ export interface QuantitySelectorProps {
   /** Visible label above the control. Omit to keep it screen-reader only. */
   showLabel?: boolean;
   className?: string;
-}
+};
 
 /** − [n] + stepper. The number can also be typed. */
 export function QuantitySelector({
@@ -37,14 +37,14 @@ export function QuantitySelector({
   const clamp = (quantity: number) => Math.min(max, Math.max(min, quantity));
 
   return (
-    <div className={cn(styles.quantitySelector, className)}>
+    <div className={clsx(styles.quantitySelector, className)}>
       <label
         htmlFor={inputId}
         className={showLabel ? styles.quantitySelectorLabel : styles.quantitySelectorSrOnly}
       >
         {t('quantity')}
       </label>
-      <div className={cn(styles.quantitySelectorControl, sizeClass[size])}>
+      <div className={clsx(styles.quantitySelectorControl, sizeClass[size])}>
         <IconButton
           icon="minus"
           label={t('decrease')}

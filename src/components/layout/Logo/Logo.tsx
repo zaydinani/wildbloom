@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { siteConfig } from '@/config/site.config';
 import { Link } from '@/i18n/navigation';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Logo.module.scss';
 
 const sizeClass = {
@@ -9,19 +9,19 @@ const sizeClass = {
   lg: styles.logoSizeLg,
 };
 
-export interface LogoProps {
+export type LogoProps = {
   size?: 'md' | 'lg';
   /** Accessible name of the link, e.g. "Wildbloom — Accueil". Defaults to the wordmark. */
   label?: string;
   className?: string;
-}
+};
 
 /** Placeholder brand mark (flower + wordmark) linking home. Set `logo.image` in site.config to use your own. */
 export function Logo({ size = 'md', label, className }: LogoProps) {
   const { text, image } = siteConfig.logo;
 
   return (
-    <Link href="/" className={cn(styles.logo, sizeClass[size], className)} aria-label={label}>
+    <Link href="/" className={clsx(styles.logo, sizeClass[size], className)} aria-label={label}>
       {image ? (
         <Image
           src={image}

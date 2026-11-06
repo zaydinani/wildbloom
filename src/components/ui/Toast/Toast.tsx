@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon, type IconName } from '../Icon';
 import { IconButton } from '../IconButton';
 import styles from './Toast.module.scss';
@@ -26,10 +26,10 @@ export interface ToastData {
   duration?: number;
 }
 
-export interface ToastProps extends ToastData {
+export type ToastProps = ToastData & {
   onDismiss: (id: string) => void;
   dismissLabel: string;
-}
+};
 
 const variantIcon: Record<ToastVariant, IconName> = {
   success: 'checkCircle',
@@ -75,7 +75,7 @@ export function Toast({
 
   return (
     <li
-      className={cn(styles.toast, variantClass[variant])}
+      className={clsx(styles.toast, variantClass[variant])}
       onMouseEnter={pause}
       onMouseLeave={resume}
       onFocus={pause}

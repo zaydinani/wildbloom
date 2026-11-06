@@ -8,9 +8,9 @@ import { Footer } from '@/components/layout/Footer';
 import { SkipLink, ToastProvider } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { CartDrawerContainer } from '@/features/cart/components/CartDrawerContainer';
-import { CartProvider } from '@/features/cart/CartProvider';
+import { CartProvider } from '@/features/cart/components/CartProvider';
 import { SiteHeader } from '@/features/shell/SiteHeader';
-import { WishlistProvider } from '@/features/wishlist/WishlistProvider';
+import { WishlistProvider } from '@/features/wishlist/components/WishlistProvider';
 import { localeDirection } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -22,10 +22,10 @@ import { fontVariables } from '@/styles/fonts';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
 
-interface LocaleLayoutProps {
+type LocaleLayoutProps = {
   children: ReactNode;
   params: Promise<{ locale: string }>;
-}
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

@@ -5,16 +5,16 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui';
 import type { AddOn } from '@/lib/data/types';
 import { formatMoney } from '@/lib/format/money';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './AddOnPicker.module.scss';
 
-export interface AddOnPickerProps {
+export type AddOnPickerProps = {
   addOns: AddOn[];
   /** ids of the selected add-ons. */
   value: string[];
   onChange: (ids: string[]) => void;
   className?: string;
-}
+};
 
 /** Checkable tiles for optional extras (vase, chocolates, balloon, card). */
 export function AddOnPicker({ addOns, value, onChange, className }: AddOnPickerProps) {
@@ -25,7 +25,7 @@ export function AddOnPicker({ addOns, value, onChange, className }: AddOnPickerP
     onChange(checked ? [...value, id] : value.filter((selected) => selected !== id));
 
   return (
-    <fieldset className={cn(styles.addOnPicker, className)}>
+    <fieldset className={clsx(styles.addOnPicker, className)}>
       <legend className={styles.addOnPickerLegend}>
         {t('addOnsLegend')} <span className={styles.addOnPickerOptional}>({t('optional')})</span>
       </legend>
@@ -34,7 +34,9 @@ export function AddOnPicker({ addOns, value, onChange, className }: AddOnPickerP
           const checked = value.includes(addOn.id);
           return (
             <li key={addOn.id}>
-              <label className={cn(styles.addOnPickerTile, checked && styles.addOnPickerIsChecked)}>
+              <label
+                className={clsx(styles.addOnPickerTile, checked && styles.addOnPickerIsChecked)}
+              >
                 <input
                   type="checkbox"
                   className={styles.addOnPickerInput}

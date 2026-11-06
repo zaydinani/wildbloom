@@ -4,9 +4,9 @@ import type { Locale } from '@/i18n/locales';
 import { getAddOns, getProductsByIds } from '@/lib/data';
 import { Styleguide } from './_components/Styleguide';
 
-interface StyleguidePageProps {
+type StyleguidePageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 /** Products shown in the commerce examples: one with sizes, one new, one sold out. */
 const sampleProductIds = ['p-003', 'p-002', 'p-012', 'p-018'];

@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Icon, type IconName } from '../Icon';
 import styles from './IconButton.module.scss';
 
@@ -27,20 +27,20 @@ export function iconButtonStyles({
   size = 'md',
   className,
 }: { variant?: IconButtonVariant; size?: IconButtonSize; className?: string } = {}): string {
-  return cn(styles.iconButton, variantClass[variant], sizeClass[size], className);
+  return clsx(styles.iconButton, variantClass[variant], sizeClass[size], className);
 }
 
-export interface IconButtonProps extends Omit<
+export type IconButtonProps = Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
   'children' | 'aria-label'
-> {
+> & {
   icon: IconName;
   /** Accessible name — required, since there is no visible text. */
   label: string;
   variant?: IconButtonVariant;
   size?: IconButtonSize;
   className?: string;
-}
+};
 
 /** Round button containing only an icon (close, menu, wishlist, quantity…). */
 export function IconButton({

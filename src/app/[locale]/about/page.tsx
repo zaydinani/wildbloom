@@ -10,9 +10,9 @@ import { localizedPath } from '@/i18n/paths';
 import { getAboutContent } from '@/lib/data';
 import { buildMetadata } from '@/lib/seo/metadata';
 
-interface AboutPageProps {
+type AboutPageProps = {
   params: Promise<{ locale: Locale }>;
-}
+};
 
 export async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
   const { locale } = await params;

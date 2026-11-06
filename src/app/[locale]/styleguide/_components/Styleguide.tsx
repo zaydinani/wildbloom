@@ -59,11 +59,11 @@ const buttonVariants: ButtonVariant[] = ['primary', 'secondary', 'outline', 'gho
 const demoImage =
   'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80';
 
-export interface StyleguideProps {
+export type StyleguideProps = {
   /** Sample catalogue data for the commerce examples. */
   products: Product[];
   addOns: AddOn[];
-}
+};
 
 /** Renders every ui/ and commerce/ component with its variants and states. */
 export function Styleguide({ products, addOns }: StyleguideProps) {

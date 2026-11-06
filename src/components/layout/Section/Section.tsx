@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Container, type ContainerProps } from '../Container';
 import styles from './Section.module.scss';
 
@@ -21,7 +21,7 @@ const alignClass = {
   center: styles.sectionAlignCenter,
 };
 
-export interface SectionProps {
+export type SectionProps = {
   children?: ReactNode;
   /** Small label above the title. */
   eyebrow?: ReactNode;
@@ -38,7 +38,7 @@ export interface SectionProps {
   containerSize?: ContainerProps['size'];
   id?: string;
   className?: string;
-}
+};
 
 /** Page band with an optional header (eyebrow, title, description, action). */
 export function Section({
@@ -63,11 +63,11 @@ export function Section({
     <section
       id={id}
       aria-labelledby={title ? titleId : undefined}
-      className={cn(spacingClass[spacing], toneClass[tone], className)}
+      className={clsx(spacingClass[spacing], toneClass[tone], className)}
     >
       <Container size={containerSize}>
         {hasHeader && (
-          <header className={cn(styles.sectionHeader, alignClass[align])}>
+          <header className={clsx(styles.sectionHeader, alignClass[align])}>
             <div className={styles.sectionHeading}>
               {eyebrow && <p className={styles.sectionEyebrow}>{eyebrow}</p>}
               {title && (

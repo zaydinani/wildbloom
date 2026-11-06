@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import { Field, fieldDescriptionIds } from '../Field';
 import control from '../Field/control.module.scss';
 import { Icon } from '../Icon';
@@ -17,7 +17,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-export interface SelectProps extends Omit<ComponentProps<'select'>, 'size'> {
+export type SelectProps = Omit<ComponentProps<'select'>, 'size'> & {
   label?: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
@@ -28,7 +28,7 @@ export interface SelectProps extends Omit<ComponentProps<'select'>, 'size'> {
   placeholder?: string;
   /** Applied to the wrapper. */
   className?: string;
-}
+};
 
 /** Native select, styled. Native keeps keyboard and mobile pickers working everywhere. */
 export function Select({
@@ -63,7 +63,7 @@ export function Select({
           required={required}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className={cn(control.fieldControl, sizeClass[size], styles.select)}
+          className={clsx(control.fieldControl, sizeClass[size], styles.select)}
           {...rest}
         >
           {placeholder !== undefined && (

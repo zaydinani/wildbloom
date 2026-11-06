@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Container } from '@/components/layout/Container';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Hero.module.scss';
 
-export interface HeroProps {
+export type HeroProps = {
   eyebrow?: ReactNode;
   title: ReactNode;
   description?: ReactNode;
@@ -16,7 +16,7 @@ export interface HeroProps {
   /** Optional second, smaller image overlapping the first. */
   secondaryImage?: { src: string; alt: string };
   className?: string;
-}
+};
 
 /** Split hero: text on one side, arch-shaped photo on the other. Stacks on mobile. */
 export function Hero({
@@ -30,7 +30,7 @@ export function Hero({
   className,
 }: HeroProps) {
   return (
-    <section className={cn(styles.hero, className)}>
+    <section className={clsx(styles.hero, className)}>
       <Container size="xl" className={styles.heroLayout}>
         <div className={styles.heroContent}>
           {eyebrow && <p className={styles.heroEyebrow}>{eyebrow}</p>}

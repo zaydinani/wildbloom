@@ -2,7 +2,7 @@ import Image from 'next/image';
 import type { ComponentProps } from 'react';
 import { Icon } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './CollectionCard.module.scss';
 
 const variantClass = {
@@ -10,7 +10,7 @@ const variantClass = {
   compact: styles.collectionCardVariantCompact,
 };
 
-export interface CollectionCardProps {
+export type CollectionCardProps = {
   href: ComponentProps<typeof Link>['href'];
   title: string;
   description?: string;
@@ -19,7 +19,7 @@ export interface CollectionCardProps {
   variant?: 'tall' | 'compact';
   headingLevel?: 2 | 3;
   className?: string;
-}
+};
 
 /** Link tile for a category or an occasion. */
 export function CollectionCard({
@@ -34,7 +34,7 @@ export function CollectionCard({
   const Heading = `h${headingLevel}` as const;
 
   return (
-    <article className={cn(styles.collectionCard, variantClass[variant], className)}>
+    <article className={clsx(styles.collectionCard, variantClass[variant], className)}>
       <div className={styles.collectionCardMedia}>
         <Image
           src={image.src}

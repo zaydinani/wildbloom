@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { cn } from '@/lib/utils/cn';
+import clsx from 'clsx';
 import styles from './Field.module.scss';
 
-export interface FieldProps {
+export type FieldProps = {
   /** id of the control inside; the label points to it. */
   id: string;
   label?: ReactNode;
@@ -12,7 +12,7 @@ export interface FieldProps {
   required?: boolean;
   children: ReactNode;
   className?: string;
-}
+};
 
 /** ids for a control's hint and error, to wire up aria-describedby. */
 export function fieldDescriptionIds(id: string, hint?: ReactNode, error?: ReactNode) {
@@ -27,7 +27,7 @@ export function Field({ id, label, hint, error, required, children, className }:
   const { hintId, errorId } = fieldDescriptionIds(id, hint, error);
 
   return (
-    <div className={cn(styles.field, className)}>
+    <div className={clsx(styles.field, className)}>
       {label && (
         <label htmlFor={id} className={styles.fieldLabel}>
           {label}
