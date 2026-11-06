@@ -17,26 +17,26 @@
 
   --palette-ink-900: #2a2421;
   --palette-ink-700: #4d433e;
-  --palette-ink-500: #7a6e67;
+  --palette-ink-500: #786c66;
   --palette-ink-300: #b0a59e;
 
   --palette-rose-50: #fbefef;
   --palette-rose-100: #f5dcdc;
   --palette-rose-300: #e2a9ad;
-  --palette-rose-500: #b4566a;
+  --palette-rose-500: #ac5266;
   --palette-rose-600: #9a4458;
   --palette-rose-700: #7d3446;
 
   --palette-sage-50: #eff2ea;
   --palette-sage-100: #dfe5d6;
-  --palette-sage-500: #6f8064;
+  --palette-sage-500: #6b7b60;
   --palette-sage-700: #4b5a43;
 
   --palette-gold-500: #b58b4c;
 
-  --palette-green-600: #3f7a55;
+  --palette-green-600: #3f7954;
   --palette-green-50: #e9f3ec;
-  --palette-amber-600: #a8661c;
+  --palette-amber-600: #9e601a;
   --palette-amber-50: #fbf0e1;
   --palette-red-600: #b23a3a;
   --palette-red-50: #fbe9e7;
@@ -150,7 +150,7 @@
   --shadow-sm: 0 1px 2px rgb(77 52 40 / 0.06), 0 1px 3px rgb(77 52 40 / 0.05);
   --shadow-md: 0 4px 12px rgb(77 52 40 / 0.08), 0 2px 4px rgb(77 52 40 / 0.04);
   --shadow-lg: 0 16px 40px rgb(77 52 40 / 0.12), 0 4px 12px rgb(77 52 40 / 0.06);
-  --shadow-focus: 0 0 0 3px rgb(180 86 106 / 0.3);
+  --shadow-focus: 0 0 0 3px rgb(172 82 102 / 0.3);
 
   /* ---------- Motion ---------- */
   --duration-fast: 120ms;

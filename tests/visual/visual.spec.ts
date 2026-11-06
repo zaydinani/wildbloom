@@ -106,7 +106,8 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await settle(page);
 
       await page.getByRole('button', { name: /Ajouter au panier/ }).click();
-      // Long enough for the drawer's entrance, shorter than the toast's lifetime.
+      // Hovering pauses the toast's timer: the comparison can outlast its four seconds.
+      await page.getByText('Ajouté au panier').hover();
       await page.waitForTimeout(800);
       await snap(`${viewport}/flow-after-add`);
 

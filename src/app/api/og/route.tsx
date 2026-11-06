@@ -10,8 +10,8 @@ import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 const colors = {
   background: '#fdfaf6',
   ink: '#2a2421',
-  muted: '#7a6e67',
-  primary: '#b4566a',
+  muted: '#786c66',
+  primary: '#ac5266',
   primarySoft: '#fbefef',
   accent: '#b58b4c',
 };

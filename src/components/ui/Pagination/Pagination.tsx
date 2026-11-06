@@ -54,6 +54,7 @@ export function Pagination({
         <span
           className={clsx(styles.paginationStep, styles.paginationIsDisabled)}
           aria-hidden="true"
+          aria-disabled="true"
         >
           <Icon name="chevronStart" size="sm" />
           <span className={styles.paginationStepLabel}>{labels.previous}</span>
@@ -98,6 +99,7 @@ export function Pagination({
         <span
           className={clsx(styles.paginationStep, styles.paginationIsDisabled)}
           aria-hidden="true"
+          aria-disabled="true"
         >
           <span className={styles.paginationStepLabel}>{labels.next}</span>
           <Icon name="chevronEnd" size="sm" />
