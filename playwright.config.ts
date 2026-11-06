@@ -16,8 +16,9 @@ export default defineConfig({
   workers: 4,
   reporter: [['list']],
   expect: {
-    // Near-exact: the browser's corner antialiasing varies by a few pixels between runs of identical code.
-    toHaveScreenshot: { maxDiffPixels: 30, threshold: 0, animations: 'disabled' },
+    // Near-exact. The browser's antialiasing varies between runs of identical code, and by up to
+    // 2/255 per channel when an element gets its own positioning. Neither is visible.
+    toHaveScreenshot: { maxDiffPixels: 30, threshold: 0.01, animations: 'disabled' },
   },
   use: {
     baseURL: `http://localhost:${port}`,

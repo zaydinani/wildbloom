@@ -30,6 +30,7 @@
 }
 
 .checkoutViewEditCart {
+  @include touch-target;
   align-self: center;
   @include text(sm);
   color: color(text-muted);

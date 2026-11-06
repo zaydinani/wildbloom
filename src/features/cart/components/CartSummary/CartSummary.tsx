@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Icon, Select } from '@/components/ui';
+import { Icon, Select, VisuallyHidden } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import type { Money } from '@/config/types';
 import { amountToFreeDelivery, deliveryFee, orderTotal } from '@/lib/cart';
@@ -55,17 +55,22 @@ export function CartSummary({
 
         {onZoneChange && (
           <div className={styles.cartSummaryZone}>
-            <Select
-              size="sm"
-              label={t('zoneLabel')}
-              placeholder={t('zonePlaceholder')}
-              value={zoneId ?? ''}
-              onChange={(event) => onZoneChange(event.target.value || undefined)}
-              options={siteConfig.delivery.zones.map((zone) => ({
-                value: zone.id,
-                label: `${zone.name[locale]} · ${formatMoney(zone.fee, locale)}`,
-              }))}
-            />
+            <dt>
+              <VisuallyHidden>{t('zoneLabel')}</VisuallyHidden>
+            </dt>
+            <dd>
+              <Select
+                size="sm"
+                label={t('zoneLabel')}
+                placeholder={t('zonePlaceholder')}
+                value={zoneId ?? ''}
+                onChange={(event) => onZoneChange(event.target.value || undefined)}
+                options={siteConfig.delivery.zones.map((zone) => ({
+                  value: zone.id,
+                  label: `${zone.name[locale]} · ${formatMoney(zone.fee, locale)}`,
+                }))}
+              />
+            </dd>
           </div>
         )}
 

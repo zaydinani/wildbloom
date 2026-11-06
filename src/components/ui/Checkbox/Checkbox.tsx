@@ -29,6 +29,7 @@ export function Checkbox({ id, label, hint, error, className, ...rest }: Checkbo
             aria-describedby={describedBy}
             {...rest}
           />
+          <span className={styles.checkboxBox} />
           <Icon name="check" size="sm" className={styles.checkboxCheck} />
         </span>
         <span className={styles.checkboxLabel}>{label}</span>

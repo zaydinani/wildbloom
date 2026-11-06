@@ -82,7 +82,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             <CartProvider>
               <WishlistProvider>
                 <SkipLink>{t('common.skipToContent')}</SkipLink>
-                <AnnouncementBar>
+                <AnnouncementBar label={t('announcement.label')}>
                   {t('announcement.sameDay', {
                     city,
                     cutoff: formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale),

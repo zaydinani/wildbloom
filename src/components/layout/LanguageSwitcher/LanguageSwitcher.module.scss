@@ -9,6 +9,7 @@
 }
 
 .languageSwitcherLink {
+  @include touch-target;
   display: inline-flex;
   align-items: center;
   min-block-size: rem(32);
@@ -34,6 +35,7 @@
 }
 
 .languageSwitcherVariantFull .languageSwitcherLink {
+  @include touch-target;
   @include text(sm);
   letter-spacing: normal;
   padding-inline: space(3);

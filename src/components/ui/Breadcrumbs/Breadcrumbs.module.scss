@@ -19,6 +19,7 @@
 }
 
 .breadcrumbsLink {
+  @include touch-target;
   color: color(text-muted);
   text-decoration: none;
 }

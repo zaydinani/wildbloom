@@ -15,6 +15,8 @@ export interface FeatureItem {
 }
 
 export type FeatureListProps = {
+  /** Set to 2 when the list has no section title above it. */
+  headingLevel?: 2 | 3;
   items: FeatureItem[];
   /** `cards` = boxed items, `plain` = icons and text only. */
   variant?: 'cards' | 'plain';
@@ -22,7 +24,14 @@ export type FeatureListProps = {
 };
 
 /** Row of selling points (same-day delivery, hand-made…), 1→2→4 columns. */
-export function FeatureList({ items, variant = 'plain', className }: FeatureListProps) {
+export function FeatureList({
+  items,
+  variant = 'plain',
+  headingLevel = 3,
+  className,
+}: FeatureListProps) {
+  const Heading = `h${headingLevel}` as const;
+
   return (
     <ul className={clsx(styles.featureList, variantClass[variant], className)}>
       {items.map((item, index) => (
@@ -31,7 +40,7 @@ export function FeatureList({ items, variant = 'plain', className }: FeatureList
             <Icon name={item.icon} size="lg" />
           </span>
           <div className={styles.featureListText}>
-            <h3 className={styles.featureListTitle}>{item.title}</h3>
+            <Heading className={styles.featureListTitle}>{item.title}</Heading>
             <p className={styles.featureListBody}>{item.text}</p>
           </div>
         </li>

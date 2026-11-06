@@ -32,7 +32,10 @@ export function Radio({
 
   return (
     <label htmlFor={inputId} className={clsx(styles.radio, variantClass[variant], className)}>
-      <input id={inputId} type="radio" className={styles.radioInput} {...rest} />
+      <span className={styles.radioControl}>
+        <input id={inputId} type="radio" className={styles.radioInput} {...rest} />
+        <span className={styles.radioDot} />
+      </span>
       <span className={styles.radioText}>
         <span className={styles.radioLabel}>{label}</span>
         {description && <span className={styles.radioDescription}>{description}</span>}

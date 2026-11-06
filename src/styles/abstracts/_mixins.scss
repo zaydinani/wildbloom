@@ -1,4 +1,5 @@
 @use 'sass:map';
+@use 'functions' as *;
 @use 'variables' as *;
 
 // Mobile-first: styles apply from this breakpoint up.
@@ -47,6 +48,18 @@
   }
   @if $tracking {
     letter-spacing: var(--tracking-#{$tracking});
+  }
+}
+
+// Grows the tappable area to at least 44px without changing how the element looks.
+// Uses ::before, so don't combine it with another ::before on the same element.
+@mixin touch-target {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: min(0px, calc(50% - token(touch-target) / 2));
   }
 }
 

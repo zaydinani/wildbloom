@@ -1,8 +1,9 @@
 'use client';
 
+import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 import { CartItem } from '@/components/commerce';
-import { Button, buttonStyles, Icon, Skeleton } from '@/components/ui';
+import { Button, buttonStyles, Icon, Skeleton, VisuallyHidden } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useHydrated } from '@/lib/hooks/useHydrated';
 import { useCart } from '../CartProvider';
@@ -17,7 +18,7 @@ export function CartView() {
 
   if (!hydrated) {
     return (
-      <div className={styles.cartView} aria-busy="true">
+      <div className={clsx(styles.cartView, styles.cartViewIsLoading)} aria-busy="true">
         <div className={styles.cartViewLines}>
           {[0, 1].map((index) => (
             <div key={index} className={styles.cartViewSkeletonLine}>
@@ -49,6 +50,7 @@ export function CartView() {
   return (
     <div className={styles.cartView}>
       <div>
+        <VisuallyHidden as="h2">{t('itemsHeading')}</VisuallyHidden>
         <ul className={styles.cartViewLines}>
           {lines.map((line) => (
             <li key={line.key} className={styles.cartViewLine}>

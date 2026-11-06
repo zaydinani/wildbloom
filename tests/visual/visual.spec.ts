@@ -126,6 +126,8 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await page.getByLabel(/^Téléphone/).fill('0612345678');
       await page.getByRole('button', { name: 'Continuer' }).click();
       await page.waitForTimeout(800);
+      // The pointer would otherwise rest on the logo's tap area and trigger its hover animation.
+      if (viewport === 'mobile') await page.mouse.move(0, 0);
       await snap(`${viewport}/flow-checkout-delivery`);
 
       await page.getByLabel(/Quartier/).selectOption({ index: 1 });

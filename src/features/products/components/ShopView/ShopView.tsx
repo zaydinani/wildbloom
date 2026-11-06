@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useTranslations } from 'next-intl';
+import { VisuallyHidden } from '@/components/ui';
 import type { ShopFilters } from '../../shopParams';
 import { ShopFilterChips } from '../ShopFilterChips';
 import { ShopFilterDrawer } from '../ShopFilterDrawer';
@@ -36,6 +37,7 @@ export function ShopView({ filters, options, total, children }: ShopViewProps) {
         <div className={styles.shopViewMain}>
           <ShopToolbar />
           <ShopFilterChips />
+          <VisuallyHidden as="h2">{t('resultsHeading')}</VisuallyHidden>
           <ShopResults>{children}</ShopResults>
         </div>
 

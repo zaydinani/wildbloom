@@ -124,7 +124,7 @@ export async function Footer() {
             <Icon name="truck" size="sm" />
             {t('cashOnDelivery')}
           </p>
-          <LanguageSwitcher variant="full" />
+          <LanguageSwitcher variant="full" label={t('languageLabel')} />
         </div>
       </Container>
     </footer>

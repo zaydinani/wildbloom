@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
 .iconButton {
+  @include touch-target;
   position: relative;
   text-decoration: none;
   @include inline-flex-center;

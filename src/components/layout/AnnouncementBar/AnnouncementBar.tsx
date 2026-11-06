@@ -4,15 +4,17 @@ import styles from './AnnouncementBar.module.scss';
 
 export type AnnouncementBarProps = {
   children: ReactNode;
+  /** Name of the region, for screen readers. */
+  label: string;
   icon?: IconName;
 };
 
 /** Thin strip above the header for a single short message (delivery promise, promo…). */
-export function AnnouncementBar({ children, icon = 'truck' }: AnnouncementBarProps) {
+export function AnnouncementBar({ children, label, icon = 'truck' }: AnnouncementBarProps) {
   return (
-    <div className={styles.announcementBar}>
+    <aside className={styles.announcementBar} aria-label={label}>
       <Icon name={icon} size="sm" />
       <p>{children}</p>
-    </div>
+    </aside>
   );
 }

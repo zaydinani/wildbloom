@@ -37,7 +37,8 @@
     "cart": "Panier, {count, plural, =0 {vide} one {# article} other {# articles}}"
   },
   "announcement": {
-    "sameDay": "Livraison le jour même à {city} pour toute commande avant {cutoff}"
+    "sameDay": "Livraison le jour même à {city} pour toute commande avant {cutoff}",
+    "label": "Annonce"
   },
   "languageSwitcher": {
     "label": "Langue"
@@ -59,7 +60,8 @@
     "whatsapp": "Commander sur WhatsApp",
     "hours": "Horaires",
     "copyright": "© {year} {name}. Tous droits réservés.",
-    "cashOnDelivery": "Paiement en espèces à la livraison"
+    "cashOnDelivery": "Paiement en espèces à la livraison",
+    "languageLabel": "Langue du site"
   },
   "breadcrumbs": {
     "label": "Fil d’Ariane",
@@ -201,7 +203,8 @@
       "previous": "Précédent",
       "next": "Suivant",
       "page": "Page {page}"
-    }
+    },
+    "resultsHeading": "Produits"
   },
   "occasions": {
     "title": "Occasions",
@@ -241,7 +244,8 @@
     "paymentNote": "Paiement en espèces à la livraison.",
     "emptyTitle": "Votre panier est vide",
     "emptyText": "Laissez-vous inspirer par nos bouquets du jour, composés ce matin à l’atelier.",
-    "startShopping": "Découvrir la boutique"
+    "startShopping": "Découvrir la boutique",
+    "itemsHeading": "Articles"
   },
   "checkout": {
     "title": "Commande",
@@ -377,7 +381,10 @@
     "soldOut": "Épuisé",
     "emptyTitle": "Aucun favori pour l’instant",
     "emptyText": "Touchez le cœur sur un bouquet pour le retrouver ici plus tard.",
-    "browse": "Parcourir la boutique"
+    "browse": "Parcourir la boutique",
+    "loadErrorTitle": "Impossible de charger vos favoris",
+    "loadErrorText": "Vérifiez votre connexion, puis réessayez.",
+    "retry": "Réessayer"
   },
   "styleguide": {
     "title": "Guide de style",
@@ -717,5 +724,11 @@
     "home": "Retour à l’accueil",
     "shop": "Voir la boutique",
     "suggestions": "Nos coups de cœur"
+  },
+  "errors": {
+    "title": "Une erreur est survenue",
+    "text": "Cette page n’a pas pu s’afficher. Réessayez, ou revenez à l’accueil.",
+    "retry": "Réessayer",
+    "home": "Retour à l’accueil"
   }
 }

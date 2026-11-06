@@ -170,6 +170,9 @@
   --control-height-md: 2.75rem;
   --control-height-lg: 3.25rem;
 
+  /* Smallest comfortable tap area. See the touch-target mixin. */
+  --touch-target: 2.75rem;
+
   --header-height: 4rem;
   /* Space kept free at the bottom for floating buttons (WhatsApp), so toasts sit above them. */
   --floating-reserved: 4.5rem;

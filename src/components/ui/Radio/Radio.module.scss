@@ -12,35 +12,50 @@
   opacity: 0.55;
 }
 
-.radioInput {
-  appearance: none;
+.radioControl {
+  position: relative;
   flex-shrink: 0;
   inline-size: rem(20);
   block-size: rem(20);
-  margin: 0;
   margin-block-start: rem(1.6);
+}
+
+// The real input is invisible and slightly larger than the dot drawn beside it,
+// so it stays easy to hit in tightly stacked lists.
+.radioInput {
+  appearance: none;
+  position: absolute;
+  inset: rem(-2);
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.radioDot {
+  position: absolute;
+  inset: 0;
   border: token(border-regular) solid color(border-strong);
   border-radius: radius(circle);
   background-color: color(surface);
-  cursor: inherit;
+  pointer-events: none;
   transition:
     border-color token(duration-fast) token(ease-out),
     box-shadow token(duration-fast) token(ease-out);
 }
 
 @include on-hover {
-  .radioInput:hover:not(:disabled) {
+  .radioInput:hover:not(:disabled) + .radioDot {
     border-color: color(text-muted);
   }
 }
 
-.radioInput:checked {
+.radioInput:checked + .radioDot {
   border-color: color(primary);
   box-shadow: inset 0 0 0 token(ring-inset) color(surface);
   background-color: color(primary);
 }
 
-.radioInput:focus-visible {
+.radioInput:focus-visible + .radioDot {
   outline: none;
   box-shadow:
     inset 0 0 0 token(ring-inset) color(surface),
@@ -73,6 +88,14 @@
     border-color token(duration-fast) token(ease-out),
     background-color token(duration-fast) token(ease-out),
     box-shadow token(duration-fast) token(ease-out);
+}
+
+.radioVariantCard .radioControl {
+  display: contents;
+}
+
+.radioVariantCard .radioDot {
+  display: none;
 }
 
 .radioVariantCard .radioInput {

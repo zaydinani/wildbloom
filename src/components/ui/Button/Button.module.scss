@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
 .button {
+  @include touch-target;
   @include inline-flex-center;
   gap: space(2);
   border: token(border-thin) solid transparent;

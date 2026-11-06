@@ -52,6 +52,7 @@
 }
 
 .footerSocialLink {
+  @include touch-target;
   display: grid;
   place-items: center;
   inline-size: rem(40);
@@ -88,6 +89,7 @@
 }
 
 .footerLink {
+  @include touch-target;
   color: color(text);
   @include text(sm);
   text-decoration: none;
@@ -109,6 +111,7 @@
 }
 
 .footerContactRow {
+  @include touch-target;
   display: flex;
   align-items: flex-start;
   gap: space(2);

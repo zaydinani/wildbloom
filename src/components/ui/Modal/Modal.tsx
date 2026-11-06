@@ -55,7 +55,7 @@ export function Modal({
       onClick={onBackdropClick}
     >
       <div className={styles.modalPanel}>
-        <header className={styles.modalHeader}>
+        <div className={styles.modalHeader}>
           <div className={styles.modalHeading}>
             <h2 id={titleId} className={styles.modalTitle}>
               {title}
@@ -67,9 +67,9 @@ export function Modal({
             )}
           </div>
           <IconButton icon="close" label={closeLabel} size="sm" onClick={onClose} />
-        </header>
+        </div>
         {children && <div className={styles.modalBody}>{children}</div>}
-        {footer && <footer className={styles.modalFooter}>{footer}</footer>}
+        {footer && <div className={styles.modalFooter}>{footer}</div>}
       </div>
     </dialog>
   );

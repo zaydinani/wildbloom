@@ -41,7 +41,12 @@ export function Pagination({
   return (
     <nav aria-label={labels.nav} className={clsx(styles.pagination, className)}>
       {currentPage > 1 ? (
-        <NextLink href={getHref(currentPage - 1)} className={styles.paginationStep} rel="prev">
+        <NextLink
+          href={getHref(currentPage - 1)}
+          className={styles.paginationStep}
+          rel="prev"
+          aria-label={labels.previous}
+        >
           <Icon name="chevronStart" size="sm" />
           <span className={styles.paginationStepLabel}>{labels.previous}</span>
         </NextLink>
@@ -80,7 +85,12 @@ export function Pagination({
       </ol>
 
       {currentPage < totalPages ? (
-        <NextLink href={getHref(currentPage + 1)} className={styles.paginationStep} rel="next">
+        <NextLink
+          href={getHref(currentPage + 1)}
+          className={styles.paginationStep}
+          rel="next"
+          aria-label={labels.next}
+        >
           <span className={styles.paginationStepLabel}>{labels.next}</span>
           <Icon name="chevronEnd" size="sm" />
         </NextLink>

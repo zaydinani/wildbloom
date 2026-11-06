@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ProductGrid } from '@/components/commerce';
-import { Button, buttonStyles, Icon, Skeleton } from '@/components/ui';
+import { Alert, Button, buttonStyles, Icon, Skeleton } from '@/components/ui';
 import { useAddToCart } from '@/features/cart/useAddToCart';
 import { Link } from '@/i18n/navigation';
 import type { Product } from '@/lib/data/types';
@@ -22,24 +22,52 @@ export function WishlistView() {
   // Products fetched for a given id list; a stale list means a fetch is in flight.
   const [fetched, setFetched] = useState<{ key: string; products: Product[] } | null>(null);
   const idsKey = ids.join(',');
+  const [failedKey, setFailedKey] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (!hydrated || !idsKey) return;
     const controller = new AbortController();
     fetch(`/api/products?ids=${encodeURIComponent(idsKey)}`, { signal: controller.signal })
-      .then((response) => response.json() as Promise<{ products: Product[] }>)
-      .then(({ products }) => setFetched({ key: idsKey, products }))
+      .then((response) => {
+        if (!response.ok) throw new Error('Could not load the wishlist.');
+        return response.json() as Promise<{ products: Product[] }>;
+      })
+      .then(({ products }) => {
+        setFailedKey(null);
+        setFetched({ key: idsKey, products });
+      })
       .catch(() => {
-        // Aborted or offline: keep the previous list.
+        // Aborting is routine (the list changed); anything else is worth telling the customer.
+        if (!controller.signal.aborted) setFailedKey(idsKey);
       });
     return () => controller.abort();
-  }, [hydrated, idsKey]);
+  }, [hydrated, idsKey, attempt]);
 
   // Keep the wishlist order (most recent first) and drop ids that were removed meanwhile.
   const products = ids.flatMap(
     (id) => fetched?.products.find((product) => product.id === id) ?? [],
   );
   const loading = !hydrated || (ids.length > 0 && fetched === null);
+
+  // With nothing to show, a failed request would otherwise leave the skeletons up forever.
+  if (failedKey === idsKey && fetched === null) {
+    return (
+      <Alert variant="danger" title={t('loadErrorTitle')}>
+        <p>{t('loadErrorText')}</p>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => {
+            setFailedKey(null);
+            setAttempt((current) => current + 1);
+          }}
+        >
+          {t('retry')}
+        </Button>
+      </Alert>
+    );
+  }
 
   if (loading) {
     return (

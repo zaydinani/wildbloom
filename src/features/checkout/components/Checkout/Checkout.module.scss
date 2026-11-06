@@ -1,6 +1,9 @@
 @use 'abstracts' as *;
 
 .checkoutLoading {
+  // Keeps the footer below the fold until the saved cart is read, so it never jumps into place.
+  min-block-size: 100dvh;
+  align-content: start;
   display: grid;
   gap: space(10);
 }

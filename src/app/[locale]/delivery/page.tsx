@@ -54,6 +54,7 @@ export default async function DeliveryPage({ params }: DeliveryPageProps) {
       <Section containerSize="xl" spacing="sm">
         <FeatureList
           variant="cards"
+          headingLevel={2}
           items={[
             {
               icon: 'clock',

@@ -37,7 +37,8 @@
     "cart": "Cart, {count, plural, =0 {empty} one {# item} other {# items}}"
   },
   "announcement": {
-    "sameDay": "Same-day delivery in {city} on orders placed before {cutoff}"
+    "sameDay": "Same-day delivery in {city} on orders placed before {cutoff}",
+    "label": "Announcement"
   },
   "languageSwitcher": {
     "label": "Language"
@@ -59,7 +60,8 @@
     "whatsapp": "Order on WhatsApp",
     "hours": "Opening hours",
     "copyright": "© {year} {name}. All rights reserved.",
-    "cashOnDelivery": "Cash on delivery"
+    "cashOnDelivery": "Cash on delivery",
+    "languageLabel": "Site language"
   },
   "breadcrumbs": {
     "label": "Breadcrumb",
@@ -201,7 +203,8 @@
       "previous": "Previous",
       "next": "Next",
       "page": "Page {page}"
-    }
+    },
+    "resultsHeading": "Products"
   },
   "occasions": {
     "title": "Occasions",
@@ -241,7 +244,8 @@
     "paymentNote": "Cash on delivery.",
     "emptyTitle": "Your cart is empty",
     "emptyText": "Get inspired by today’s bouquets, arranged this morning in our studio.",
-    "startShopping": "Explore the shop"
+    "startShopping": "Explore the shop",
+    "itemsHeading": "Items"
   },
   "checkout": {
     "title": "Checkout",
@@ -377,7 +381,10 @@
     "soldOut": "Sold out",
     "emptyTitle": "No favourites yet",
     "emptyText": "Tap the heart on a bouquet to find it here later.",
-    "browse": "Browse the shop"
+    "browse": "Browse the shop",
+    "loadErrorTitle": "We couldn’t load your favourites",
+    "loadErrorText": "Check your connection, then try again.",
+    "retry": "Try again"
   },
   "styleguide": {
     "title": "Style guide",
@@ -717,5 +724,11 @@
     "home": "Back to home",
     "shop": "View the shop",
     "suggestions": "Our favourites"
+  },
+  "errors": {
+    "title": "Something went wrong",
+    "text": "This page couldn’t be displayed. Try again, or go back to the home page.",
+    "retry": "Try again",
+    "home": "Back to home"
   }
 }

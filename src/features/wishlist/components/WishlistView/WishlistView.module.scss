@@ -17,6 +17,9 @@
 }
 
 .wishlistViewSkeletons {
+  // Keeps the footer below the fold until the saved cart is read, so it never jumps into place.
+  min-block-size: 100dvh;
+  align-content: start;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(rem(192), 1fr));
   gap: space(6);

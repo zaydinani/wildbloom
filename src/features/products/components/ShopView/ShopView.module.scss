@@ -67,6 +67,7 @@
 }
 
 .shopViewChip {
+  @include touch-target;
   display: inline-flex;
   align-items: center;
   gap: space(1);
@@ -85,6 +86,7 @@
 }
 
 .shopViewClear {
+  @include touch-target;
   padding: space(1) space(2);
   border: 0;
   background: none;

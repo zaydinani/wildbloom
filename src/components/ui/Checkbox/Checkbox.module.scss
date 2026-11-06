@@ -27,37 +27,46 @@
   margin-block-start: rem(1.6);
 }
 
+// The real input is invisible and slightly larger than the box drawn beside it,
+// so it stays easy to hit in tightly stacked lists.
 .checkboxInput {
   appearance: none;
   position: absolute;
-  inset: 0;
+  inset: rem(-2);
   margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.checkboxBox {
+  position: absolute;
+  inset: 0;
   border: token(border-regular) solid color(border-strong);
   border-radius: radius(xs);
   background-color: color(surface);
-  cursor: inherit;
+  pointer-events: none;
   transition:
     background-color token(duration-fast) token(ease-out),
     border-color token(duration-fast) token(ease-out);
 }
 
 @include on-hover {
-  .checkboxInput:hover:not(:disabled) {
+  .checkboxInput:hover:not(:disabled) + .checkboxBox {
     border-color: color(text-muted);
   }
 }
 
-.checkboxInput:checked {
+.checkboxInput:checked + .checkboxBox {
   border-color: color(primary);
   background-color: color(primary);
 }
 
-.checkboxInput:focus-visible {
+.checkboxInput:focus-visible + .checkboxBox {
   outline: none;
   box-shadow: shadow(focus);
 }
 
-.checkboxInput[aria-invalid='true'] {
+.checkboxInput[aria-invalid='true'] + .checkboxBox {
   border-color: color(danger);
 }
 
@@ -73,7 +82,7 @@
     transform token(duration-fast) token(ease-out);
 }
 
-.checkboxInput:checked + .checkboxCheck {
+.checkboxInput:checked ~ .checkboxCheck {
   opacity: 1;
   transform: scale(1);
 }

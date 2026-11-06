@@ -61,6 +61,7 @@
 }
 
 .productDetailOccasionLink {
+  @include touch-target;
   display: inline-flex;
   padding: space(1) space(3);
   border: token(border-thin) solid color(border-strong);

@@ -1,6 +1,7 @@
 @use 'abstracts' as *;
 
 .wishlistButton {
+  @include touch-target;
   display: grid;
   place-items: center;
   flex-shrink: 0;

@@ -55,14 +55,14 @@ export function Drawer({
       onClick={onBackdropClick}
     >
       <div className={styles.drawerPanel}>
-        <header className={styles.drawerHeader}>
+        <div className={styles.drawerHeader}>
           <h2 id={titleId} className={styles.drawerTitle}>
             {title}
           </h2>
           <IconButton icon="close" label={closeLabel} size="sm" onClick={onClose} />
-        </header>
+        </div>
         <div className={styles.drawerBody}>{children}</div>
-        {footer && <footer className={styles.drawerFooter}>{footer}</footer>}
+        {footer && <div className={styles.drawerFooter}>{footer}</div>}
       </div>
     </dialog>
   );

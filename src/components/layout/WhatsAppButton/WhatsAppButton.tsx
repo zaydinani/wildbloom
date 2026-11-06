@@ -12,15 +12,17 @@ export type WhatsAppButtonProps = {
 /** Floating WhatsApp chat button, fixed to the bottom end corner. Number comes from site.config. */
 export function WhatsAppButton({ label, message }: WhatsAppButtonProps) {
   return (
-    <a
-      href={whatsappUrl(message)}
-      className={styles.whatsAppButton}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      title={label}
-    >
-      <Icon name="whatsapp" size="lg" className={styles.whatsAppButtonIcon} />
-    </a>
+    <aside aria-label={label}>
+      <a
+        href={whatsappUrl(message)}
+        className={styles.whatsAppButton}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={label}
+        title={label}
+      >
+        <Icon name="whatsapp" size="lg" className={styles.whatsAppButtonIcon} />
+      </a>
+    </aside>
   );
 }

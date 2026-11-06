@@ -39,6 +39,7 @@
 }
 
 .contactDetailsRowBody a {
+  @include touch-target;
   color: color(text);
   text-underline-offset: token(underline-offset-sm);
 }
