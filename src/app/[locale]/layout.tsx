@@ -17,7 +17,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getHomeContent, getPriceRange } from '@/lib/data';
 import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
-import { floristJsonLd, websiteJsonLd } from '@/lib/seo/jsonLd';
+import { floristJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonLd';
 import { fontVariables } from '@/styles/fonts';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
@@ -71,6 +71,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
               image: home.hero.image.src,
               priceRange: `${formatMoney(priceRange.min, locale)} – ${formatMoney(priceRange.max, locale)}`,
             }),
+            organizationJsonLd(locale),
             websiteJsonLd(locale),
           ]}
         />

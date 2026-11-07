@@ -19,7 +19,7 @@ import {
   getRelatedProducts,
 } from '@/lib/data';
 import { breadcrumbJsonLd, productJsonLd } from '@/lib/seo/jsonLd';
-import { buildMetadata } from '@/lib/seo/metadata';
+import { buildMetadata, productTitle } from '@/lib/seo/metadata';
 import { localizedUrl } from '@/lib/seo/urls';
 
 type ProductPageProps = {
@@ -40,7 +40,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   return buildMetadata({
     locale,
     href: { pathname: '/shop/[slug]', params: { slug: product.slug } },
-    title: t('metaTitle', { name: product.name[locale], city: siteConfig.location.city[locale] }),
+    ...(await productTitle(
+      locale,
+      product.name[locale],
+      t('metaTitle', { name: product.name[locale], city: siteConfig.location.city[locale] }),
+    )),
     description: product.shortDescription[locale],
     image: image && { url: image.src, alt: image.alt[locale] },
   });

@@ -23,6 +23,27 @@ const schemaDay: Record<Weekday, string> = {
 
 const toMajor = ({ amount }: Money) => (amount / 100).toFixed(2);
 
+/** The business behind the site, which search engines can show as a brand. */
+export function organizationJsonLd(locale: Locale) {
+  const { contact, social } = siteConfig;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': absoluteUrl('/#organization'),
+    name: siteConfig.name,
+    url: localizedUrl('/', locale),
+    logo: absoluteUrl('/icon.svg'),
+    email: contact.email,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      telephone: contact.phone.replace(/\s/g, ''),
+      email: contact.email,
+    },
+    sameAs: Object.values(social).filter(Boolean),
+  };
+}
+
 /** The shop as a Florist (a LocalBusiness subtype). */
 export function floristJsonLd(locale: Locale, options: { image: string; priceRange?: string }) {
   const { location, contact, hours, social, delivery } = siteConfig;
@@ -31,6 +52,7 @@ export function floristJsonLd(locale: Locale, options: { image: string; priceRan
     '@context': 'https://schema.org',
     '@type': 'Florist',
     '@id': absoluteUrl('/#florist'),
+    parentOrganization: { '@id': absoluteUrl('/#organization') },
     name: siteConfig.name,
     url: localizedUrl('/', locale),
     image: options.image,

@@ -21,6 +21,27 @@ export interface PageMetadataInput {
   noindex?: boolean;
 }
 
+/** Search engines cut titles longer than this, and a cut title reads worse than a shorter one. */
+const MAX_TITLE_LENGTH = 60;
+
+/**
+ * Title for a product, longest form that fits: "name — keywords · brand", then
+ * "name — keywords", then "name · brand". Product names vary too much for one form to always fit.
+ */
+export async function productTitle(
+  locale: Locale,
+  name: string,
+  keywordTitle: string,
+): Promise<Pick<PageMetadataInput, 'title' | 'absoluteTitle'>> {
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const withBrand = (title: string) => t('titleTemplate').replace('%s', title);
+  if (withBrand(keywordTitle).length <= MAX_TITLE_LENGTH) return { title: keywordTitle };
+  return {
+    title: keywordTitle.length <= MAX_TITLE_LENGTH ? keywordTitle : withBrand(name),
+    absoluteTitle: true,
+  };
+}
+
 /**
  * Complete metadata for a page: title, description, canonical URL,
  * hreflang alternates, Open Graph, Twitter card and robots.
