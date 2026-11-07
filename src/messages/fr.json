@@ -1,7 +1,7 @@
 {
   "meta": {
     "titleTemplate": "%s · Wildbloom",
-    "defaultTitle": "Wildbloom — Fleuriste à {city}, livraison de fleurs le jour même",
+    "defaultTitle": "Wildbloom — Fleuriste à {city}, fleurs livrées le jour même",
     "defaultDescription": "Bouquets frais, roses et plantes livrés le jour même à {city}. Fleuriste artisanal, livraison de fleurs dans tous les quartiers.",
     "keywords": "Fleuriste à {city}, Livraison de fleurs {city}, Bouquet de fleurs {city}, Fleurs livrées le jour même, Roses {city}, Fleuriste en ligne {city}, Fleurs mariage {city}, Fleurs deuil {city}"
   },
