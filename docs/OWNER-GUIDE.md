@@ -906,7 +906,7 @@ The template was built so these can be added without rewriting pages.
 | Product doesn't appear on home                       | Needs `featured: true` (and only the first 8 featured show)                                                        |
 | Product page 404                                     | Slug typo in the URL, or slug changed                                                                              |
 | Old prices in a cart after editing                   | Normal: checkout re-checks and corrects them automatically                                                         |
-| Want to reset your test cart                         | Browser DevTools → Application → Local storage → delete `wildbloom:cart:v1` / `wildbloom:wishlist:v1`              |
+| Want to reset your test cart                         | Browser DevTools → Application → Local storage → delete `wildbloom:cart:v2` / `wildbloom:wishlist:v1`              |
 | Today can't be selected at checkout                  | It's past the cutoff, or no slot fits the lead time, or the day is in `closedDays` (by design)                     |
 | Wrong times at checkout                              | `timeZone` in `site.config.ts`                                                                                     |
 | Share preview shows old image                        | WhatsApp/Facebook cache previews; use Facebook's Sharing Debugger to refresh                                       |
