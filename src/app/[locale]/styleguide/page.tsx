@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Locale } from '@/i18n/locales';
 import { getAddOns, getProductsByIds } from '@/lib/data';
 import { Styleguide } from './_components/Styleguide';
@@ -25,5 +26,9 @@ export default async function StyleguidePage({ params }: StyleguidePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const [products, addOns] = await Promise.all([getProductsByIds(sampleProductIds), getAddOns()]);
-  return <Styleguide products={products} addOns={addOns} />;
+  return (
+    <NextIntlClientProvider messages={await getMessages()}>
+      <Styleguide products={products} addOns={addOns} />
+    </NextIntlClientProvider>
+  );
 }

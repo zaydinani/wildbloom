@@ -73,7 +73,7 @@ wildBloom/
 
 ### Three rules that save you time
 
-1. **Prices are in centimes.** `45000` means 450.00 MAD. (In `products.ts` you can write MAD directly thanks to a helper — see §6.)
+1. **Prices are in centimes, with their currency.** `minorUnits(45000)` means 450.00 MAD. (In `products.ts` you can write MAD directly thanks to a helper — see §6.)
 2. **Every text exists twice**: once in French, once in English. In data files you'll see `{ fr: '…', en: '…' }`; in messages there are two files. Always fill both.
 3. **IDs are permanent.** Product slugs, zone ids, category ids appear in URLs, carts and orders. Change their _labels_ freely, avoid changing the _ids_ after launch.
 
@@ -117,6 +117,8 @@ While `npm run dev` runs, every saved file refreshes the browser automatically.
 | `npm run typecheck` | After editing config or data: it tells you exactly what's missing or mistyped |
 | `npm run lint`      | Before delivering: checks code quality and architecture rules                 |
 | `npm run format`    | Tidies indentation of every file                                              |
+| `npm test`          | After changing prices or delivery logic: runs the unit tests                  |
+| `npm run test:e2e`  | Before delivering: buys a bouquet in a real browser and checks accessibility  |
 | `npm run build`     | Final check before going online: builds the real production site              |
 | `npm start`         | Runs the production build locally (after `npm run build`)                     |
 
@@ -231,12 +233,12 @@ location: {
 
 ```ts
 timeZone: 'Africa/Casablanca',   // e.g. 'Europe/Paris', 'Europe/Brussels'
-currency: { code: 'MAD' },       // e.g. 'EUR'
+currency: { code: currencyCode }, // change it in src/config/money.ts, e.g. 'EUR'
 ```
 
 The time zone matters: the same-day cutoff and today's slots are computed in **the shop's** time, not the visitor's.
 
-If you change currency, also check `src/i18n/locales.ts → intlLocale` (`fr: 'fr-MA'`): it controls number formatting (`1.250 MAD` vs `1 250,00 €`). For France use `fr-FR`.
+To change currency, edit `currencyCode` in `src/config/money.ts`, then check `src/i18n/locales.ts → intlLocale` (`fr: 'fr-MA'`): it controls number formatting (`1.250 MAD` vs `1 250,00 €`). For France use `fr-FR`.
 
 ### Opening hours
 
@@ -257,14 +259,14 @@ delivery: {
   maxDaysAhead: 14,           // how many days customers can book ahead
   leadTimeMinutes: 90,        // preparation time: today's slots starting sooner are hidden
   closedDays: [],             // days without delivery, e.g. ['Su']
-  freeDeliveryThreshold: null,// e.g. 50000 = free delivery from 500 MAD; null = never free
+  freeDeliveryThreshold: null,// e.g. minorUnits(50000) = free delivery from 500 MAD; null = never free
   timeSlots: [
     { id: 'morning',   start: '09:00', end: '12:00' },
     { id: 'afternoon', start: '12:00', end: '16:00' },
     { id: 'evening',   start: '16:00', end: '20:00' },
   ],
   zones: [
-    { id: 'centre-ville', name: { fr: 'Centre-ville', en: 'City centre' }, fee: 2000 },
+    { id: 'centre-ville', name: { fr: 'Centre-ville', en: 'City centre' }, fee: minorUnits(2000) },
     …
   ],
 },
@@ -278,7 +280,7 @@ How they interact (good to explain to clients):
 
 **Zones:**
 
-- `fee` is in centimes: `2000` = 20 MAD, `0` = free (shows "Offerte").
+- `fee` is in centimes: `minorUnits(2000)` = 20 MAD, `minorUnits(0)` = free (shows "Offerte").
 - Add a zone: copy a line, give it a new `id` (lowercase, hyphens), names in FR and EN, a fee.
 - Rename a zone: change `name`, keep `id`.
 - Zones automatically appear in: the cart and checkout pickers, the home page, the delivery page, the FAQ answer and Google's "area served".
@@ -427,7 +429,7 @@ Vase (120), chocolates (90), balloon (60), premium card (30).
   id: 'vase',
   name: { fr: 'Vase en verre', en: 'Glass vase' },
   description: { fr: '…', en: '…' },
-  price: 12000,                      // centimes here (= 120 MAD)
+  price: minorUnits(12000),          // centimes here (= 120 MAD)
   image: { src: …, alt: { … } },
 },
 ```
@@ -443,8 +445,8 @@ pageSize: 12,          // products per shop page
 featuredCount: 8,      // products in "Nos coups de cœur" on home
 relatedCount: 4,       // "Vous aimerez aussi" on product pages
 priceRanges: [         // price filter buckets, in centimes
-  { id: '0-300', max: 30000 },
-  { id: '300-500', min: 30000, max: 50000 },
+  { id: '0-300', max: minorUnits(30000) },
+  { id: '300-500', min: minorUnits(30000), max: minorUnits(50000) },
   …
 ],
 ```
@@ -866,7 +868,7 @@ What to hand over to a client: the domain, the live site, their WhatsApp flow ex
 The components are written to be portable:
 
 - **`components/ui/`** (buttons, inputs, modal, drawer, toast, stepper, accordion…) depend only on:
-  `src/styles/tokens.css`, `src/lib/utils/cn.ts`, `src/lib/hooks/useDialog.ts` (modal/drawer).
+  `src/styles/tokens.css`, `src/styles/abstracts/`, the `clsx` and `sass` packages, a Sass load path in `next.config.ts`, and `src/lib/hooks/useDialog.ts` (modal/drawer).
   Copy those + the components you need into another Next.js/React project.
 - **`components/sections/`** (Hero, FeatureList, MediaText, CtaBanner, CardRail, MapEmbed…) also need `components/layout/Container`.
 - **`components/commerce/`** need `next-intl` (they read translations) and the cart/product types.
@@ -930,7 +932,7 @@ The template was built so these can be added without rewriting pages.
 | Change time slots                        | `site.config.ts` → `delivery.timeSlots`                                     |
 | Enable free delivery                     | `site.config.ts` → `delivery.freeDeliveryThreshold`                         |
 | Close deliveries on Sunday               | `site.config.ts` → `delivery.closedDays: ['Su']`                            |
-| Change currency                          | `site.config.ts` → `currency.code` + `i18n/locales.ts` → `intlLocale`       |
+| Change currency                          | `config/money.ts` → `currencyCode` + `i18n/locales.ts` → `intlLocale`       |
 | Add / edit / remove a product            | `data/products.ts`                                                          |
 | Mark a product sold out                  | `data/products.ts` → `inStock: false`                                       |
 | Feature a product on home                | `data/products.ts` → `featured: true`                                       |

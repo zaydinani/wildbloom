@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { hasLocale, NextIntlClientProvider, type Messages } from 'next-intl';
+import { getTranslations, setRequestLocale, getMessages } from 'next-intl/server';
 import { AnnouncementBar, WhatsAppButton } from '@/components/layout';
 import { Footer } from '@/components/layout/Footer';
 import { SkipLink, ToastProvider } from '@/components/ui';
@@ -21,6 +21,21 @@ import { floristJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo/json
 import { fontVariables } from '@/styles/fonts';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
+
+/**
+ * Text only server components read. Leaving it out keeps it from being copied into every
+ * page's HTML. A client component using one of these needs the namespace removed from here.
+ */
+const serverOnlyNamespaces = [
+  'meta',
+  'home',
+  'about',
+  'faq',
+  'deliveryPage',
+  'occasions',
+  'notFound',
+  'styleguide',
+] as const;
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -62,6 +77,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const city = siteConfig.location.city[locale];
   const [home, priceRange] = await Promise.all([getHomeContent(), getPriceRange()]);
 
+  const allMessages = await getMessages();
+  const clientMessages = Object.fromEntries(
+    Object.entries(allMessages).filter(
+      ([namespace]) => !(serverOnlyNamespaces as readonly string[]).includes(namespace),
+    ),
+  ) as Messages;
+
   return (
     <html lang={locale} dir={localeDirection[locale]} className={fontVariables}>
       <body>
@@ -75,7 +97,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
             websiteJsonLd(locale),
           ]}
         />
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <ToastProvider
             regionLabel={t('common.notifications')}
             dismissLabel={t('common.dismissNotification')}

@@ -46,6 +46,7 @@ export function Hero({
               alt={image.alt}
               fill
               priority
+              fetchPriority="high"
               sizes="(min-width: 960px) 45vw, 100vw"
               className={styles.heroImage}
             />

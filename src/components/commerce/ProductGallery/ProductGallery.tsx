@@ -27,6 +27,7 @@ export function ProductGallery({ images, className }: ProductGalleryProps) {
             alt={active.alt}
             fill
             priority
+            fetchPriority="high"
             sizes="(min-width: 960px) 50vw, 100vw"
             className={styles.productGalleryMainImage}
           />

@@ -58,6 +58,7 @@ export function ProductCard({
             alt={image.alt[locale]}
             fill
             priority={priority}
+            fetchPriority={priority ? 'high' : undefined}
             sizes="(min-width: 1200px) 300px, (min-width: 768px) 33vw, 50vw"
             className={styles.productCardImage}
           />

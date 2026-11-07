@@ -387,18 +387,16 @@ test.describe('on a phone', () => {
     await expect(page.getByRole('button', { name: 'Filtres (1)' })).toBeVisible();
   });
 
-  // Known issue: the French call-to-action button is about 6px too wide at 375px.
-  // Fixing it changes how the button looks, so it's waiting on a design decision.
-  test.fixme('the FAQ page does not scroll sideways', async ({ page }) => {
-    await open(page, '/faq');
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
-
   test('no page scrolls sideways', async ({ page }) => {
-    for (const path of ['/', '/boutique', PRODUCT_PATH, '/panier', '/commande', '/contact']) {
+    for (const path of [
+      '/',
+      '/boutique',
+      PRODUCT_PATH,
+      '/panier',
+      '/commande',
+      '/contact',
+      '/faq',
+    ]) {
       await open(page, path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
