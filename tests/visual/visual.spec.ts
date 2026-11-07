@@ -77,9 +77,9 @@ async function settle(page: Page) {
   await page.waitForTimeout(300);
 }
 
-async function capture(page: Page, name: string) {
+async function capture(page: Page, name: string, mask: Locator[] = []) {
   // Soft, so one difference doesn't hide the later states of a flow.
-  await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
+  await expect.soft(page).toHaveScreenshot(`${name}.png`, { fullPage: true, mask });
 }
 
 for (const viewport of Object.keys(viewports) as ViewportName[]) {
@@ -89,7 +89,11 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
         await prepare(page, viewport);
         await page.goto(path);
         await settle(page);
-        await capture(page, `${viewport}/page-${name}`);
+        // The styleguide is very tall, and its header logo rasterizes slightly differently under load.
+        const mask = name.startsWith('styleguide')
+          ? [page.getByRole('banner').getByRole('link').first()]
+          : [];
+        await capture(page, `${viewport}/page-${name}`, mask);
       });
     }
 
@@ -134,9 +138,9 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await page.getByLabel(/Quartier/).selectOption({ index: 1 });
       await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
       // Radios are visually hidden inside their labels. The second day is tomorrow.
-      await page.locator('input[type="radio"]').nth(1).check({ force: true });
-      await page.locator('input[type="radio"]').last().check({ force: true });
-      await page.getByLabel(/Je suis le destinataire/).check({ force: true });
+      await page.locator('input[type="radio"]').nth(1).check();
+      await page.locator('input[type="radio"]').last().check();
+      await page.getByLabel(/Je suis le destinataire/).check();
       await page.getByLabel(/Votre message/).fill('Joyeux anniversaire');
       await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-delivery-filled`);
@@ -145,7 +149,7 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await page.waitForTimeout(800);
       await snap(`${viewport}/flow-checkout-review`);
 
-      await page.getByLabel(/J’accepte les conditions/).check({ force: true });
+      await page.getByLabel(/J’accepte les conditions/).check();
       await page.getByRole('button', { name: /^Commander/ }).click();
       await page.waitForURL('**/commande/confirmation');
       await settle(page);

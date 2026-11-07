@@ -14,8 +14,11 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test:visual": "playwright test",
-    "test:visual:baseline": "playwright test --update-snapshots=all"
+    "test:visual": "playwright test --project=visual",
+    "test:visual:baseline": "playwright test --project=visual --update-snapshots=all",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "next build && playwright test --project=e2e"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -35,6 +38,7 @@
     "eslint-config-next": "^16.4.3",
     "prettier": "^3.9.10",
     "sass": "^1.107.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
   }
 }
