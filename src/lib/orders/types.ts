@@ -1,5 +1,5 @@
 import type { Money, TimeOfDay } from '@/config/types';
-import type { Locale, Localized } from '@/i18n/locales';
+import type { Locale } from '@/i18n/locales';
 import type { CartLine } from '@/lib/cart';
 
 export type PaymentMethodId = 'cod';
@@ -12,8 +12,6 @@ export interface OrderCustomer {
 }
 
 export interface OrderDelivery {
-  zoneId: string;
-  zoneName: Localized;
   /** "YYYY-MM-DD", shop time zone. */
   date: string;
   slot: { id: string; start: TimeOfDay; end: TimeOfDay };

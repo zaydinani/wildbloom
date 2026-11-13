@@ -6,7 +6,6 @@ import { Button, Checkbox, RadioGroup } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { formatDeliveryDate } from '@/lib/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';
-import { findZone } from '@/lib/cart';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import { paymentProviders } from '../../payments';
@@ -52,7 +51,6 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
   const t = useTranslations('checkout');
   const errorFor = useFieldError(errors);
   const { customer, delivery } = form;
-  const zone = findZone(siteConfig.delivery.zones, delivery.zoneId);
   const slot = siteConfig.delivery.timeSlots.find((candidate) => candidate.id === delivery.slotId);
   const recipientName = delivery.sendToSelf ? customer.fullName : delivery.recipientName;
   const recipientPhone = delivery.sendToSelf ? customer.phone : delivery.recipientPhone;
@@ -83,10 +81,7 @@ export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFiel
               {formatTimeOfDay(slot.start, locale)} – {formatTimeOfDay(slot.end, locale)}
             </p>
           )}
-          <p>
-            {delivery.address}
-            {zone && ` — ${zone.name[locale]}`}
-          </p>
+          <p>{delivery.address}</p>
           {delivery.instructions && (
             <p className={styles.reviewFieldsMuted}>{delivery.instructions}</p>
           )}

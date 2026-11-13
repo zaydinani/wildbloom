@@ -111,8 +111,8 @@
     },
     "delivery": {
       "eyebrow": "Livraison",
-      "title": "Nous livrons partout à {city}",
-      "description": "Les frais dépendent du quartier. Livraison le jour même pour toute commande avant {cutoff}.",
+      "title": "Livraison partout à {city}",
+      "description": "Du centre-ville aux quartiers les plus éloignés, nous livrons votre bouquet à la main, à l’adresse de votre choix.",
       "action": "Infos livraison"
     },
     "cta": {
@@ -151,8 +151,8 @@
     "showImage": "Afficher la photo {index}",
     "details": "Description",
     "delivery": "Livraison",
-    "deliveryText": "Livraison le jour même à {city} pour toute commande passée avant {cutoff}. Frais selon le quartier, de {minFee} à {maxFee}.",
-    "deliveryLink": "Voir les zones de livraison",
+    "deliveryText": "Livraison le jour même à {city} pour toute commande passée avant {cutoff}. Livraison partout dans la ville : {price}.",
+    "deliveryLink": "Infos livraison",
     "care": "Entretien",
     "careText": "Recoupez les tiges en biseau, changez l’eau tous les deux jours et éloignez les fleurs du soleil direct, des sources de chaleur et des fruits.",
     "occasions": "Idéal pour",
@@ -218,7 +218,25 @@
     "landingMetaDescription": "{description} Fleurs {occasion} livrées le jour même à {city}."
   },
   "delivery": {
-    "free": "Offerte"
+    "free": "Gratuite",
+    "price": "{kind, select, free {gratuite} freeAbove {{fee}, gratuite dès {amount} d’achat} other {{fee}}}",
+    "highlights": {
+      "sameDay": {
+        "title": "Livrée le jour même",
+        "text": "Commandez avant {cutoff}, nous livrons aujourd’hui."
+      },
+      "fee": {
+        "title": "Livraison à {fee}",
+        "freeTitle": "Livraison gratuite",
+        "fixedText": "Un seul tarif, où que vous soyez à {city}.",
+        "freeAboveText": "Un seul tarif dans tout {city}, et gratuite dès {amount} d’achat.",
+        "freeText": "Partout à {city}, sans minimum d’achat."
+      },
+      "slots": {
+        "title": "Le créneau qui vous arrange",
+        "text": "Choisissez parmi {count} créneaux, aujourd’hui ou jusqu’à {days} jours à l’avance."
+      }
+    }
   },
   "cart": {
     "title": "Panier",
@@ -234,13 +252,10 @@
     "sizeLine": "Taille : {size} · {price}",
     "subtotal": "Sous-total",
     "delivery": "Livraison",
-    "deliveryPending": "Choisissez un quartier",
-    "deliveryNote": "Frais de livraison selon le quartier, calculés à la commande.",
-    "free": "Offerte",
+    "deliveryNote": "Livraison partout à {city} : {price}.",
+    "free": "Gratuite",
     "total": "Total",
-    "zoneLabel": "Quartier de livraison",
-    "zonePlaceholder": "Choisir un quartier",
-    "freeDeliveryHint": "Plus que {amount} pour profiter de la livraison offerte.",
+    "freeDeliveryHint": "Plus que {amount} pour profiter de la livraison gratuite.",
     "paymentNote": "Paiement en espèces à la livraison.",
     "emptyTitle": "Votre panier est vide",
     "emptyText": "Laissez-vous inspirer par nos bouquets du jour, composés ce matin à l’atelier.",
@@ -287,10 +302,8 @@
       "title": "Livraison",
       "description": "Nous livrons à la main dans tout {city}.",
       "whereWhen": "Où et quand",
-      "zone": "Quartier",
-      "zonePlaceholder": "Choisir un quartier",
       "address": "Adresse de livraison",
-      "addressPlaceholder": "Rue, numéro, immeuble, étage…",
+      "addressPlaceholder": "Rue, numéro, quartier, immeuble, étage…",
       "instructions": "Indications pour le livreur (facultatif)",
       "instructionsPlaceholder": "Code d’entrée, point de repère…",
       "recipient": "Destinataire",
@@ -338,7 +351,6 @@
       "localPhone": "Indiquez un numéro marocain valide (ex. 06 12 34 56 78).",
       "selfPhoneNotLocal": "Votre numéro n’est pas marocain : décochez cette case et indiquez un numéro local pour le livreur.",
       "email": "Adresse e-mail invalide.",
-      "zone": "Choisissez un quartier.",
       "date": "Choisissez un jour de livraison.",
       "slot": "Choisissez un créneau.",
       "slotUnavailable": "Ce créneau n’est plus disponible, choisissez-en un autre.",
@@ -364,7 +376,7 @@
     "missingTitle": "Aucune commande récente",
     "missingText": "Cette page affiche la commande que vous venez de passer. Elle n’est plus disponible dans cette session.",
     "whatsapp": {
-      "message": "Bonjour, je viens de passer la commande {number} :\n{items}\n\nLivraison : {date}, {slot}\nQuartier : {zone}\nAdresse : {address}\nDestinataire : {recipient}\nClient : {customer}\n\nTotal à payer à la livraison : {total}"
+      "message": "Bonjour, je viens de passer la commande {number} :\n{items}\n\nLivraison : {date}, {slot}\nAdresse : {address}\nDestinataire : {recipient}\nClient : {customer}\n\nTotal à payer à la livraison : {total}"
     }
   },
   "wishlist": {
@@ -434,8 +446,8 @@
       "emailHint": "Nous vous enverrons la confirmation de commande.",
       "phoneLabel": "Téléphone",
       "phoneError": "Veuillez saisir un numéro de téléphone valide.",
-      "zoneLabel": "Quartier de livraison",
-      "zonePlaceholder": "Choisir un quartier",
+      "slotLabel": "Créneau de livraison",
+      "slotPlaceholder": "Choisir un créneau",
       "messageLabel": "Message de la carte",
       "messagePlaceholder": "Joyeux anniversaire ! Avec tout mon amour…",
       "messageHint": "200 caractères maximum.",
@@ -479,7 +491,7 @@
       "toastErrorBody": "Veuillez réessayer dans un instant.",
       "toastInfoTitle": "Ajouté aux favoris",
       "faq1Q": "Livrez-vous le jour même ?",
-      "faq1A": "Oui, pour toute commande passée avant 14h, dans tous les quartiers desservis.",
+      "faq1A": "Oui, pour toute commande passée avant 14h, partout dans la ville.",
       "faq2Q": "Puis-je ajouter un message ?",
       "faq2A": "Bien sûr. Ajoutez un message lors de la commande, il sera écrit à la main sur une carte.",
       "faq3Q": "Comment payer ?",
@@ -603,9 +615,9 @@
       "delivery": {
         "title": "Livraison",
         "items": {
-          "zones": {
+          "area": {
             "question": "Où livrez-vous ?",
-            "answer": "Nous livrons à {city} dans les quartiers suivants : {zones}. Les frais vont de {minFee} à {maxFee} selon le quartier."
+            "answer": "Partout à {city}, quel que soit le quartier. La livraison coûte {price}."
           },
           "slots": {
             "question": "Quels sont les créneaux de livraison ?",
@@ -680,11 +692,10 @@
         "text": "Votre message écrit à la main, glissé dans le bouquet."
       }
     },
-    "zones": {
-      "eyebrow": "Zones et tarifs",
-      "title": "Les quartiers que nous livrons à {city}",
-      "description": "Votre quartier n’est pas dans la liste ? Contactez-nous, nous trouverons une solution.",
-      "free": "Livraison offerte dès {amount} d’achat."
+    "area": {
+      "eyebrow": "Zone de livraison",
+      "title": "Livraison partout à {city}",
+      "description": "Pas de liste de quartiers à vérifier : nous livrons à toute adresse de {city}."
     },
     "slots": {
       "eyebrow": "Créneaux",

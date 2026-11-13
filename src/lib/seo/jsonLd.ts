@@ -82,13 +82,8 @@ export function floristJsonLd(locale: Locale, options: { image: string; priceRan
       opens: slot.opens,
       closes: slot.closes,
     })),
-    areaServed: [
-      { '@type': 'City', name: city },
-      ...delivery.zones.map((zone) => ({
-        '@type': 'Place',
-        name: `${zone.name[locale]}, ${city}`,
-      })),
-    ],
+    // One city: the shop delivers anywhere in it.
+    areaServed: { '@type': 'City', name: delivery.city[locale] },
     sameAs: Object.values(social).filter(Boolean),
   };
 }

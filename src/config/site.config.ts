@@ -3,11 +3,14 @@ import type { SiteConfig } from './types';
 
 /**
  * Everything specific to one shop lives here: brand, contact, location,
- * delivery rules. Change the city, zones or fees here and the whole site
+ * delivery rules. Change the city or the delivery fee here and the whole site
  * (pages, SEO, JSON-LD, checkout) follows.
  *
  * Demo values below are placeholders for a shop in Tangier, Morocco.
  */
+// Shared by the address and the delivery area, so the two can't drift apart.
+const city = { fr: 'Tanger', en: 'Tangier' };
+
 export const siteConfig: SiteConfig = {
   name: 'Wildbloom',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
@@ -24,7 +27,7 @@ export const siteConfig: SiteConfig = {
   },
 
   location: {
-    city: { fr: 'Tanger', en: 'Tangier' },
+    city,
     region: { fr: 'Tanger-Tétouan-Al Hoceïma', en: 'Tangier-Tetouan-Al Hoceima' },
     country: { fr: 'Maroc', en: 'Morocco' },
     countryCode: 'MA',
@@ -57,23 +60,15 @@ export const siteConfig: SiteConfig = {
     leadTimeMinutes: 90,
     // Days without delivery (e.g. ['Su']).
     closedDays: [],
-    freeDeliveryThreshold: null,
+    // Delivery covers the whole city at one price. Amounts are in centimes: 3000 = 30 MAD.
+    city,
+    fee: minorUnits(3000),
+    // Free delivery from 500 MAD. Set to null to always charge the fee.
+    freeAbove: minorUnits(50000),
     timeSlots: [
       { id: 'morning', start: '09:00', end: '12:00' },
       { id: 'afternoon', start: '12:00', end: '16:00' },
       { id: 'evening', start: '16:00', end: '20:00' },
-    ],
-    // Fees are in centimes: 2000 = 20 MAD.
-    zones: [
-      {
-        id: 'centre-ville',
-        name: { fr: 'Centre-ville', en: 'City centre' },
-        fee: minorUnits(2000),
-      },
-      { id: 'marshan', name: { fr: 'Marshan', en: 'Marshan' }, fee: minorUnits(2500) },
-      { id: 'iberia', name: { fr: 'Iberia', en: 'Iberia' }, fee: minorUnits(2500) },
-      { id: 'malabata', name: { fr: 'Malabata', en: 'Malabata' }, fee: minorUnits(3000) },
-      { id: 'boukhalef', name: { fr: 'Boukhalef', en: 'Boukhalef' }, fee: minorUnits(4000) },
     ],
   },
 

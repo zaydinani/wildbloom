@@ -17,13 +17,6 @@ export interface OpeningHours {
   closes: TimeOfDay;
 }
 
-export interface DeliveryZone {
-  /** Stable id stored with orders. Never rename once orders exist. */
-  id: string;
-  name: Localized;
-  fee: Money;
-}
-
 export interface DeliveryTimeSlot {
   id: string;
   start: TimeOfDay;
@@ -77,10 +70,13 @@ export interface SiteConfig {
     leadTimeMinutes: number;
     /** Weekdays without delivery. */
     closedDays: Weekday[];
-    /** Subtotal from which delivery is free. `null` disables free delivery. */
-    freeDeliveryThreshold: Money | null;
+    /** The city delivered to, everywhere in it. Used in all delivery copy. */
+    city: Localized;
+    /** One fee for any address in the city. `minorUnits(0)` makes delivery always free. */
+    fee: Money;
+    /** Orders of this amount or more are delivered free. `null` disables it. */
+    freeAbove: Money | null;
     timeSlots: DeliveryTimeSlot[];
-    zones: DeliveryZone[];
   };
   social: Partial<Record<'instagram' | 'facebook' | 'tiktok' | 'pinterest', string>>;
 }

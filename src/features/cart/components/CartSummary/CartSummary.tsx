@@ -2,19 +2,15 @@
 
 import { useId, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { Icon, Select, VisuallyHidden } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { Icon } from '@/components/ui';
 import type { Money } from '@/config/types';
-import { amountToFreeDelivery, deliveryFee, orderTotal } from '@/lib/cart';
+import { amountToFreeDelivery, getDeliveryFee, orderTotal } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import clsx from 'clsx';
 import styles from './CartSummary.module.scss';
 
 export type CartSummaryProps = {
   subtotal: Money;
-  zoneId: string | undefined;
-  /** Shows a neighbourhood picker; omit to display the fee read-only. */
-  onZoneChange?: (zoneId: string | undefined) => void;
   /** Buttons at the bottom (checkout, place order…). */
   actions?: ReactNode;
   title?: ReactNode;
@@ -23,20 +19,12 @@ export type CartSummaryProps = {
   className?: string;
 };
 
-/** Order totals: subtotal, delivery by neighbourhood, total. */
-export function CartSummary({
-  subtotal,
-  zoneId,
-  onZoneChange,
-  actions,
-  title,
-  children,
-  className,
-}: CartSummaryProps) {
+/** Order totals: subtotal, delivery and total. */
+export function CartSummary({ subtotal, actions, title, children, className }: CartSummaryProps) {
   const locale = useLocale();
   const t = useTranslations('cart');
-  const fee = deliveryFee(siteConfig.delivery, zoneId, subtotal);
-  const toFree = amountToFreeDelivery(siteConfig.delivery, subtotal);
+  const fee = getDeliveryFee(subtotal);
+  const toFree = amountToFreeDelivery(subtotal);
   const titleId = useId();
 
   return (
@@ -53,38 +41,9 @@ export function CartSummary({
           <dd>{formatMoney(subtotal, locale)}</dd>
         </div>
 
-        {onZoneChange && (
-          <div className={styles.cartSummaryZone}>
-            <dt>
-              <VisuallyHidden>{t('zoneLabel')}</VisuallyHidden>
-            </dt>
-            <dd>
-              <Select
-                size="sm"
-                label={t('zoneLabel')}
-                placeholder={t('zonePlaceholder')}
-                value={zoneId ?? ''}
-                onChange={(event) => onZoneChange(event.target.value || undefined)}
-                options={siteConfig.delivery.zones.map((zone) => ({
-                  value: zone.id,
-                  label: `${zone.name[locale]} · ${formatMoney(zone.fee, locale)}`,
-                }))}
-              />
-            </dd>
-          </div>
-        )}
-
         <div className={styles.cartSummaryRow}>
           <dt>{t('delivery')}</dt>
-          <dd>
-            {fee === null ? (
-              <span className={styles.cartSummaryMuted}>{t('deliveryPending')}</span>
-            ) : fee.amount === 0 ? (
-              t('free')
-            ) : (
-              formatMoney(fee, locale)
-            )}
-          </dd>
+          <dd>{fee.amount === 0 ? t('free') : formatMoney(fee, locale)}</dd>
         </div>
 
         <div className={clsx(styles.cartSummaryRow, styles.cartSummaryTotal)}>

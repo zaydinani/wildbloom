@@ -167,5 +167,5 @@ test('continuing the checkout keeps working after a validation error', async ({ 
   await expect(page.getByLabel(/Nom complet/)).not.toHaveAttribute('aria-invalid', 'true');
   await page.getByLabel(/^Téléphone/).fill('0612345678');
   await continueCheckout(page);
-  await expect(page.getByLabel(/^Quartier/)).toBeVisible();
+  await expect(page.getByLabel(/Adresse de livraison/)).toBeVisible();
 });

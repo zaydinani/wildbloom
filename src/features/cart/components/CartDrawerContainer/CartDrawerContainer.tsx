@@ -1,15 +1,20 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { CartDrawer } from '@/components/commerce';
 import { buttonStyles, Icon } from '@/components/ui';
+import { siteConfig } from '@/config/site.config';
+import { deliveryPriceValues } from '@/features/delivery/deliveryPrice';
+import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { useCart } from '../CartProvider';
 import styles from './CartDrawerContainer.module.scss';
 
 /** The site-wide cart drawer, connected to the cart. Mounted once in the layout. */
 export function CartDrawerContainer() {
+  const locale = useLocale() as Locale;
   const t = useTranslations('cart');
+  const tDelivery = useTranslations('delivery');
   const { lines, itemCount, subtotal, updateQuantity, removeItem, isDrawerOpen, closeDrawer } =
     useCart();
 
@@ -22,7 +27,10 @@ export function CartDrawerContainer() {
       subtotal={subtotal}
       onQuantityChange={updateQuantity}
       onRemove={removeItem}
-      note={t('deliveryNote')}
+      note={t('deliveryNote', {
+        city: siteConfig.delivery.city[locale],
+        price: tDelivery('price', deliveryPriceValues(locale)),
+      })}
       actions={
         <>
           <Link

@@ -27,7 +27,6 @@ export function useOrderMessage() {
       items,
       date: formatDeliveryDate(order.delivery.date, intlLocale[locale]),
       slot: `${formatTimeOfDay(order.delivery.slot.start, locale)} – ${formatTimeOfDay(order.delivery.slot.end, locale)}`,
-      zone: order.delivery.zoneName[locale],
       address: order.delivery.address,
       recipient: `${order.delivery.recipient.name} (${order.delivery.recipient.phone})`,
       total: formatMoney(order.total, locale),

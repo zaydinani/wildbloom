@@ -27,11 +27,11 @@ const showErrors = (errors: FieldErrors) =>
 export function useCheckout() {
   const locale = useLocale();
   const router = useRouter();
-  const { lines, zoneId: cartZoneId, setZone, replaceLines, clear } = useCart();
+  const { lines, replaceLines, clear } = useCart();
 
   const [clock, setClock] = useState(() => shopClock(siteConfig.timeZone));
   const [step, setStep] = useState(0);
-  const [form, setForm] = useState<CheckoutForm>(() => initialForm(cartZoneId, clock));
+  const [form, setForm] = useState<CheckoutForm>(() => initialForm(clock));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [notice, setNotice] = useState<CheckoutNotice | null>(null);
   const [placing, setPlacing] = useState(false);
@@ -78,7 +78,6 @@ export function useCheckout() {
   ) => {
     setForm((current) => ({ ...current, delivery: { ...current.delivery, [field]: value } }));
     setErrors((current) => ({ ...current, [field]: undefined }));
-    if (field === 'zoneId') setZone((value as string) || undefined);
   };
 
   const changeDate = (date: string) => {
@@ -160,7 +159,6 @@ export function useCheckout() {
     placeError,
     lines,
     subtotal: cartSubtotal(lines, siteConfig.currency.code),
-    zoneId: form.delivery.zoneId || undefined,
     updateCustomer,
     updateDelivery,
     changeDate,

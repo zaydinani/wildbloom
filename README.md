@@ -2,15 +2,15 @@
 
 A complete, bilingual flower shop built with **Next.js (App Router)**, **TypeScript** and **SCSS Modules**. No UI library, no Tailwind: every component is hand-built, documented and reusable.
 
-The demo is a florist in **Tangier, Morocco** (French first, English second), but everything shop-specific — name, city, neighbourhoods, fees, hours, currency, colours — lives in a few config files.
+The demo is a florist in **Tangier, Morocco** (French first, English second), but everything shop-specific — name, city, delivery fee, hours, currency, colours — lives in a few config files.
 
 > **Before you sell or launch:** the demo photos are from Unsplash and must be replaced. See [CREDITS.md](CREDITS.md).
 
 ## Features
 
 - **Catalogue**: shop with filters (occasion, category, flower type, colour, price, stock), sorting and pagination stored in the URL; product pages with sizes (Classic / Deluxe / Grand), add-ons (vase, chocolates, balloon, card) and live total; occasion landing pages.
-- **Cart & wishlist**: saved in the browser, slide-out cart drawer, cart page with delivery fee per neighbourhood, wishlist with "move to cart", toast notifications. No hydration flashes.
-- **Checkout (cash on delivery)**: 3 steps with Zod validation — customer, delivery (neighbourhood, date, time slot, recipient, gift message), review. Same-day cutoff and slots are computed in the shop's time zone. Prices are re-checked against the catalogue before ordering.
+- **Cart & wishlist**: saved in the browser, slide-out cart drawer, cart page with the delivery fee and free-delivery progress, wishlist with "move to cart", toast notifications. No hydration flashes.
+- **Checkout (cash on delivery)**: 3 steps with Zod validation — customer, delivery (address, date, time slot, recipient, gift message), review. Same-day cutoff and slots are computed in the shop's time zone. Prices are re-checked against the catalogue before ordering.
 - **WhatsApp**: floating chat button, "Order via WhatsApp" on every product, and the order summary sent to the shop from the confirmation page.
 - **i18n**: `next-intl`, French without URL prefix (`/boutique`), English under `/en` (`/en/shop`), localized slugs, language switcher.
 - **Local SEO**: per-page metadata, canonical + hreflang, Open Graph / Twitter cards with generated share images, JSON-LD (`Florist`, `Organization`, `Product`, `BreadcrumbList`, `FAQPage`, `WebSite`), `sitemap.xml`, `robots.txt`.
@@ -145,7 +145,7 @@ Class names are descriptive camelCase: component + part + state (`productCardPri
 
 ---
 
-## Change the city, delivery zones and rules
+## Change the city, delivery fee and rules
 
 Everything location-related comes from **`src/config/site.config.ts`**. Change it once and the whole site follows: titles, SEO keywords, structured data, the map, FAQ answers, delivery and checkout.
 
@@ -166,9 +166,10 @@ delivery: {
   maxDaysAhead: 14,
   leadTimeMinutes: 90,          // today's slots starting sooner are hidden
   closedDays: [],               // e.g. ['Su']
-  freeDeliveryThreshold: null,  // e.g. minorUnits(50000) (= 500 MAD) to enable free delivery
+  city,                         // the city delivered to, everywhere in it
+  fee: minorUnits(3000),        // one fee for any address; minorUnits(0) = always free
+  freeAbove: minorUnits(50000), // free from this order amount; null to always charge
   timeSlots: [{ id: 'morning', start: '09:00', end: '12:00' }, …],
-  zones: [{ id: 'centre-ville', name: { fr: 'Centre-ville', en: 'City centre' }, fee: minorUnits(2000) }, …],
 },
 ```
 
@@ -176,7 +177,7 @@ delivery: {
 
 To change currency, edit `currencyCode` in **`src/config/money.ts`** and check `intlLocale`, which controls number formatting. The display assumes two decimal places, so a currency like the yen needs a small change in `src/lib/format/money.ts`.
 
-Zone `id`s are stored with orders: add, rename the label or change fees freely, but avoid changing an existing `id`.
+The shop delivers anywhere in `delivery.city` at one price. The fee comes from `getDeliveryFee(subtotal)` (**`src/lib/cart/totals.ts`**): `fee`, or nothing once the subtotal reaches `freeAbove`. The home page, delivery page, cart, checkout, FAQ and structured data all read these values, so changing them here is enough. Customers type their neighbourhood as part of the address.
 
 Two checkout messages name the country (`checkout.errors.localPhone` and `selfPhoneNotLocal`, with an example number). Update them along with `localPhonePattern` when you change country.
 

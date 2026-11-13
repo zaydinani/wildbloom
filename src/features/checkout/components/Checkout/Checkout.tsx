@@ -7,7 +7,7 @@ import styles from './Checkout.module.scss';
 
 /**
  * Mounts the checkout only once the saved cart has been read, so the form
- * starts from the real cart (zone, items) and the shop clock, not server defaults.
+ * starts from the real cart and the shop clock, not server defaults.
  */
 export function Checkout() {
   const hydrated = useHydrated();

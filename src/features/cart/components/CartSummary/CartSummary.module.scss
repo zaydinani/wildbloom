@@ -32,14 +32,6 @@
   text-align: end;
 }
 
-.cartSummaryZone {
-  padding-block: space(1);
-}
-
-.cartSummaryMuted {
-  color: color(text-muted);
-}
-
 .cartSummaryTotal {
   padding-block-start: space(3);
   border-block-start: token(border-thin) solid color(border-strong);

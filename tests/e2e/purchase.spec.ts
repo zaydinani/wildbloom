@@ -56,16 +56,15 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
     .click();
   await expect(page.getByRole('link', { name: /^Favoris, 1 article/ })).toBeVisible();
 
-  // The cart survives a reload and prices delivery by neighbourhood.
+  // The cart survives a reload. Over 500 MAD, delivery anywhere in the city is free.
   await open(page, '/panier');
   await page.reload();
   await page.waitForLoadState('networkidle');
   const summary = page.getByRole('region', { name: 'Récapitulatif' });
   await expect.poll(() => textOf(summary)).toContain('Sous-total 1.540 MAD');
-  await expect.poll(() => textOf(summary)).toContain('Choisissez un quartier');
-  await page.getByLabel('Quartier de livraison').selectOption('marshan');
-  await expect.poll(() => textOf(summary)).toContain('Livraison 25 MAD');
-  await expect.poll(() => textOf(summary)).toContain('Total 1.565 MAD');
+  await expect.poll(() => textOf(summary)).toContain('Livraison Gratuite');
+  await expect.poll(() => textOf(summary)).toContain('Total 1.540 MAD');
+  await expect(page.getByRole('combobox')).toHaveCount(0);
 
   // Checkout: empty fields are refused and focus moves to the first problem.
   await page.getByRole('link', { name: 'Passer la commande' }).click();
@@ -80,8 +79,8 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
   await page.getByLabel(/^Téléphone/).fill('06 12 34 56 78');
   await continueCheckout(page);
 
-  // Delivery: the neighbourhood chosen in the cart carries over; today is preselected.
-  await expect(page.getByLabel(/^Quartier/)).toHaveValue('marshan');
+  // Delivery: no neighbourhood to pick, and today is preselected.
+  await expect(page.getByLabel(/^Quartier/)).toHaveCount(0);
   await expect(page.getByRole('radio', { name: 'mardi 10 novembre' })).toBeChecked();
   await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
   await page.getByLabel(/Nom du destinataire/).fill('Yassine Test');
@@ -98,7 +97,7 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
   await expect.poll(() => textOf(review)).toContain('12 Boulevard Pasteur, Tanger');
   await expect.poll(() => textOf(review)).toContain('Joyeux anniversaire');
   const placeOrder = page.getByRole('button', { name: /^Commander/ });
-  await expect.poll(() => textOf(placeOrder)).toBe('Commander · 1.565 MAD');
+  await expect.poll(() => textOf(placeOrder)).toBe('Commander · 1.540 MAD');
   await placeOrder.click();
   await expect(page.getByText('Veuillez accepter les conditions pour commander.')).toBeVisible();
   await page.getByRole('checkbox', { name: /J’accepte les conditions/ }).check();
@@ -110,8 +109,8 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
   const confirmation = await textOf(page.getByRole('main'));
   expect(confirmation).toMatch(/Commande n° WB-261110-\w{4}/);
   expect(confirmation).toContain('Sous-total 1.540 MAD');
-  expect(confirmation).toContain('Livraison 25 MAD');
-  expect(confirmation).toContain('À payer à la livraison 1.565 MAD');
+  expect(confirmation).toContain('Livraison Gratuite');
+  expect(confirmation).toContain('À payer à la livraison 1.540 MAD');
 
   // The recap for the shop has the same total.
   const recap = page.getByRole('main').getByRole('link', { name: /WhatsApp/ });
@@ -119,7 +118,7 @@ test('a customer browses, buys and receives a confirmation', async ({ page }) =>
     /[  ]/g,
     ' ',
   );
-  expect(recapText).toContain('1.565 MAD');
+  expect(recapText).toContain('1.540 MAD');
   expect(recapText).toContain('Yassine Test');
 
   // The cart is empty afterwards, and going back to checkout offers nothing to re-order.
@@ -146,7 +145,6 @@ test('a foreign customer number cannot be used for delivery', async ({ page }) =
   await page.getByLabel(/Nom complet/).fill('Salma Test');
   await page.getByLabel(/^Téléphone/).fill('+33 6 12 34 56 78');
   await continueCheckout(page);
-  await page.getByLabel(/^Quartier/).selectOption({ index: 1 });
   await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
   await page.getByLabel(/Je suis le destinataire/).check();
   await page.getByRole('button', { name: 'Continuer' }).click();
@@ -208,9 +206,15 @@ test('the cart can be edited', async ({ page }) => {
   await open(page, '/panier');
   const summary = page.getByRole('region', { name: 'Récapitulatif' });
   await expect.poll(() => textOf(summary)).toContain('Sous-total 490 MAD');
+  await expect.poll(() => textOf(summary)).toContain('Livraison 30 MAD');
+  await expect.poll(() => textOf(summary)).toContain('Total 520 MAD');
+  await expect
+    .poll(() => textOf(summary))
+    .toContain('Plus que 10 MAD pour profiter de la livraison gratuite');
 
   await page.getByRole('button', { name: 'Augmenter la quantité' }).click();
   await expect.poll(() => textOf(summary)).toContain('Sous-total 980 MAD');
+  await expect.poll(() => textOf(summary)).toContain('Livraison Gratuite');
   await page.getByRole('button', { name: 'Diminuer la quantité' }).click();
   await expect.poll(() => textOf(summary)).toContain('Sous-total 490 MAD');
 

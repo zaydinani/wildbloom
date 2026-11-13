@@ -19,7 +19,6 @@ const cartSchema = z.object({
       quantity: z.number().int().min(1).max(MAX_LINE_QUANTITY),
     }),
   ),
-  zoneId: z.string().optional(),
 });
 
 /** The cart, persisted in localStorage. Bump the key version if CartLine changes shape. */

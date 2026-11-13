@@ -1,11 +1,9 @@
 'use client';
 
-import { useLocale, useTranslations } from 'next-intl';
-import { Checkbox, Input, Select, Textarea } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useTranslations } from 'next-intl';
+import { Checkbox, Input, Textarea } from '@/components/ui';
 import { DeliverySchedulePicker } from '@/features/delivery/components/DeliverySchedulePicker';
 import type { ShopClock } from '@/lib/delivery/schedule';
-import { formatMoney } from '@/lib/format/money';
 import { fieldId, useFieldError, type CheckoutForm } from '../../form';
 import { GIFT_MESSAGE_MAX, type FieldErrors } from '../../schema';
 import styles from './DeliveryFields.module.scss';
@@ -20,7 +18,7 @@ export type DeliveryFieldsProps = {
   onDateChange: (date: string) => void;
 };
 
-/** Step 2: neighbourhood, day and slot, recipient, address and gift message. */
+/** Step 2: address, day and slot, recipient and gift message. */
 export function DeliveryFields({
   values,
   errors,
@@ -28,7 +26,6 @@ export function DeliveryFields({
   onChange,
   onDateChange,
 }: DeliveryFieldsProps) {
-  const locale = useLocale();
   const t = useTranslations('checkout.delivery');
   const errorFor = useFieldError(errors);
 
@@ -36,19 +33,6 @@ export function DeliveryFields({
     <>
       <fieldset className={styles.deliveryFieldsGroup}>
         <legend className={styles.deliveryFieldsGroupTitle}>{t('whereWhen')}</legend>
-        <Select
-          id={fieldId('zoneId')}
-          label={t('zone')}
-          placeholder={t('zonePlaceholder')}
-          required
-          value={values.zoneId}
-          error={errorFor('zoneId')}
-          onChange={(event) => onChange('zoneId', event.target.value)}
-          options={siteConfig.delivery.zones.map((zone) => ({
-            value: zone.id,
-            label: `${zone.name[locale]} · ${formatMoney(zone.fee, locale)}`,
-          }))}
-        />
         <Textarea
           id={fieldId('address')}
           label={t('address')}

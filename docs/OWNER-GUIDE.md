@@ -37,13 +37,13 @@ There is **no admin panel and no database** yet. All content is in code files. Y
 
 You will spend 95% of your time in **five places**:
 
-| What               | File / folder                                  | Examples                                                                          |
-| ------------------ | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| Shop settings      | `src/config/site.config.ts`                    | Name, phone, WhatsApp, address, city, hours, delivery zones and fees, cutoff time |
-| Catalogue settings | `src/config/shop.config.ts`                    | Products per page, price filter ranges                                            |
-| Catalogue content  | `src/data/*.ts`                                | Products, categories, occasions, add-ons, home/about photos                       |
-| All visible text   | `src/messages/fr.json`, `src/messages/en.json` | Headings, buttons, FAQ, page descriptions                                         |
-| Look & feel        | `src/styles/tokens.css`, `src/styles/fonts.ts` | Colours, fonts, spacing, roundness                                                |
+| What               | File / folder                                  | Examples                                                               |
+| ------------------ | ---------------------------------------------- | ---------------------------------------------------------------------- |
+| Shop settings      | `src/config/site.config.ts`                    | Name, phone, WhatsApp, address, city, hours, delivery fee, cutoff time |
+| Catalogue settings | `src/config/shop.config.ts`                    | Products per page, price filter ranges                                 |
+| Catalogue content  | `src/data/*.ts`                                | Products, categories, occasions, add-ons, home/about photos            |
+| All visible text   | `src/messages/fr.json`, `src/messages/en.json` | Headings, buttons, FAQ, page descriptions                              |
+| Look & feel        | `src/styles/tokens.css`, `src/styles/fonts.ts` | Colours, fonts, spacing, roundness                                     |
 
 Everything else (components, pages, logic) you normally don't touch for a client.
 
@@ -75,7 +75,7 @@ wildBloom/
 
 1. **Prices are in centimes, with their currency.** `minorUnits(45000)` means 450.00 MAD. (In `products.ts` you can write MAD directly thanks to a helper — see §6.)
 2. **Every text exists twice**: once in French, once in English. In data files you'll see `{ fr: '…', en: '…' }`; in messages there are two files. Always fill both.
-3. **IDs are permanent.** Product slugs, zone ids, category ids appear in URLs, carts and orders. Change their _labels_ freely, avoid changing the _ids_ after launch.
+3. **IDs are permanent.** Product slugs, category ids and time slot ids appear in URLs, carts and orders. Change their _labels_ freely, avoid changing the _ids_ after launch.
 
 ---
 
@@ -134,7 +134,7 @@ Do these in this order and the site will be fully converted:
 2. **`.env.local`**: set `NEXT_PUBLIC_SITE_URL` (their domain, or keep localhost for now).
 3. **`site.config.ts`**: name, logo text, phone, email, WhatsApp, socials (§4).
 4. **`site.config.ts`**: city, address, coordinates, hours, time zone, currency (§5).
-5. **`site.config.ts`**: delivery zones, fees, cutoff, slots (§5).
+5. **`site.config.ts`**: delivery fee, free-delivery amount, cutoff, slots (§5).
 6. **`data/products.ts`**: replace demo products with theirs (§6).
 7. **`data/categories.ts`, `occasions.ts`, `taxonomy.ts`, `addOns.ts`**: adapt (§7).
 8. **`data/home.ts`, `data/pages.ts`**: hero and about photos (§8).
@@ -259,15 +259,13 @@ delivery: {
   maxDaysAhead: 14,           // how many days customers can book ahead
   leadTimeMinutes: 90,        // preparation time: today's slots starting sooner are hidden
   closedDays: [],             // days without delivery, e.g. ['Su']
-  freeDeliveryThreshold: null,// e.g. minorUnits(50000) = free delivery from 500 MAD; null = never free
+  city,                       // the city delivered to (shared with the address above)
+  fee: minorUnits(3000),      // one fee anywhere in the city; minorUnits(0) = always free
+  freeAbove: minorUnits(50000), // free from 500 MAD; null = always charge the fee
   timeSlots: [
     { id: 'morning',   start: '09:00', end: '12:00' },
     { id: 'afternoon', start: '12:00', end: '16:00' },
     { id: 'evening',   start: '16:00', end: '20:00' },
-  ],
-  zones: [
-    { id: 'centre-ville', name: { fr: 'Centre-ville', en: 'City centre' }, fee: minorUnits(2000) },
-    …
   ],
 },
 ```
@@ -278,12 +276,12 @@ How they interact (good to explain to clients):
 - At 15:00 → today is greyed out ("next delivery tomorrow").
 - `closedDays: ['Su']` → every Sunday is greyed out in the date picker.
 
-**Zones:**
+**Delivery fee:**
 
-- `fee` is in centimes: `minorUnits(2000)` = 20 MAD, `minorUnits(0)` = free (shows "Offerte").
-- Add a zone: copy a line, give it a new `id` (lowercase, hyphens), names in FR and EN, a fee.
-- Rename a zone: change `name`, keep `id`.
-- Zones automatically appear in: the cart and checkout pickers, the home page, the delivery page, the FAQ answer and Google's "area served".
+- There are no zones: the shop delivers to any address in the city at one price, and customers type their neighbourhood in the address.
+- `fee` is in centimes: `minorUnits(3000)` = 30 MAD, `minorUnits(0)` = always free (shows "Gratuite").
+- `freeAbove`: orders of this amount or more are delivered free; the cart shows how much is left. `null` turns it off.
+- These values automatically appear in: the home page delivery section, the delivery page, the cart, the checkout, the product page, the FAQ answer and Google's "area served".
 
 **Time slots:** labels are generated from the times ("09 h – 12 h" / "9 am – 12 pm"), so no translation needed. Keep `id`s simple and unique.
 
@@ -488,7 +486,7 @@ What each home block is, top to bottom:
 3. **Featured products** — products with `featured: true`
 4. **4 selling points** — `home.features.*`
 5. **Category tiles** — from `featuredCategoryIds`
-6. **Delivery zones** — automatic from `site.config.ts`
+6. **Delivery** — "Livraison partout à …" with three highlights (same day, fee, time slots), automatic from `site.config.ts`
 7. **WhatsApp banner** — `home.cta.*`
 
 The headline supports one emphasised part in italic colour: `"Des fleurs qui racontent <em>votre histoire</em>"`.
@@ -558,7 +556,7 @@ node -e "const k=(o,p='')=>Object.entries(o).flatMap(([a,v])=>typeof v=='object'
 
 ### The FAQ
 
-Questions are in `faq.groups.<group>.items.<id>` (groups: order, delivery, payment, flowers). Answers can use: `{city}`, `{cutoff}`, `{zones}`, `{minFee}`, `{maxFee}`, `{slots}`, `{days}`, `{phone}`, `{name}` — they stay correct when you change the config.
+Questions are in `faq.groups.<group>.items.<id>` (groups: order, delivery, payment, flowers). Answers can use: `{city}`, `{cutoff}`, `{price}` (the delivery fee, e.g. "30 MAD, gratuite dès 500 MAD d’achat"), `{slots}`, `{days}`, `{phone}`, `{name}` — they stay correct when you change the config.
 
 **To add a question:** add its text in both message files, then add its id to the list in **`src/features/faq/getFaq.ts`** (`structure`). Order in that list = order on the page. The FAQ is also sent to Google as structured data (can appear as rich results).
 
@@ -702,13 +700,13 @@ Useful to explain/demo to clients.
 ### Cart
 
 - Header bag → slide-out cart: change quantities, remove, see subtotal.
-- Cart page: choose the **neighbourhood** → delivery fee and total appear.
+- Cart page: the delivery fee and total appear straight away, with how much is left for free delivery.
 - Cart and favourites are saved **in the customer's browser** (they survive closing the tab, but not switching device or browser).
 
 ### Checkout (3 steps)
 
 1. **Vos coordonnées** — name, phone (international OK), optional email.
-2. **Livraison** — neighbourhood, address, courier notes, **day** (chips: Aujourd'hui, Demain…), **time slot**, recipient name + local phone (or "Je suis le destinataire"), **free card message**, anonymous option.
+2. **Livraison** — address (street, neighbourhood, landmark), courier notes, **day** (chips: Aujourd'hui, Demain…), **time slot**, recipient name + local phone (or "Je suis le destinataire"), **free card message**, anonymous option.
 3. **Récapitulatif** — review with "Modifier" links, payment = cash on delivery, accept terms, **Commander · total**.
 
 Rules applied automatically: cutoff and slots (§5), Moroccan number for the recipient, prices re-checked.
@@ -719,7 +717,7 @@ Thank-you page with the **order number** (`WB-YYMMDD-XXXX`), delivery summary, i
 
 ### Test it yourself
 
-Add 2 products with extras → cart → choose a zone → checkout with fake data (recipient phone like `06 12 34 56 78`) → place order → tap the WhatsApp button and see the message that arrives on the shop's phone.
+Add 2 products with extras → cart → checkout with fake data (recipient phone like `06 12 34 56 78`) → place order → tap the WhatsApp button and see the message that arrives on the shop's phone.
 
 ---
 
@@ -735,7 +733,6 @@ Bonjour, je viens de passer la commande WB-261030-V8R5 :
 • 1 × Jardin d'Été (Deluxe, + Vase en verre)
 
 Livraison : vendredi 30 octobre, 09 h – 12 h
-Quartier : Marshan
 Adresse : 14 Rue de la Kasbah, 2e étage
 Destinataire : Yasmine Alaoui (0612345678)
 Client : Salma Benali (+33612345678)
@@ -927,10 +924,10 @@ The template was built so these can be added without rewriting pages.
 | Change social links                      | `site.config.ts` → `social`                                                 |
 | Change city / address / map              | `site.config.ts` → `location`                                               |
 | Change opening hours                     | `site.config.ts` → `hours`                                                  |
-| Change delivery fees / zones             | `site.config.ts` → `delivery.zones`                                         |
+| Change the delivery fee                  | `site.config.ts` → `delivery.fee`                                           |
 | Change same-day cutoff                   | `site.config.ts` → `delivery.sameDayCutoff`                                 |
 | Change time slots                        | `site.config.ts` → `delivery.timeSlots`                                     |
-| Enable free delivery                     | `site.config.ts` → `delivery.freeDeliveryThreshold`                         |
+| Free delivery above an amount            | `site.config.ts` → `delivery.freeAbove`                                     |
 | Close deliveries on Sunday               | `site.config.ts` → `delivery.closedDays: ['Su']`                            |
 | Change currency                          | `config/money.ts` → `currencyCode` + `i18n/locales.ts` → `intlLocale`       |
 | Add / edit / remove a product            | `data/products.ts`                                                          |

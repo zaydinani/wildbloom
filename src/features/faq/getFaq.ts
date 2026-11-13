@@ -1,8 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { siteConfig } from '@/config/site.config';
 import type { Locale } from '@/i18n/locales';
-import { deliveryFeeRange } from '@/lib/cart';
-import { formatMoney } from '@/lib/format/money';
+import { deliveryPriceValues } from '@/features/delivery/deliveryPrice';
 import { formatTimeOfDay } from '@/lib/format/time';
 import type messages from '@/messages/fr.json';
 
@@ -15,7 +14,7 @@ type FaqGroups = (typeof messages)['faq']['groups'];
  */
 const structure: { [G in keyof FaqGroups]: (keyof FaqGroups[G]['items'])[] } = {
   order: ['howTo', 'sameDay', 'custom', 'change'],
-  delivery: ['zones', 'slots', 'absent', 'abroad'],
+  delivery: ['area', 'slots', 'absent', 'abroad'],
   payment: ['methods', 'when'],
   flowers: ['fresh', 'care', 'substitution', 'card'],
 };
@@ -26,7 +25,7 @@ export interface FaqGroup {
   items: { id: string; question: string; answer: string }[];
 }
 
-/** FAQ groups with answers filled in from site.config (city, cutoff, fees…). */
+/** FAQ groups with answers filled in from site.config (city, cutoff, delivery fee…). */
 export async function getFaq(locale: Locale): Promise<FaqGroup[]> {
   const t = await getTranslations({ locale, namespace: 'faq.groups' });
   // Keys are checked by `structure` above; built as template strings they lose that typing.
@@ -35,13 +34,11 @@ export async function getFaq(locale: Locale): Promise<FaqGroup[]> {
     values: Record<string, string | number>,
   ) => string;
   const { delivery, location, contact } = siteConfig;
-  const fees = deliveryFeeRange(delivery.zones);
+  const tDelivery = await getTranslations({ locale, namespace: 'delivery' });
   const values = {
     city: location.city[locale],
     cutoff: formatTimeOfDay(delivery.sameDayCutoff, locale),
-    zones: delivery.zones.map((zone) => zone.name[locale]).join(', '),
-    minFee: formatMoney(fees.min, locale),
-    maxFee: formatMoney(fees.max, locale),
+    price: tDelivery('price', deliveryPriceValues(locale)),
     slots: delivery.timeSlots
       .map(
         (slot) => `${formatTimeOfDay(slot.start, locale)} – ${formatTimeOfDay(slot.end, locale)}`,

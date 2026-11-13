@@ -1,18 +1,10 @@
-import type { DeliveryZone, Money, SiteConfig } from '@/config/types';
-import {
-  addMoney,
-  compareMoney,
-  maxMoney,
-  minMoney,
-  money,
-  multiplyMoney,
-  subtractMoney,
-  sumMoney,
-} from '@/lib/money';
+import { siteConfig } from '@/config/site.config';
+import type { Money, SiteConfig } from '@/config/types';
+import { addMoney, compareMoney, money, multiplyMoney, subtractMoney, sumMoney } from '@/lib/money';
 import type { CartLine } from './types';
 
 /** The delivery settings that affect prices. */
-export type DeliveryPricing = Pick<SiteConfig['delivery'], 'zones' | 'freeDeliveryThreshold'>;
+export type DeliveryPricing = Pick<SiteConfig['delivery'], 'fee' | 'freeAbove'>;
 
 /** Most of one item a cart line can hold. */
 export const MAX_LINE_QUANTITY = 20;
@@ -40,45 +32,33 @@ export function cartItemCount(lines: CartLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
-export function findZone(
-  zones: DeliveryZone[],
-  zoneId: string | undefined,
-): DeliveryZone | undefined {
-  return zones.find((zone) => zone.id === zoneId);
-}
-
 /**
- * Delivery fee for a zone, honouring the free-delivery threshold.
- * `null` when no zone is chosen yet.
+ * Delivery fee for an order: the city-wide fee, or nothing once the subtotal
+ * reaches `freeAbove`. The shop's settings are the default, so tests can pass their own.
  */
-export function deliveryFee(
-  pricing: DeliveryPricing,
-  zoneId: string | undefined,
+export function getDeliveryFee(
   subtotal: Money,
+  pricing: DeliveryPricing = siteConfig.delivery,
+): Money {
+  const { fee, freeAbove } = pricing;
+  return freeAbove !== null && compareMoney(subtotal, freeAbove) >= 0
+    ? money(0, fee.currency)
+    : fee;
+}
+
+/** Amount left to reach free delivery, or null when it's disabled, reached or already free. */
+export function amountToFreeDelivery(
+  subtotal: Money,
+  pricing: DeliveryPricing = siteConfig.delivery,
 ): Money | null {
-  const zone = findZone(pricing.zones, zoneId);
-  if (!zone) return null;
-  const threshold = pricing.freeDeliveryThreshold;
-  return threshold !== null && compareMoney(subtotal, threshold) >= 0
-    ? money(0, subtotal.currency)
-    : zone.fee;
+  const { fee, freeAbove } = pricing;
+  if (freeAbove === null || fee.amount === 0 || compareMoney(subtotal, freeAbove) >= 0) {
+    return null;
+  }
+  return subtractMoney(freeAbove, subtotal);
 }
 
-/** Amount left to reach free delivery, or null when free delivery is disabled / reached. */
-export function amountToFreeDelivery(pricing: DeliveryPricing, subtotal: Money): Money | null {
-  const threshold = pricing.freeDeliveryThreshold;
-  return threshold === null || compareMoney(subtotal, threshold) >= 0
-    ? null
-    : subtractMoney(threshold, subtotal);
-}
-
-/** What the customer pays. Before a zone is chosen, the fee simply isn't counted yet. */
-export function orderTotal(subtotal: Money, fee: Money | null): Money {
-  return fee ? addMoney(subtotal, fee) : subtotal;
-}
-
-/** Lowest and highest delivery fee, for copy like "from 20 to 40 MAD". */
-export function deliveryFeeRange(zones: DeliveryZone[]): { min: Money; max: Money } {
-  const fees = zones.map((zone) => zone.fee);
-  return { min: minMoney(fees), max: maxMoney(fees) };
+/** What the customer pays. */
+export function orderTotal(subtotal: Money, fee: Money): Money {
+  return addMoney(subtotal, fee);
 }

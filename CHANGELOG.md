@@ -2,6 +2,20 @@
 
 Notable changes to Wildbloom. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.1.0] - 2026-11-13
+
+### Changed
+
+- Delivery covers the whole city at one price instead of per-neighbourhood zones. Set it with `delivery.city`, `delivery.fee` and `delivery.freeAbove` in `site.config.ts`.
+- The home page and delivery page show "Delivery anywhere in {city}" with three highlights read from the config: same-day cutoff, fee and time slots.
+- The cart shows the delivery fee straight away and how much is left for free delivery. Free delivery reads "Gratuite" / "Free" everywhere.
+- Checkout no longer asks for a neighbourhood; the address field covers it.
+- Florist structured data lists the city as the area served.
+
+### Removed
+
+- Delivery zones: the zone list component, zone pickers, zone fields in orders and validation, and their translations.
+
 ## [1.0.0] - 2026-11-07
 
 First release.

@@ -135,7 +135,6 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       if (viewport === 'mobile') await page.mouse.move(0, 0);
       await snap(`${viewport}/flow-checkout-delivery`);
 
-      await page.getByLabel(/Quartier/).selectOption({ index: 1 });
       await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
       // Radios are visually hidden inside their labels. The second day is tomorrow.
       await page.locator('input[type="radio"]').nth(1).check();

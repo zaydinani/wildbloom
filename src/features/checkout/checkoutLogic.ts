@@ -1,6 +1,6 @@
 import { siteConfig } from '@/config/site.config';
 import type { Locale } from '@/i18n/locales';
-import { cartSubtotal, deliveryFee, findZone, orderTotal, type CartLine } from '@/lib/cart';
+import { cartSubtotal, getDeliveryFee, orderTotal, type CartLine } from '@/lib/cart';
 import { getDeliveryDays, getSlotsFor, type ShopClock } from '@/lib/delivery/schedule';
 import type { OrderDraft } from '@/lib/orders';
 import type { CheckoutForm } from './form';
@@ -25,12 +25,11 @@ function firstSlot(date: string, clock: ShopClock): string {
 }
 
 /** The soonest bookable day and slot are preselected. */
-export function initialForm(zoneId: string | undefined, clock: ShopClock): CheckoutForm {
+export function initialForm(clock: ShopClock): CheckoutForm {
   const date = getDeliveryDays(clock, siteConfig.delivery).find((day) => day.available)?.date ?? '';
   return {
     customer: { fullName: '', phone: '', email: '' },
     delivery: {
-      zoneId: zoneId ?? '',
       date,
       slotId: date ? firstSlot(date, clock) : '',
       sendToSelf: false,
@@ -91,10 +90,9 @@ export function buildOrderDraft(
 ): OrderDraft {
   const customer = customerSchema.parse(form.customer);
   const delivery = deliverySchema(clock).parse(deliveryInput(form));
-  const zone = findZone(siteConfig.delivery.zones, delivery.zoneId)!;
   const slot = siteConfig.delivery.timeSlots.find((candidate) => candidate.id === delivery.slotId)!;
   const subtotal = cartSubtotal(lines, siteConfig.currency.code);
-  const fee = deliveryFee(siteConfig.delivery, zone.id, subtotal) ?? zone.fee;
+  const fee = getDeliveryFee(subtotal);
 
   return {
     locale,
@@ -104,8 +102,6 @@ export function buildOrderDraft(
       email: customer.email || undefined,
     },
     delivery: {
-      zoneId: zone.id,
-      zoneName: zone.name,
       date: delivery.date,
       slot: { id: slot.id, start: slot.start, end: slot.end },
       recipient: { name: delivery.recipientName, phone: delivery.recipientPhone },

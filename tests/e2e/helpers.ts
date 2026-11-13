@@ -62,7 +62,6 @@ export async function fillCustomerStep(page: Page) {
 }
 
 export async function fillDeliveryStep(page: Page) {
-  await page.getByLabel(/^Quartier/).selectOption({ index: 1 });
   await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
   await page.getByLabel(/Je suis le destinataire/).check();
   await continueCheckout(page);

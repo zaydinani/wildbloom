@@ -6,7 +6,7 @@ import { Alert, buttonStyles, Icon, Stepper } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { CartSummary } from '@/features/cart/components/CartSummary';
 import { Link } from '@/i18n/navigation';
-import { deliveryFee, orderTotal } from '@/lib/cart';
+import { getDeliveryFee, orderTotal } from '@/lib/cart';
 import { formatMoney } from '@/lib/format/money';
 import { CHECKOUT_STEPS } from '../../checkoutLogic';
 import { useCheckout } from '../../useCheckout';
@@ -30,7 +30,6 @@ export function CheckoutView() {
     placeError,
     lines,
     subtotal,
-    zoneId,
     updateCustomer,
     updateDelivery,
     changeDate,
@@ -55,7 +54,7 @@ export function CheckoutView() {
     );
   }
 
-  const total = orderTotal(subtotal, deliveryFee(siteConfig.delivery, zoneId, subtotal));
+  const total = orderTotal(subtotal, getDeliveryFee(subtotal));
 
   return (
     <div className={styles.checkoutView}>
@@ -132,7 +131,7 @@ export function CheckoutView() {
       </div>
 
       <aside className={styles.checkoutViewAside} aria-label={t('summaryLabel')}>
-        <CartSummary title={t('summaryTitle')} subtotal={subtotal} zoneId={zoneId}>
+        <CartSummary title={t('summaryTitle')} subtotal={subtotal}>
           <OrderLineList lines={lines} className={styles.checkoutViewLines} />
         </CartSummary>
         <Link href="/cart" className={styles.checkoutViewEditCart}>

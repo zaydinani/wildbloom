@@ -8,7 +8,7 @@ import { buttonStyles, Icon } from '@/components/ui';
 import { shopConfig } from '@/config/shop.config';
 import { siteConfig } from '@/config/site.config';
 import { ShopProductGrid } from '@/features/products/components/ShopProductGrid';
-import { DeliveryZoneList } from '@/features/delivery/components/DeliveryZoneList';
+import { DeliveryHighlights } from '@/features/delivery/components/DeliveryHighlights';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { getCategories, getFeaturedProducts, getHomeContent, getOccasions } from '@/lib/data';
@@ -156,7 +156,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <Section
         eyebrow={t('delivery.eyebrow')}
         title={t('delivery.title', { city })}
-        description={t('delivery.description', { cutoff })}
+        description={t('delivery.description')}
         containerSize="xl"
         spacing="sm"
         action={
@@ -165,7 +165,7 @@ export default async function HomePage({ params }: HomePageProps) {
           </Link>
         }
       >
-        <DeliveryZoneList />
+        <DeliveryHighlights />
       </Section>
 
       <CtaBanner

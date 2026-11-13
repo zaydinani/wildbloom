@@ -1,6 +1,6 @@
 {
   "name": "wildbloom",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Wildbloom — a modular Next.js flower shop template (FR/EN, cash on delivery, local SEO).",
   "engines": {

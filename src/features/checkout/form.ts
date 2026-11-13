@@ -6,7 +6,6 @@ import type { FieldErrors } from './schema';
 export interface CheckoutForm {
   customer: { fullName: string; phone: string; email: string };
   delivery: {
-    zoneId: string;
     date: string;
     slotId: string;
     /** The customer is also the recipient: recipient fields are copied from the customer step. */

@@ -35,6 +35,7 @@ export function OrderConfirmation() {
 function ConfirmationContent() {
   const locale = useLocale();
   const t = useTranslations('confirmation');
+  const tCart = useTranslations('cart');
   const orderMessage = useOrderMessage();
   // Mounted only on the client, so reading sessionStorage here is safe.
   const [order] = useState(() => orderRepository.getLastOrder());
@@ -92,9 +93,7 @@ function ConfirmationContent() {
           <p className={styles.orderConfirmationStrong}>
             {formatDeliveryDate(delivery.date, intlLocale[locale])}, {slot}
           </p>
-          <p>
-            {delivery.address} — {delivery.zoneName[locale]}
-          </p>
+          <p>{delivery.address}</p>
           {delivery.instructions && (
             <p className={styles.orderConfirmationMuted}>{delivery.instructions}</p>
           )}
@@ -118,7 +117,11 @@ function ConfirmationContent() {
             </div>
             <div>
               <dt>{t('deliveryFee')}</dt>
-              <dd>{formatMoney(order.deliveryFee, locale)}</dd>
+              <dd>
+                {order.deliveryFee.amount === 0
+                  ? tCart('free')
+                  : formatMoney(order.deliveryFee, locale)}
+              </dd>
             </div>
             <div className={styles.orderConfirmationTotal}>
               <dt>{t('toPay')}</dt>

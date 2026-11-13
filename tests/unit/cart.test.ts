@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { siteConfig } from '@/config/site.config';
 import {
   amountToFreeDelivery,
   cartItemCount,
   cartLineKey,
   cartSubtotal,
-  deliveryFee,
-  deliveryFeeRange,
-  findZone,
+  getDeliveryFee,
   lineTotal,
   lineUnitTotal,
   orderTotal,
@@ -34,12 +33,9 @@ function line(overrides: Partial<CartLine> = {}): CartLine {
   };
 }
 
-const zones = [
-  { id: 'near', name, fee: mad(2000) },
-  { id: 'far', name, fee: mad(4000) },
-];
-const noFreeDelivery: DeliveryPricing = { zones, freeDeliveryThreshold: null };
-const freeFrom500: DeliveryPricing = { zones, freeDeliveryThreshold: mad(50000) };
+const fixedFee: DeliveryPricing = { fee: mad(3000), freeAbove: null };
+const freeFrom500: DeliveryPricing = { fee: mad(3000), freeAbove: mad(50000) };
+const alwaysFree: DeliveryPricing = { fee: mad(0), freeAbove: null };
 
 describe('line totals', () => {
   it('adds add-ons to the unit price', () => {
@@ -89,51 +85,54 @@ describe('cartLineKey', () => {
   });
 });
 
-describe('delivery fees', () => {
-  it('finds zones by id', () => {
-    expect(findZone(zones, 'far')?.fee).toEqual(mad(4000));
-    expect(findZone(zones, 'nowhere')).toBeUndefined();
-    expect(findZone(zones, undefined)).toBeUndefined();
+describe('getDeliveryFee', () => {
+  it('charges the same fee for any order', () => {
+    expect(getDeliveryFee(mad(1000), fixedFee)).toEqual(mad(3000));
+    expect(getDeliveryFee(mad(99999999), fixedFee)).toEqual(mad(3000));
   });
 
-  it('charges the fee of the chosen zone', () => {
-    expect(deliveryFee(noFreeDelivery, 'near', mad(10000))).toEqual(mad(2000));
-    expect(deliveryFee(noFreeDelivery, 'far', mad(10000))).toEqual(mad(4000));
+  it('is free when the fee is zero', () => {
+    expect(getDeliveryFee(mad(1000), alwaysFree)).toEqual(mad(0));
   });
 
-  it('is null until a known zone is chosen', () => {
-    expect(deliveryFee(noFreeDelivery, undefined, mad(10000))).toBeNull();
-    expect(deliveryFee(noFreeDelivery, 'nowhere', mad(10000))).toBeNull();
+  it('becomes free from the freeAbove amount, not below it', () => {
+    expect(getDeliveryFee(mad(49999), freeFrom500)).toEqual(mad(3000));
+    expect(getDeliveryFee(mad(50000), freeFrom500)).toEqual(mad(0));
+    expect(getDeliveryFee(mad(50001), freeFrom500)).toEqual(mad(0));
   });
 
-  it('never makes delivery free when the threshold is disabled', () => {
-    expect(deliveryFee(noFreeDelivery, 'near', mad(99999999))).toEqual(mad(2000));
+  it('keeps the fee’s currency when delivery is free', () => {
+    expect(getDeliveryFee(mad(60000), freeFrom500).currency).toBe('MAD');
   });
 
-  it('is free from the threshold upwards, not below it', () => {
-    expect(deliveryFee(freeFrom500, 'near', mad(49999))).toEqual(mad(2000));
-    expect(deliveryFee(freeFrom500, 'near', mad(50000))).toEqual(mad(0));
-    expect(deliveryFee(freeFrom500, 'near', mad(50001))).toEqual(mad(0));
+  it('uses the shop’s settings by default', () => {
+    const { fee, freeAbove } = siteConfig.delivery;
+    expect(getDeliveryFee(money(0, fee.currency))).toEqual(
+      fee.amount === 0 ? money(0, fee.currency) : fee,
+    );
+    if (freeAbove) expect(getDeliveryFee(freeAbove).amount).toBe(0);
   });
+});
 
+describe('amountToFreeDelivery', () => {
   it('says how much is left to reach free delivery', () => {
-    expect(amountToFreeDelivery(freeFrom500, mad(30000))).toEqual(mad(20000));
-    expect(amountToFreeDelivery(freeFrom500, mad(50000))).toBeNull();
-    expect(amountToFreeDelivery(noFreeDelivery, mad(30000))).toBeNull();
+    expect(amountToFreeDelivery(mad(30000), freeFrom500)).toEqual(mad(20000));
+    expect(amountToFreeDelivery(mad(49999), freeFrom500)).toEqual(mad(1));
   });
 
-  it('reports the lowest and highest fee', () => {
-    expect(deliveryFeeRange(zones)).toEqual({ min: mad(2000), max: mad(4000) });
+  it('has nothing left to say once free delivery is reached', () => {
+    expect(amountToFreeDelivery(mad(50000), freeFrom500)).toBeNull();
+  });
+
+  it('has nothing to say when free delivery is disabled or always free', () => {
+    expect(amountToFreeDelivery(mad(30000), fixedFee)).toBeNull();
+    expect(amountToFreeDelivery(mad(30000), alwaysFree)).toBeNull();
   });
 });
 
 describe('orderTotal', () => {
   it('adds the fee', () => {
     expect(orderTotal(mad(10000), mad(2000))).toEqual(mad(12000));
-  });
-
-  it('leaves out a fee that is not known yet', () => {
-    expect(orderTotal(mad(10000), null)).toEqual(mad(10000));
   });
 
   it('counts free delivery as nothing', () => {

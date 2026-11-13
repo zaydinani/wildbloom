@@ -111,8 +111,8 @@
     },
     "delivery": {
       "eyebrow": "Delivery",
-      "title": "We deliver all over {city}",
-      "description": "Fees depend on the neighbourhood. Same-day delivery on orders before {cutoff}.",
+      "title": "Delivery anywhere in {city}",
+      "description": "From the city centre to the furthest neighbourhoods, we hand-deliver your bouquet to the address of your choice.",
       "action": "Delivery info"
     },
     "cta": {
@@ -151,8 +151,8 @@
     "showImage": "Show photo {index}",
     "details": "Description",
     "delivery": "Delivery",
-    "deliveryText": "Same-day delivery in {city} on orders placed before {cutoff}. Fees depend on the neighbourhood, from {minFee} to {maxFee}.",
-    "deliveryLink": "See delivery areas",
+    "deliveryText": "Same-day delivery in {city} on orders placed before {cutoff}. Delivery anywhere in the city: {price}.",
+    "deliveryLink": "Delivery details",
     "care": "Care",
     "careText": "Trim the stems at an angle, change the water every other day and keep the flowers away from direct sun, heat and fruit.",
     "occasions": "Perfect for",
@@ -218,7 +218,25 @@
     "landingMetaDescription": "{description} {occasion} flowers delivered same day in {city}."
   },
   "delivery": {
-    "free": "Free"
+    "free": "Free",
+    "price": "{kind, select, free {free} freeAbove {{fee}, free on orders of {amount} or more} other {{fee}}}",
+    "highlights": {
+      "sameDay": {
+        "title": "Delivered the same day",
+        "text": "Order before {cutoff} and we deliver today."
+      },
+      "fee": {
+        "title": "Delivery for {fee}",
+        "freeTitle": "Free delivery",
+        "fixedText": "One price, wherever you are in {city}.",
+        "freeAboveText": "One price across {city}, and free on orders of {amount} or more.",
+        "freeText": "Anywhere in {city}, with no minimum order."
+      },
+      "slots": {
+        "title": "A time slot that suits you",
+        "text": "Pick from {count} time slots, today or up to {days} days ahead."
+      }
+    }
   },
   "cart": {
     "title": "Cart",
@@ -234,12 +252,9 @@
     "sizeLine": "Size: {size} · {price}",
     "subtotal": "Subtotal",
     "delivery": "Delivery",
-    "deliveryPending": "Choose a neighbourhood",
-    "deliveryNote": "Delivery fee depends on the neighbourhood, calculated at checkout.",
+    "deliveryNote": "Delivery anywhere in {city}: {price}.",
     "free": "Free",
     "total": "Total",
-    "zoneLabel": "Delivery neighbourhood",
-    "zonePlaceholder": "Choose a neighbourhood",
     "freeDeliveryHint": "Only {amount} more for free delivery.",
     "paymentNote": "Cash on delivery.",
     "emptyTitle": "Your cart is empty",
@@ -287,10 +302,8 @@
       "title": "Delivery",
       "description": "We hand-deliver all over {city}.",
       "whereWhen": "Where and when",
-      "zone": "Neighbourhood",
-      "zonePlaceholder": "Choose a neighbourhood",
       "address": "Delivery address",
-      "addressPlaceholder": "Street, number, building, floor…",
+      "addressPlaceholder": "Street, number, neighbourhood, building, floor…",
       "instructions": "Notes for the courier (optional)",
       "instructionsPlaceholder": "Door code, landmark…",
       "recipient": "Recipient",
@@ -338,7 +351,6 @@
       "localPhone": "Enter a valid Moroccan number (e.g. 06 12 34 56 78).",
       "selfPhoneNotLocal": "Your number isn’t Moroccan: untick this box and give a local number for the courier.",
       "email": "Invalid email address.",
-      "zone": "Choose a neighbourhood.",
       "date": "Choose a delivery day.",
       "slot": "Choose a time slot.",
       "slotUnavailable": "This time slot is no longer available, please choose another.",
@@ -364,7 +376,7 @@
     "missingTitle": "No recent order",
     "missingText": "This page shows the order you just placed. It’s no longer available in this session.",
     "whatsapp": {
-      "message": "Hello, I’ve just placed order {number}:\n{items}\n\nDelivery: {date}, {slot}\nNeighbourhood: {zone}\nAddress: {address}\nRecipient: {recipient}\nCustomer: {customer}\n\nTotal to pay on delivery: {total}"
+      "message": "Hello, I’ve just placed order {number}:\n{items}\n\nDelivery: {date}, {slot}\nAddress: {address}\nRecipient: {recipient}\nCustomer: {customer}\n\nTotal to pay on delivery: {total}"
     }
   },
   "wishlist": {
@@ -434,8 +446,8 @@
       "emailHint": "We'll send your order confirmation here.",
       "phoneLabel": "Phone",
       "phoneError": "Please enter a valid phone number.",
-      "zoneLabel": "Delivery neighbourhood",
-      "zonePlaceholder": "Choose a neighbourhood",
+      "slotLabel": "Delivery time slot",
+      "slotPlaceholder": "Choose a time slot",
       "messageLabel": "Card message",
       "messagePlaceholder": "Happy birthday! With all my love…",
       "messageHint": "200 characters max.",
@@ -479,7 +491,7 @@
       "toastErrorBody": "Please try again in a moment.",
       "toastInfoTitle": "Added to wishlist",
       "faq1Q": "Do you deliver same day?",
-      "faq1A": "Yes, for any order placed before 2 pm, in every neighbourhood we serve.",
+      "faq1A": "Yes, for any order placed before 2 pm, anywhere in the city.",
       "faq2Q": "Can I add a message?",
       "faq2A": "Of course. Add a message at checkout and we'll hand-write it on a card.",
       "faq3Q": "How do I pay?",
@@ -603,9 +615,9 @@
       "delivery": {
         "title": "Delivery",
         "items": {
-          "zones": {
+          "area": {
             "question": "Where do you deliver?",
-            "answer": "We deliver in {city} to these neighbourhoods: {zones}. Fees range from {minFee} to {maxFee} depending on the area."
+            "answer": "Anywhere in {city}, whatever the neighbourhood. Delivery costs {price}."
           },
           "slots": {
             "question": "What are the delivery time slots?",
@@ -680,11 +692,10 @@
         "text": "Your message hand-written and tucked into the bouquet."
       }
     },
-    "zones": {
-      "eyebrow": "Areas and fees",
-      "title": "The neighbourhoods we deliver to in {city}",
-      "description": "Your neighbourhood isn’t listed? Get in touch and we’ll find a way.",
-      "free": "Free delivery on orders over {amount}."
+    "area": {
+      "eyebrow": "Delivery area",
+      "title": "Delivery anywhere in {city}",
+      "description": "No list of neighbourhoods to check: we deliver to any address in {city}."
     },
     "slots": {
       "eyebrow": "Time slots",

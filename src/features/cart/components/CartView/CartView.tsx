@@ -10,11 +10,11 @@ import { useCart } from '../CartProvider';
 import { CartSummary } from '../CartSummary';
 import styles from './CartView.module.scss';
 
-/** Full cart page: editable lines and the order summary with delivery zone. */
+/** Full cart page: editable lines and the order summary. */
 export function CartView() {
   const t = useTranslations('cart');
   const hydrated = useHydrated();
-  const { lines, subtotal, zoneId, setZone, updateQuantity, removeItem, clear } = useCart();
+  const { lines, subtotal, updateQuantity, removeItem, clear } = useCart();
 
   if (!hydrated) {
     return (
@@ -77,8 +77,6 @@ export function CartView() {
       <CartSummary
         className={styles.cartViewSummary}
         subtotal={subtotal}
-        zoneId={zoneId}
-        onZoneChange={setZone}
         actions={
           <Link href="/checkout" className={buttonStyles({ size: 'lg', fullWidth: true })}>
             {t('checkout')}

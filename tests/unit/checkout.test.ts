@@ -19,12 +19,11 @@ const clock: ShopClock = { date: '2026-11-10', minutes: 600 };
 const name = { fr: 'Nom', en: 'Name' };
 
 function filledForm(overrides: Partial<CheckoutForm['delivery']> = {}): CheckoutForm {
-  const form = initialForm(undefined, clock);
+  const form = initialForm(clock);
   return {
     customer: { fullName: 'Salma Test', phone: '06 12 34 56 78', email: '' },
     delivery: {
       ...form.delivery,
-      zoneId: 'centre-ville',
       recipientName: 'Yassine Test',
       recipientPhone: '0712345678',
       address: '12 Boulevard Pasteur',
@@ -99,11 +98,6 @@ describe('delivery step', () => {
     expect(errorsFor({})).toEqual({});
   });
 
-  it('requires a known zone', () => {
-    expect(errorsFor({ zoneId: '' })).toEqual({ zoneId: 'zone' });
-    expect(errorsFor({ zoneId: 'nowhere' })).toEqual({ zoneId: 'zone' });
-  });
-
   it('requires an address long enough to find', () => {
     expect(errorsFor({ address: '' })).toEqual({ address: 'required' });
     expect(errorsFor({ address: 'Rue' })).toEqual({ address: 'tooShort' });
@@ -161,13 +155,13 @@ describe('review step', () => {
 
 describe('initial choices', () => {
   it('preselects today and its first bookable slot', () => {
-    const { delivery } = initialForm('marshan', clock);
-    expect(delivery).toMatchObject({ zoneId: 'marshan', date: '2026-11-10', slotId: 'afternoon' });
+    const { delivery } = initialForm(clock);
+    expect(delivery).toMatchObject({ date: '2026-11-10', slotId: 'afternoon' });
   });
 
   it('moves to tomorrow morning after the cutoff', () => {
-    const { delivery } = initialForm(undefined, { date: '2026-11-10', minutes: 15 * 60 });
-    expect(delivery).toMatchObject({ zoneId: '', date: '2026-11-11', slotId: 'morning' });
+    const { delivery } = initialForm({ date: '2026-11-10', minutes: 15 * 60 });
+    expect(delivery).toMatchObject({ date: '2026-11-11', slotId: 'morning' });
   });
 
   it('keeps the chosen slot when the new day still offers it', () => {
@@ -183,15 +177,26 @@ describe('buildOrderDraft', () => {
   const addOns = [{ id: 'vase', name, price: minorUnits(12000) }];
   const lines = [line({ quantity: 2, addOns })];
 
-  it('adds up the order', () => {
+  it('delivers free once the order reaches freeAbove', () => {
     const draft = buildOrderDraft(filledForm(), lines, clock, 'fr');
     expect(draft.subtotal).toEqual(minorUnits(122000));
-    expect(draft.deliveryFee).toEqual(minorUnits(2000));
-    expect(draft.total).toEqual(minorUnits(124000));
+    expect(draft.deliveryFee).toEqual(minorUnits(0));
+    expect(draft.total).toEqual(minorUnits(122000));
     expect(draft.paymentMethod).toBe('cod');
   });
 
-  it('keeps the zone, slot and cleaned contact details', () => {
+  it('charges the city-wide fee below freeAbove', () => {
+    const draft = buildOrderDraft(
+      filledForm(),
+      [line({ unitPrice: minorUnits(25000) })],
+      clock,
+      'fr',
+    );
+    expect(draft.deliveryFee).toEqual(siteConfig.delivery.fee);
+    expect(draft.total).toEqual(minorUnits(25000 + siteConfig.delivery.fee.amount));
+  });
+
+  it('keeps the slot, address and cleaned contact details', () => {
     const draft = buildOrderDraft(filledForm(), lines, clock, 'en');
     expect(draft.locale).toBe('en');
     expect(draft.customer).toEqual({
@@ -199,7 +204,7 @@ describe('buildOrderDraft', () => {
       phone: '0612345678',
       email: undefined,
     });
-    expect(draft.delivery.zoneName).toEqual(siteConfig.delivery.zones[0]?.name);
+    expect(draft.delivery.address).toBe('12 Boulevard Pasteur');
     expect(draft.delivery.slot).toEqual({ id: 'afternoon', start: '12:00', end: '16:00' });
     expect(draft.delivery.recipient).toEqual({ name: 'Yassine Test', phone: '0712345678' });
   });
@@ -216,7 +221,7 @@ describe('buildOrderDraft', () => {
   });
 
   it('refuses an invalid form rather than placing a bad order', () => {
-    expect(() => buildOrderDraft(filledForm({ zoneId: '' }), lines, clock, 'fr')).toThrow();
+    expect(() => buildOrderDraft(filledForm({ address: '' }), lines, clock, 'fr')).toThrow();
   });
 });
 

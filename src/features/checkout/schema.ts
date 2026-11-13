@@ -40,9 +40,6 @@ export const customerSchema = z.object({
 export function deliverySchema(clock: ShopClock) {
   return z
     .object({
-      zoneId: z
-        .string()
-        .refine((id) => siteConfig.delivery.zones.some((zone) => zone.id === id), 'zone'),
       date: z.string().min(1, 'date'),
       slotId: z.string().min(1, 'slot'),
       recipientName: required(2, 80),

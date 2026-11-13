@@ -24,6 +24,4 @@ export interface CartLine {
 
 export interface CartState {
   lines: CartLine[];
-  /** Delivery zone picked in the cart, carried over to checkout. */
-  zoneId?: string;
 }

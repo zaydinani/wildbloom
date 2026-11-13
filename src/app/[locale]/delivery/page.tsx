@@ -5,11 +5,10 @@ import { CtaBanner, FeatureList } from '@/components/sections';
 import { buttonStyles } from '@/components/ui';
 import { siteConfig } from '@/config/site.config';
 import { DeliverySlotList } from '@/features/delivery/components/DeliverySlotList';
-import { DeliveryZoneList } from '@/features/delivery/components/DeliveryZoneList';
+import { DeliveryHighlights } from '@/features/delivery/components/DeliveryHighlights';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/paths';
-import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { buildMetadata } from '@/lib/seo/metadata';
 
@@ -38,7 +37,6 @@ export default async function DeliveryPage({ params }: DeliveryPageProps) {
   const { delivery, location } = siteConfig;
   const city = location.city[locale];
   const cutoff = formatTimeOfDay(delivery.sameDayCutoff, locale);
-  const threshold = delivery.freeDeliveryThreshold;
 
   return (
     <>
@@ -73,17 +71,12 @@ export default async function DeliveryPage({ params }: DeliveryPageProps) {
       </Section>
 
       <Section
-        eyebrow={t('zones.eyebrow')}
-        title={t('zones.title', { city })}
-        description={[
-          t('zones.description'),
-          threshold !== null ? t('zones.free', { amount: formatMoney(threshold, locale) }) : null,
-        ]
-          .filter(Boolean)
-          .join(' ')}
+        eyebrow={t('area.eyebrow')}
+        title={t('area.title', { city: delivery.city[locale] })}
+        description={t('area.description', { city: delivery.city[locale] })}
         containerSize="xl"
       >
-        <DeliveryZoneList />
+        <DeliveryHighlights />
       </Section>
 
       <Section

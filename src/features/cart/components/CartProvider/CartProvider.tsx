@@ -34,8 +34,6 @@ interface CartContextValue {
   /** Total number of items (sum of quantities). */
   itemCount: number;
   subtotal: Money;
-  zoneId: string | undefined;
-  setZone: (zoneId: string | undefined) => void;
   /** Adds a line, or increases the quantity of an identical one. Returns the line. */
   addItem: (input: AddToCartInput) => CartLine;
   updateQuantity: (key: string, quantity: number) => void;
@@ -130,17 +128,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     cartStore.setState((current) => ({ ...current, lines: [] }));
   }, []);
 
-  const setZone = useCallback((zoneId: string | undefined) => {
-    cartStore.setState((current) => ({ ...current, zoneId }));
-  }, []);
-
   const value = useMemo<CartContextValue>(
     () => ({
       lines: state.lines,
       itemCount: cartItemCount(state.lines),
       subtotal: cartSubtotal(state.lines, siteConfig.currency.code),
-      zoneId: state.zoneId,
-      setZone,
       addItem,
       updateQuantity,
       removeItem,
@@ -150,7 +142,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       openDrawer: () => setDrawerOpen(true),
       closeDrawer: () => setDrawerOpen(false),
     }),
-    [state, isDrawerOpen, setZone, addItem, updateQuantity, removeItem, replaceLines, clear],
+    [state, isDrawerOpen, addItem, updateQuantity, removeItem, replaceLines, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

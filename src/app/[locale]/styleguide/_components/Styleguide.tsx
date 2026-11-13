@@ -28,6 +28,7 @@ import {
 import { siteConfig } from '@/config/site.config';
 import { Link } from '@/i18n/navigation';
 import type { AddOn, Product } from '@/lib/data/types';
+import { formatTimeOfDay } from '@/lib/format/time';
 import { CommerceShowcase } from './CommerceShowcase';
 import { NavigationShowcase } from './NavigationShowcase';
 import styles from './Styleguide.module.scss';
@@ -75,9 +76,9 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [size, setSize] = useState('deluxe');
 
-  const zoneOptions = siteConfig.delivery.zones.map((zone) => ({
-    value: zone.id,
-    label: zone.name[locale],
+  const slotOptions = siteConfig.delivery.timeSlots.map((slot) => ({
+    value: slot.id,
+    label: `${formatTimeOfDay(slot.start, locale)} – ${formatTimeOfDay(slot.end, locale)}`,
   }));
 
   const sections = [
@@ -200,13 +201,13 @@ export function Styleguide({ products, addOns }: StyleguideProps) {
           />
           <Input label={t('labels.disabled')} disabled defaultValue={siteConfig.name} />
           <Select
-            label={t('sample.zoneLabel')}
-            placeholder={t('sample.zonePlaceholder')}
-            options={zoneOptions}
+            label={t('sample.slotLabel')}
+            placeholder={t('sample.slotPlaceholder')}
+            options={slotOptions}
             defaultValue=""
             required
           />
-          <Select label={t('labels.sizes')} size="sm" options={zoneOptions} />
+          <Select label={t('labels.sizes')} size="sm" options={slotOptions} />
           <Textarea
             className={styles.styleguideFormWide}
             label={t('sample.messageLabel')}
