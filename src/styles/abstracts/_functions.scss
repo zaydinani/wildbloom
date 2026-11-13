@@ -1,5 +1,5 @@
 @use 'sass:math';
-@use 'variables' as *;
+@use './variables' as *;
 
 // Thin readers over tokens.css, so a rebrand only ever touches that one file.
 

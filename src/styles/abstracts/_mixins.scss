@@ -1,6 +1,6 @@
 @use 'sass:map';
-@use 'functions' as *;
-@use 'variables' as *;
+@use './functions' as *;
+@use './variables' as *;
 
 // Mobile-first: styles apply from this breakpoint up.
 @mixin mq($breakpoint) {
