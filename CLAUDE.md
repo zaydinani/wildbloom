@@ -146,7 +146,7 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 9. Known issues / TODO
 
-- Uncommitted: SCSS abstracts fix (relative `@use` paths) in `src/styles/abstracts/`. Only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
+- SCSS abstracts fix (relative `@use` paths, commit `fd07cec`): only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
 - Full test suite not run since the delivery change and the SCSS fix; visual baselines still show the old zone design (recapture when testing).
 - Lighthouse mobile performance 72–88 (a11y/best practices/SEO 100); remaining cost is JS start-up, fonts and photos.
 - Replace the 31 Unsplash demo photos before selling (licence restricts resale). Add a licence file for buyers. Social icons are trademarks.
@@ -160,6 +160,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-13: Replaced delivery zones with one city-wide fee (commit `75ce7dd`, merged to `master`), saved the "tests only at milestones" rule, fixed a dev-server SCSS error by making abstracts imports relative (uncommitted), and created this file.
+2026-11-13: Replaced delivery zones with one city-wide fee (commit `75ce7dd`, merged to `master`), saved the "tests only at milestones" rule, fixed a dev-server SCSS error by making abstracts imports relative, and created this file (both in commit `fd07cec` on `master`).
 
-Next step: commit the SCSS fix and `CLAUDE.md` when asked, then start the monorepo phase (move the storefront to `apps/web`, add `apps/api` and `packages/shared` with npm workspaces).
+Next step: start the monorepo phase (move the storefront to `apps/web`, add `apps/api` and `packages/shared` with npm workspaces).
