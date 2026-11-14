@@ -131,8 +131,10 @@ for (const viewport of Object.keys(viewports) as ViewportName[]) {
       await page.getByLabel(/^Téléphone/).fill('0612345678');
       await page.getByRole('button', { name: 'Continuer' }).click();
       await page.waitForTimeout(800);
-      // The pointer would otherwise rest on the logo's tap area and trigger its hover animation.
-      if (viewport === 'mobile') await page.mouse.move(0, 0);
+      // Park the pointer: it would otherwise rest where "Continuer" was, which after scrolling
+      // is the logo's tap area (mobile) or the address field (tablet, desktop). Whether the
+      // browser applies that hover style before the screenshot varies from run to run.
+      await page.mouse.move(0, 0);
       await snap(`${viewport}/flow-checkout-delivery`);
 
       await page.getByLabel(/Adresse de livraison/).fill('12 Boulevard Pasteur, Tanger');
