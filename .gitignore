@@ -2,6 +2,8 @@ node_modules
 .next
 out
 build
+dist
+coverage
 *.tsbuildinfo
 next-env.d.ts
 .env*
@@ -14,3 +16,4 @@ npm-debug.log*
 /.visual-baseline/
 /test-results/
 /playwright-report/
+/blob-report/
