@@ -1,0 +1,10 @@
+{
+  // The seed reads the storefront's mock data, which imports with the web app's "@/" alias.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["../../web/src/*"]
+    }
+  },
+  "include": ["seed.ts"]
+}

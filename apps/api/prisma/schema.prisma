@@ -1,0 +1,519 @@
+// Wildbloom database schema (Prisma ORM 7, PostgreSQL).
+//
+// Conventions:
+// - Money is an Int in minor units (centimes) next to a 3-letter currency code.
+// - Text customers read lives in a *Translation table, one row per locale.
+// - Catalogue rows keep the storefront's ids ("p-001", "bouquets"…) so URLs,
+//   carts and the seed stay stable; new rows get a cuid.
+// - Orders copy names and prices at the time of purchase (snapshots), so later
+//   catalogue edits never change a past order.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The connection URL is set in prisma.config.ts (Prisma 7).
+datasource db {
+  provider = "postgresql"
+}
+
+enum Locale {
+  fr
+  en
+}
+
+enum Role {
+  OWNER
+  STAFF
+}
+
+enum VariantSize {
+  CLASSIC
+  DELUXE
+  GRAND
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  PAY_ON_DELIVERY
+}
+
+// ─── Staff ──────────────────────────────────────────────────────────────────
+
+/// Someone who signs in to the dashboard.
+model User {
+  id            String               @id @default(cuid())
+  email         String               @unique
+  passwordHash  String
+  name          String
+  role          Role                 @default(STAFF)
+  /// Inactive users cannot sign in; kept so order history still names them.
+  active        Boolean              @default(true)
+  statusChanges OrderStatusHistory[]
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+}
+
+// ─── Catalogue ──────────────────────────────────────────────────────────────
+
+model Product {
+  id           String               @id @default(cuid())
+  /// Lowest variant price, for listings and sorting.
+  basePrice    Int
+  currency     String               @db.Char(3)
+  inStock      Boolean              @default(true)
+  featured     Boolean              @default(false)
+  sortOrder    Int                  @default(0)
+  /// Free-form labels; "bestseller" and "new" show as badges.
+  tags         String[]
+  translations ProductTranslation[]
+  variants     ProductVariant[]
+  images       ProductImage[]
+  addOns       ProductAddOn[]
+  categories   ProductCategory[]
+  occasions    ProductOccasion[]
+  flowerTypes  ProductFlowerType[]
+  colors       ProductColor[]
+  orderItems   OrderItem[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+
+  @@index([sortOrder])
+  @@index([featured, sortOrder])
+}
+
+model ProductTranslation {
+  id               String   @id @default(cuid())
+  productId        String
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  locale           Locale
+  name             String
+  slug             String
+  /// One sentence for cards.
+  shortDescription String
+  description      String
+  /// Optional overrides; when empty the storefront builds them from the name and short description.
+  seoTitle         String?
+  seoDescription   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@unique([productId, locale])
+  @@unique([locale, slug])
+}
+
+model ProductVariant {
+  id           String                      @id @default(cuid())
+  productId    String
+  product      Product                     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size         VariantSize
+  price        Int
+  currency     String                      @db.Char(3)
+  sortOrder    Int                         @default(0)
+  translations ProductVariantTranslation[]
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+
+  @@unique([productId, size])
+}
+
+model ProductVariantTranslation {
+  id        String         @id @default(cuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  locale    Locale
+  /// "Classique", "Deluxe"…
+  label     String
+  /// Optional detail under the size, e.g. "12 roses".
+  details   String?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([variantId, locale])
+}
+
+model ProductImage {
+  id           String                    @id @default(cuid())
+  productId    String
+  product      Product                   @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url          String
+  /// 0 is the main image.
+  position     Int                       @default(0)
+  translations ProductImageTranslation[]
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
+
+  @@index([productId, position])
+}
+
+model ProductImageTranslation {
+  id        String       @id @default(cuid())
+  imageId   String
+  image     ProductImage @relation(fields: [imageId], references: [id], onDelete: Cascade)
+  locale    Locale
+  alt       String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@unique([imageId, locale])
+}
+
+/// Extras offered with a product: vase, chocolates…
+model AddOn {
+  id           String             @id @default(cuid())
+  price        Int
+  currency     String             @db.Char(3)
+  imageUrl     String
+  active       Boolean            @default(true)
+  sortOrder    Int                @default(0)
+  translations AddOnTranslation[]
+  products     ProductAddOn[]
+  orderItems   OrderItemAddOn[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model AddOnTranslation {
+  id          String   @id @default(cuid())
+  addOnId     String
+  addOn       AddOn    @relation(fields: [addOnId], references: [id], onDelete: Cascade)
+  locale      Locale
+  name        String
+  description String
+  imageAlt    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([addOnId, locale])
+}
+
+/// Which add-ons a product offers.
+model ProductAddOn {
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  addOnId   String
+  addOn     AddOn    @relation(fields: [addOnId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([productId, addOnId])
+  @@index([addOnId])
+}
+
+model Category {
+  id           String                @id @default(cuid())
+  imageUrl     String
+  sortOrder    Int                   @default(0)
+  translations CategoryTranslation[]
+  products     ProductCategory[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+}
+
+model CategoryTranslation {
+  id          String   @id @default(cuid())
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  locale      Locale
+  name        String
+  slug        String
+  description String
+  imageAlt    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([categoryId, locale])
+  @@unique([locale, slug])
+}
+
+model ProductCategory {
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@id([productId, categoryId])
+  @@index([categoryId])
+}
+
+model Occasion {
+  id           String                @id @default(cuid())
+  imageUrl     String
+  sortOrder    Int                   @default(0)
+  translations OccasionTranslation[]
+  products     ProductOccasion[]
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+}
+
+model OccasionTranslation {
+  id          String   @id @default(cuid())
+  occasionId  String
+  occasion    Occasion @relation(fields: [occasionId], references: [id], onDelete: Cascade)
+  locale      Locale
+  name        String
+  slug        String
+  description String
+  imageAlt    String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([occasionId, locale])
+  @@unique([locale, slug])
+}
+
+model ProductOccasion {
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  occasionId String
+  occasion   Occasion @relation(fields: [occasionId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@id([productId, occasionId])
+  @@index([occasionId])
+}
+
+/// Shop filter "flower": roses, peonies…
+model FlowerType {
+  id           String                  @id @default(cuid())
+  sortOrder    Int                     @default(0)
+  translations FlowerTypeTranslation[]
+  products     ProductFlowerType[]
+  createdAt    DateTime                @default(now())
+  updatedAt    DateTime                @updatedAt
+}
+
+model FlowerTypeTranslation {
+  id           String     @id @default(cuid())
+  flowerTypeId String
+  flowerType   FlowerType @relation(fields: [flowerTypeId], references: [id], onDelete: Cascade)
+  locale       Locale
+  name         String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@unique([flowerTypeId, locale])
+}
+
+model ProductFlowerType {
+  productId    String
+  product      Product    @relation(fields: [productId], references: [id], onDelete: Cascade)
+  flowerTypeId String
+  flowerType   FlowerType @relation(fields: [flowerTypeId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@id([productId, flowerTypeId])
+  @@index([flowerTypeId])
+}
+
+/// Shop filter "colour".
+model Color {
+  id           String             @id @default(cuid())
+  /// Any CSS background value (a hex, or a gradient for "mixed").
+  swatch       String
+  sortOrder    Int                @default(0)
+  translations ColorTranslation[]
+  products     ProductColor[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model ColorTranslation {
+  id        String   @id @default(cuid())
+  colorId   String
+  color     Color    @relation(fields: [colorId], references: [id], onDelete: Cascade)
+  locale    Locale
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([colorId, locale])
+}
+
+model ProductColor {
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  colorId   String
+  color     Color    @relation(fields: [colorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([productId, colorId])
+  @@index([colorId])
+}
+
+// ─── Delivery and shop settings ─────────────────────────────────────────────
+
+/// A delivery window customers pick at checkout. Its label is built from the
+/// times ("09:00 – 12:00"), so it needs no translation.
+model TimeSlot {
+  id        String   @id @default(cuid())
+  /// Stable key used by the storefront ("morning").
+  key       String   @unique
+  /// "HH:mm", shop time zone.
+  startTime String   @db.Char(5)
+  endTime   String   @db.Char(5)
+  active    Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([active, sortOrder])
+}
+
+/// The shop's settings. Always exactly one row, id 1.
+model StoreSettings {
+  id                Int      @id @default(1)
+  shopName          String
+  currency          String   @db.Char(3)
+  /// One delivery fee for the whole city.
+  deliveryFee       Int
+  /// Orders of this amount or more are delivered free; null always charges the fee.
+  freeDeliveryAbove Int?
+  /// "HH:mm": orders placed before this can be delivered the same day.
+  sameDayCutoff     String   @db.Char(5)
+  maxDaysAhead      Int
+  leadTimeMinutes   Int
+  /// Weekdays without delivery: "Mo" … "Su".
+  closedDays        String[]
+  timezone          String   @default("Africa/Casablanca")
+  /// { fr, en }
+  city              Json
+  whatsappNumber    String
+  phone             String
+  email             String
+  streetAddress     String
+  postalCode        String
+  /// [{ days: ["Mo", …], opens: "09:00", closes: "20:00" }]
+  openingHours      Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// ─── Orders ─────────────────────────────────────────────────────────────────
+
+/// The person who places and pays for an order (not always the recipient).
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  /// Digits only, with an optional leading +; identifies a returning customer.
+  phone     String   @unique
+  email     String?
+  orders    Order[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+}
+
+model Order {
+  id                   String               @id @default(cuid())
+  /// Human-friendly reference, e.g. "WB-261114-7K3F".
+  number               String               @unique
+  customerId           String
+  customer             Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  status               OrderStatus          @default(PENDING)
+  paymentMethod        PaymentMethod        @default(PAY_ON_DELIVERY)
+  recipientName        String
+  recipientPhone       String
+  address              String
+  /// Delivery notes for the courier.
+  deliveryInstructions String?
+  /// Calendar day in the shop's time zone.
+  deliveryDate         DateTime             @db.Date
+  /// Copy of the chosen time slot, so editing slots never changes past orders.
+  timeSlotKey          String
+  timeSlotStart        String               @db.Char(5)
+  timeSlotEnd          String               @db.Char(5)
+  giftMessage          String?
+  /// Leave the sender's name off the card.
+  anonymous            Boolean              @default(false)
+  subtotal             Int
+  deliveryFee          Int
+  total                Int
+  currency             String               @db.Char(3)
+  /// Language the customer ordered in; used for messages to them.
+  locale               Locale
+  /// Internal notes from the shop.
+  notes                String?
+  items                OrderItem[]
+  statusHistory        OrderStatusHistory[]
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  @@index([status, createdAt])
+  @@index([deliveryDate])
+  @@index([customerId])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id           String           @id @default(cuid())
+  orderId      String
+  order        Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Null once the product is deleted; the snapshots below keep the order readable.
+  productId    String?
+  product      Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productName  String
+  variantSize  VariantSize
+  variantLabel String
+  /// Variant price, without add-ons.
+  unitPrice    Int
+  quantity     Int
+  /// (unitPrice + add-on prices) × quantity.
+  lineTotal    Int
+  addOns       OrderItemAddOn[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model OrderItemAddOn {
+  id          String    @id @default(cuid())
+  orderItemId String
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  addOnId     String?
+  addOn       AddOn?    @relation(fields: [addOnId], references: [id], onDelete: SetNull)
+  name        String
+  /// Price of one add-on at the time of the order.
+  price       Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([orderItemId])
+  @@index([addOnId])
+}
+
+/// Every status change, for the order timeline in the dashboard.
+model OrderStatusHistory {
+  id          String       @id @default(cuid())
+  orderId     String
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  /// Null for the first entry, when the order is created.
+  fromStatus  OrderStatus?
+  toStatus    OrderStatus
+  /// Null when the change was not made by a staff member (e.g. checkout).
+  changedById String?
+  changedBy   User?        @relation(fields: [changedById], references: [id], onDelete: SetNull)
+  note        String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([orderId, createdAt])
+  @@index([changedById])
+}

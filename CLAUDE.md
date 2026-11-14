@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route, security, errors, tests) with no database yet; auth and dashboard don't exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route with database check, security, errors, tests) with a PostgreSQL database (Docker) and Prisma schema seeded from the storefront mock data; the storefront still reads mock files. Auth and dashboard don't exist yet. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -18,6 +18,7 @@ Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other 
 | Validation | zod 4.6.7                                                                                   |
 | Fonts      | Cormorant Garamond + Manrope via `next/font/google` (OFL)                                   |
 | Tests      | Vitest 5.1.0, Playwright 1.64.1 (Chromium), @axe-core/playwright 4.14.0                     |
+| Database   | PostgreSQL 17 (Docker Compose), Prisma ORM 7.10.1 + @prisma/adapter-pg, bcryptjs 3.0.3      |
 | Tooling    | ESLint 9.39.5 (architecture rules), Prettier 3.9.10                                         |
 | Runtime    | Node >= 20.9 (developed on Node 24)                                                         |
 
@@ -27,6 +28,8 @@ Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other 
 package.json         Workspace root (workspaces: apps/*, packages/*); scripts run across workspaces
 tsconfig.base.json   Shared compiler options; each package extends it
 scripts/dev.mjs      Runs every workspace's `dev` script together (no extra dependency)
+docker-compose.yml   Local PostgreSQL 17 (named volume, healthcheck, port from root .env, bound to 127.0.0.1)
+.env.example         Root env for Docker Compose (POSTGRES_USER/PASSWORD/DB/PORT)
 .prettierrc          Prettier config for the whole repo
 docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
 packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order). Ships TS source; web lists it in transpilePackages
@@ -64,9 +67,13 @@ apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside 
   src/server.ts      Listens; graceful shutdown on SIGTERM/SIGINT
   src/routes/        Route definitions only (index.ts mounts each feature under /api)
   src/controllers/   Read request, call service, send response
-  src/services/      Business logic; the only layer that will touch the database
+  src/services/      Business logic; the only layer that imports prisma (database.service: checkDatabase, disconnectDatabase)
   src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger
-  src/lib/           logger (pino), HttpError
+  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter)
+  src/generated/     Prisma client output (git-ignored; `prisma generate` runs on npm install)
+  prisma.config.ts   Prisma 7 config: loads .env, schema path, migrations path, seed command, datasource URL
+  prisma/schema.prisma, prisma/migrations/  Database schema + SQL migrations
+  prisma/seed.ts     Idempotent seed: imports the storefront catalogue/settings (web "@/" alias via prisma/tsconfig.json) + OWNER account
   tests/             vitest + supertest
   .env.example
 ```
@@ -110,7 +117,13 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: No API production build yet (it runs TypeScript through tsx, and the shared package ships TS source); decide build/bundling in the deployment phase.
 - 2026-11-14: Root `npm run dev` uses `scripts/dev.mjs` (plain Node) instead of a dependency like concurrently.
 - 2026-11-14: `tsconfig.base.json` at the root; ESLint config stays per package (web keeps the Next.js config and boundary rules); one root Prettier config.
-- Planned: Express + TypeScript API in `apps/api`, PostgreSQL in Docker, Prisma ORM.
+- 2026-11-14: Prisma 7.10.1 (open-source ORM only): `prisma-client` generator with output `apps/api/src/generated/prisma` (git-ignored, generated on install); connection URL in `prisma.config.ts` (uses `process.env.DATABASE_URL ?? ''` so generate works without a database); PrismaPg adapter with a 5 s connection timeout. Prisma 7 no longer runs generate or seed after migrate, so the scripts chain them.
+- 2026-11-14: Schema: every customer-facing text in a *Translation table (one row per locale, unique per parent+locale), including variant labels and image alts, for one consistent pattern the dashboard can edit; slugs unique per locale. Money = Int minor units + Char(3) currency on every priced table. createdAt/updatedAt on all tables, join tables included.
+- 2026-11-14: Catalogue rows keep the storefront ids (`p-001`, `bouquets`…) as primary keys so the seed upserts and storefront URLs/carts stay stable; new rows get cuid. Flower types and colours have their own tables (they drive shop filters).
+- 2026-11-14: TimeSlot = key + startTime/endTime (HH:mm); label derived from the times, so no translation. StoreSettings is a single row (id 1); city and opening hours as Json.
+- 2026-11-14: Orders keep snapshots (product name, variant label, unit price, add-on name/price, time slot) and OrderItem/OrderItemAddOn product/add-on links become null if the product is deleted; Customer.phone unique (identifies returning customers); OrderStatusHistory.changedBy nullable.
+- 2026-11-14: Seed owner password is set only on creation (re-runs never reset it); link tables are replaced per product so removed links disappear.
+- 2026-11-14: `/api/health` returns `database: connected|unreachable`, and 503 `degraded` when the database is down; API unit tests mock the Prisma client (no Docker needed for `npm test`).
 - Planned: orders created server-side in one transaction; server recalculates prices, checks cutoff, stores price snapshots.
 - Planned: auth with email + password (bcrypt), JWT in httpOnly cookie, roles OWNER and STAFF.
 - Planned: dashboard in `apps/web` under `/admin`, FR and EN. Page order: orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users.
@@ -149,7 +162,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Monorepo (npm workspaces; storefront in apps/web)
 - ✅ Shared package (@wildbloom/shared: zod schemas + types)
 - ✅ Express foundation (apps/api)
-- ⏳ Database (PostgreSQL in Docker + Prisma)
+- ✅ Database (PostgreSQL in Docker + Prisma)
 - ⏳ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
 - ⏳ Public API + checkout (server-side prices, cutoff check, transactional orders, price snapshots)
 - ⏳ Connect storefront (`DATA_SOURCE=mock|api`)
@@ -165,12 +178,18 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 Run everything from the repository root.
 
 ```bash
-npm install
+cp .env.example .env
 cp apps/web/.env.example apps/web/.env.local
 cp apps/api/.env.example apps/api/.env
+npm run setup          # install + start Postgres + migrate + seed (Docker Desktop must be running)
 npm run dev            # web (http://localhost:3000, FR at /, EN at /en) + api (http://localhost:4000/api/health)
 npm run dev:web        # storefront only
 npm run dev:api        # API only
+npm run db:up          # start Postgres (waits until healthy); db:down stops it (data kept in the volume)
+npm run db:migrate     # prisma migrate dev + generate (creates a migration when the schema changed)
+npm run db:seed        # idempotent seed from the storefront mock data + owner account
+npm run db:reset       # drop, re-migrate, re-seed (asks for confirmation)
+npm run db:studio      # Prisma Studio (http://localhost:5555)
 npm run build && npm start
 npm run lint           # all workspaces
 npm run typecheck      # all workspaces
@@ -179,13 +198,15 @@ npm run test:e2e       # builds, then Playwright journeys + axe (run `npx playwr
 npm run test:visual    # needs a build and a local baseline (npm run test:visual:baseline)
 ```
 
-- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`; all documented in `apps/api/.env.example` and validated at startup.
-- Docker: none yet (planned with the database phase).
+- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`, `DATABASE_URL`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` (seed only); root `.env` → `POSTGRES_USER/PASSWORD/DB/PORT` for Docker Compose (keep it in step with `DATABASE_URL`); all documented in `apps/api/.env.example` and validated at startup.
+- Docker: `docker-compose.yml` at the root runs Postgres 17 only; `docker compose down -v` deletes the data volume.
 
 ## 9. Known issues / TODO
 
 - SCSS abstracts fix (relative `@use` paths, commit `fd07cec`): only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
 - API: `strictLimiter` is defined but not mounted yet (login/checkout routes come later); no production build step yet.
+- Database credentials live twice locally (root `.env` for Docker, `DATABASE_URL` in `apps/api/.env`); change both together.
+- The storefront still reads mock files; the database is not used by the site until the `DATA_SOURCE` phase. Seed SEO title/description columns are empty (the storefront builds them).
 - Dev server occasionally logs "Unexpected end of JSON input" while pages still load (seen before the monorepo too; cause unknown).
 - Full test suite not run since the delivery change and the SCSS fix; visual baselines still show the old zone design (recapture when testing).
 - Lighthouse mobile performance 72–88 (a11y/best practices/SEO 100); remaining cost is JS start-up, fonts and photos.
@@ -199,6 +220,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 3 (Express foundation) done. `apps/api` created with env validation, helmet, CORS, cookies, rate limits, JSON size limit, consistent error shape, `validate()` middleware, request logging, `GET /api/health` and 17 vitest + supertest tests. `npm run dev` starts web and API together.
+2026-11-14: Phase 4 (database) done. PostgreSQL 17 in Docker Compose, Prisma 7 schema (29 tables: users, catalogue + translations, links, time slots, store settings, customers, orders with snapshots and status history), first migration `init`, idempotent seed from the storefront data (20 products, 4 add-ons, 6 categories, 7 occasions, 3 time slots, settings, OWNER account with bcrypt hash), `db:*` and `setup` scripts, Prisma singleton used only by services, `/api/health` reports the database (200 connected / 503 unreachable, checked live). 19 API + 114 web unit tests pass.
 
-Next step: Phase 4 — open Docker Desktop first, then PostgreSQL 17 in Docker Compose, Prisma in `apps/api` (schema, migrations, seed from the storefront mock data, owner account), `db:*` and `setup` scripts, database check in `/api/health`.
+Next step: Phase 5 — Auth (email + password with bcrypt, JWT in httpOnly cookie, roles OWNER/STAFF, mount `strictLimiter` on login).
