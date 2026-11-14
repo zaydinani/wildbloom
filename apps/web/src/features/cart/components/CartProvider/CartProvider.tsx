@@ -18,7 +18,7 @@ import {
 } from '@/lib/cart';
 import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { getVariant, hasSizeChoice } from '@/lib/product';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import type { Money } from '@/config/types';
 import { cartStore } from '../../cartStore';
 
@@ -71,6 +71,7 @@ function toLine({ product, size, addOns, quantity }: AddToCartInput): CartLine {
 
 /** Cart state (persisted in localStorage) and the cart drawer's open state. */
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { currency } = useSiteConfig();
   const state = useSyncExternalStore(
     cartStore.subscribe,
     cartStore.getSnapshot,
@@ -132,7 +133,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     () => ({
       lines: state.lines,
       itemCount: cartItemCount(state.lines),
-      subtotal: cartSubtotal(state.lines, siteConfig.currency.code),
+      subtotal: cartSubtotal(state.lines, currency.code),
       addItem,
       updateQuantity,
       removeItem,
@@ -142,7 +143,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       openDrawer: () => setDrawerOpen(true),
       closeDrawer: () => setDrawerOpen(false),
     }),
-    [state, isDrawerOpen, addItem, updateQuantity, removeItem, replaceLines, clear],
+    [state, currency.code, isDrawerOpen, addItem, updateQuantity, removeItem, replaceLines, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

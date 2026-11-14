@@ -4,3 +4,4 @@ export * from './content';
 export * from './products';
 export * from './taxonomy';
 export type * from './types';
+export * from './settings';

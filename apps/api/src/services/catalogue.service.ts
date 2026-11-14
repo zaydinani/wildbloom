@@ -108,6 +108,7 @@ const productOrder: Record<ProductSort, Prisma.ProductOrderByWithRelationInput[]
   newest: [{ createdAt: 'desc' }, byOrder],
   'price-asc': [{ basePrice: 'asc' }, byOrder],
   'price-desc': [{ basePrice: 'desc' }, byOrder],
+  manual: [byOrder],
 };
 
 function productWhere(query: ProductListQuery): Prisma.ProductWhereInput {

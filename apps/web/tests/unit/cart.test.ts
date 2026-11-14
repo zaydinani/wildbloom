@@ -105,12 +105,12 @@ describe('getDeliveryFee', () => {
     expect(getDeliveryFee(mad(60000), freeFrom500).currency).toBe('MAD');
   });
 
-  it('uses the shop’s settings by default', () => {
+  it('applies the shop’s own settings', () => {
     const { fee, freeAbove } = siteConfig.delivery;
-    expect(getDeliveryFee(money(0, fee.currency))).toEqual(
+    expect(getDeliveryFee(money(0, fee.currency), siteConfig.delivery)).toEqual(
       fee.amount === 0 ? money(0, fee.currency) : fee,
     );
-    if (freeAbove) expect(getDeliveryFee(freeAbove).amount).toBe(0);
+    if (freeAbove) expect(getDeliveryFee(freeAbove, siteConfig.delivery).amount).toBe(0);
   });
 });
 

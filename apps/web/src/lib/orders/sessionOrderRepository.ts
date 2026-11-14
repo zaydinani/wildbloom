@@ -25,12 +25,16 @@ export const sessionOrderRepository: OrderRepository = {
       createdAt: now.toISOString(),
       paymentStatus,
     };
+    this.remember(order);
+    return order;
+  },
+
+  remember(order: Order): void {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(order));
     } catch {
       // Storage blocked: the confirmation page will show its fallback.
     }
-    return order;
   },
 
   getLastOrder(): Order | null {

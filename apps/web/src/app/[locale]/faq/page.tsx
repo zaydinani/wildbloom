@@ -4,7 +4,7 @@ import { PageHeader, Section } from '@/components/layout';
 import { CtaBanner } from '@/components/sections';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion, buttonStyles, Icon } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { getFaq } from '@/features/faq/getFaq';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
@@ -18,6 +18,7 @@ type FaqPageProps = {
 };
 
 export async function generateMetadata({ params }: FaqPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'faq' });
   const city = siteConfig.location.city[locale];
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: FaqPageProps): Promise<Metada
 }
 
 export default async function FaqPage({ params }: FaqPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('faq');
@@ -67,7 +69,10 @@ export default async function FaqPage({ params }: FaqPageProps) {
         actions={
           <>
             <a
-              href={whatsappUrl(tWhatsapp('defaultMessage', { name: siteConfig.name }))}
+              href={whatsappUrl({
+                phone: siteConfig.contact.whatsapp,
+                message: tWhatsapp('defaultMessage', { name: siteConfig.name }),
+              })}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonStyles({ size: 'lg' })}

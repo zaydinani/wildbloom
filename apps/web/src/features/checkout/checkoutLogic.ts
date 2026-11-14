@@ -1,4 +1,4 @@
-import { siteConfig } from '@/config/site.config';
+import type { SiteConfig } from '@/config/types';
 import type { Locale } from '@/i18n/locales';
 import { cartSubtotal, getDeliveryFee, orderTotal, type CartLine } from '@/lib/cart';
 import { getDeliveryDays, getSlotsFor, type ShopClock } from '@/lib/delivery/schedule';
@@ -20,18 +20,18 @@ import {
 export const CHECKOUT_STEPS = ['customer', 'delivery', 'review'] as const;
 
 /** First bookable slot of a date, or '' when none. */
-function firstSlot(date: string, clock: ShopClock): string {
-  return getSlotsFor(date, clock, siteConfig.delivery).find((slot) => slot.available)?.id ?? '';
+function firstSlot(date: string, clock: ShopClock, config: SiteConfig): string {
+  return getSlotsFor(date, clock, config.delivery).find((slot) => slot.available)?.id ?? '';
 }
 
 /** The soonest bookable day and slot are preselected. */
-export function initialForm(clock: ShopClock): CheckoutForm {
-  const date = getDeliveryDays(clock, siteConfig.delivery).find((day) => day.available)?.date ?? '';
+export function initialForm(clock: ShopClock, config: SiteConfig): CheckoutForm {
+  const date = getDeliveryDays(clock, config.delivery).find((day) => day.available)?.date ?? '';
   return {
     customer: { fullName: '', phone: '', email: '' },
     delivery: {
       date,
-      slotId: date ? firstSlot(date, clock) : '',
+      slotId: date ? firstSlot(date, clock, config) : '',
       sendToSelf: false,
       recipientName: '',
       recipientPhone: '',
@@ -45,11 +45,16 @@ export function initialForm(clock: ShopClock): CheckoutForm {
 }
 
 /** The slot to select after changing day: the same one if still bookable, else the first. */
-export function slotForDate(date: string, currentSlotId: string, clock: ShopClock): string {
-  const stillBookable = getSlotsFor(date, clock, siteConfig.delivery).some(
+export function slotForDate(
+  date: string,
+  currentSlotId: string,
+  clock: ShopClock,
+  config: SiteConfig,
+): string {
+  const stillBookable = getSlotsFor(date, clock, config.delivery).some(
     (slot) => slot.id === currentSlotId && slot.available,
   );
-  return stillBookable ? currentSlotId : firstSlot(date, clock);
+  return stillBookable ? currentSlotId : firstSlot(date, clock, config);
 }
 
 /** Recipient values actually used (copied from the customer when sending to self). */
@@ -63,12 +68,17 @@ function deliveryInput(form: CheckoutForm) {
 }
 
 /** Field errors of one step (empty when valid). */
-export function validateStep(form: CheckoutForm, step: number, clock: ShopClock): FieldErrors {
+export function validateStep(
+  form: CheckoutForm,
+  step: number,
+  clock: ShopClock,
+  config: SiteConfig,
+): FieldErrors {
   const result =
     step === 0
       ? customerSchema.safeParse(form.customer)
       : step === 1
-        ? deliverySchema(clock).safeParse(deliveryInput(form))
+        ? deliverySchema(clock, config).safeParse(deliveryInput(form))
         : reviewSchema.safeParse({ acceptTerms: form.acceptTerms });
   if (result.success) return {};
   const errors = toFieldErrors(result.error);
@@ -87,12 +97,13 @@ export function buildOrderDraft(
   lines: CartLine[],
   clock: ShopClock,
   locale: Locale,
+  config: SiteConfig,
 ): OrderDraft {
   const customer = customerSchema.parse(form.customer);
-  const delivery = deliverySchema(clock).parse(deliveryInput(form));
-  const slot = siteConfig.delivery.timeSlots.find((candidate) => candidate.id === delivery.slotId)!;
-  const subtotal = cartSubtotal(lines, siteConfig.currency.code);
-  const fee = getDeliveryFee(subtotal);
+  const delivery = deliverySchema(clock, config).parse(deliveryInput(form));
+  const slot = config.delivery.timeSlots.find((candidate) => candidate.id === delivery.slotId)!;
+  const subtotal = cartSubtotal(lines, config.currency.code);
+  const fee = getDeliveryFee(subtotal, config.delivery);
 
   return {
     locale,

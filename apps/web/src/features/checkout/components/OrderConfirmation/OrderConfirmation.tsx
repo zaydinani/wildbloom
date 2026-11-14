@@ -11,6 +11,7 @@ import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { useHydrated } from '@/lib/hooks/useHydrated';
 import { orderRepository } from '@/lib/orders';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { useOrderMessage } from '../../useOrderMessage';
 import styles from './OrderConfirmation.module.scss';
@@ -33,6 +34,7 @@ export function OrderConfirmation() {
 }
 
 function ConfirmationContent() {
+  const { contact } = useSiteConfig();
   const locale = useLocale();
   const t = useTranslations('confirmation');
   const tCart = useTranslations('cart');
@@ -77,7 +79,7 @@ function ConfirmationContent() {
           <p className={styles.orderConfirmationWhatsappText}>{t('whatsappText')}</p>
         </div>
         <a
-          href={whatsappUrl(orderMessage(order))}
+          href={whatsappUrl({ phone: contact.whatsapp, message: orderMessage(order) })}
           target="_blank"
           rel="noopener noreferrer"
           className={styles.orderConfirmationWhatsappButton}

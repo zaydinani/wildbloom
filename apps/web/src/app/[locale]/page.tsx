@@ -6,7 +6,7 @@ import { Section } from '@/components/layout';
 import { CardRail, CollectionGrid, CtaBanner, FeatureList, Hero } from '@/components/sections';
 import { buttonStyles, Icon } from '@/components/ui';
 import { shopConfig } from '@/config/shop.config';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { ShopProductGrid } from '@/features/products/components/ShopProductGrid';
 import { DeliveryHighlights } from '@/features/delivery/components/DeliveryHighlights';
 import type { Locale } from '@/i18n/locales';
@@ -20,6 +20,7 @@ type HomePageProps = {
 };
 
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'meta' });
   const city = siteConfig.location.city[locale];
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
 }
 
 export default async function HomePage({ params }: HomePageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home');
@@ -173,7 +175,10 @@ export default async function HomePage({ params }: HomePageProps) {
         description={t('cta.description')}
         actions={
           <a
-            href={whatsappUrl(tWhatsapp('defaultMessage', { name: siteConfig.name }))}
+            href={whatsappUrl({
+              phone: siteConfig.contact.whatsapp,
+              message: tWhatsapp('defaultMessage', { name: siteConfig.name }),
+            })}
             target="_blank"
             rel="noopener noreferrer"
             className={buttonStyles({ size: 'lg' })}

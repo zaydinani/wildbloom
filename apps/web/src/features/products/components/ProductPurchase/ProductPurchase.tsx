@@ -8,6 +8,7 @@ import type { AddOn, Product, VariantSize } from '@/lib/data/types';
 import { formatMoney } from '@/lib/format/money';
 import { addMoney, multiplyMoney } from '@/lib/money';
 import { getDefaultVariant, getVariant, hasSizeChoice } from '@/lib/product';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { whatsappUrl } from '@/lib/whatsapp';
 import { useAddToCart } from '@/features/cart/useAddToCart';
 import { WishlistToggle } from '@/features/wishlist/components/WishlistToggle';
@@ -21,6 +22,7 @@ export type ProductPurchaseProps = {
 
 /** Size, add-ons and quantity pickers with a live total, add-to-cart and order-by-WhatsApp. */
 export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
+  const { contact } = useSiteConfig();
   const locale = useLocale();
   const t = useTranslations('product');
   const [size, setSize] = useState<VariantSize>(getDefaultVariant(product).id);
@@ -86,7 +88,7 @@ export function ProductPurchase({ product, addOns }: ProductPurchaseProps) {
       </p>
 
       <a
-        href={whatsappUrl(whatsappMessage)}
+        href={whatsappUrl({ phone: contact.whatsapp, message: whatsappMessage })}
         target="_blank"
         rel="noopener noreferrer"
         className={styles.productPurchaseWhatsapp}

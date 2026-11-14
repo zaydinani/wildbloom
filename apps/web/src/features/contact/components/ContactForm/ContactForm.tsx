@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, Input, Select, Textarea } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { whatsappUrl } from '@/lib/whatsapp';
 import {
   contactSchema,
@@ -19,6 +19,7 @@ import styles from './ContactForm.module.scss';
  * message pre-filled. To send emails instead, post `values` to an API route.
  */
 export function ContactForm() {
+  const siteConfig = useSiteConfig();
   const t = useTranslations('contact.form');
   const [values, setValues] = useState<ContactValues>({
     topic: 'order',
@@ -55,7 +56,11 @@ export function ContactForm() {
       phone: phone || '—',
       message,
     });
-    window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
+    window.open(
+      whatsappUrl({ phone: siteConfig.contact.whatsapp, message: text }),
+      '_blank',
+      'noopener,noreferrer',
+    );
     setSent(true);
   };
 

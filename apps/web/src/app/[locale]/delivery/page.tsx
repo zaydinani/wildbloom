@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader, Section } from '@/components/layout';
 import { CtaBanner, FeatureList } from '@/components/sections';
 import { buttonStyles } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { DeliverySlotList } from '@/features/delivery/components/DeliverySlotList';
 import { DeliveryHighlights } from '@/features/delivery/components/DeliveryHighlights';
 import type { Locale } from '@/i18n/locales';
@@ -17,6 +17,7 @@ type DeliveryPageProps = {
 };
 
 export async function generateMetadata({ params }: DeliveryPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'deliveryPage' });
   const city = siteConfig.location.city[locale];
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: DeliveryPageProps): Promise<M
 }
 
 export default async function DeliveryPage({ params }: DeliveryPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('deliveryPage');

@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { OrderLineList } from '@/components/commerce';
 import { Alert, buttonStyles, Icon, Stepper } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { CartSummary } from '@/features/cart/components/CartSummary';
 import { Link } from '@/i18n/navigation';
 import { getDeliveryFee, orderTotal } from '@/lib/cart';
@@ -18,6 +18,7 @@ import styles from './CheckoutView.module.scss';
 
 /** Three-step cash-on-delivery checkout: customer → delivery → review. */
 export function CheckoutView() {
+  const siteConfig = useSiteConfig();
   const locale = useLocale();
   const t = useTranslations('checkout');
   const {
@@ -54,7 +55,7 @@ export function CheckoutView() {
     );
   }
 
-  const total = orderTotal(subtotal, getDeliveryFee(subtotal));
+  const total = orderTotal(subtotal, getDeliveryFee(subtotal, siteConfig.delivery));
 
   return (
     <div className={styles.checkoutView}>
@@ -75,7 +76,7 @@ export function CheckoutView() {
         )}
         {placeError && (
           <Alert variant="danger" title={t('placeErrorTitle')}>
-            {t('placeErrorText')}
+            {placeError === 'UNAVAILABLE' ? t('placeErrorText') : t(`orderErrors.${placeError}`)}
           </Alert>
         )}
 

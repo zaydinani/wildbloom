@@ -1,0 +1,36 @@
+import { z } from 'zod';
+
+/*
+ * Where the shop's data comes from. Server-side only: these variables are not
+ * sent to the browser (client code gets the mode through useSiteConfig()).
+ *
+ *   DATA_SOURCE=mock  the files in src/data (default: the demo runs with no backend)
+ *   DATA_SOURCE=api   the Wildbloom API (apps/api), at API_URL
+ */
+
+export type DataSource = 'mock' | 'api';
+
+const env = z
+  .object({
+    DATA_SOURCE: z.enum(['mock', 'api']).default('mock'),
+    // Server-to-server address of the API; defaults to the public one.
+    API_URL: z.url().optional(),
+    NEXT_PUBLIC_API_URL: z.url().optional(),
+  })
+  .refine((value) => value.DATA_SOURCE === 'mock' || value.API_URL || value.NEXT_PUBLIC_API_URL, {
+    message: 'DATA_SOURCE=api needs NEXT_PUBLIC_API_URL (or API_URL) in apps/web/.env.local.',
+    path: ['NEXT_PUBLIC_API_URL'],
+  })
+  .parse({
+    DATA_SOURCE: process.env.DATA_SOURCE || undefined,
+    API_URL: process.env.API_URL || undefined,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || undefined,
+  });
+
+export const dataSource: DataSource = env.DATA_SOURCE;
+
+/** Base URL the Next.js server uses to call the API, without a trailing slash. */
+export const serverApiUrl = (env.API_URL ?? env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
+
+/** Base URL the browser uses to call the API (checkout), without a trailing slash. */
+export const publicApiUrl = (env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');

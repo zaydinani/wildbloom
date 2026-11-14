@@ -86,8 +86,11 @@ export interface Product {
   createdAt: string;
 }
 
-/** The shop's sort options. "featured" puts featured products first, then newest. */
-export const productSorts = ['featured', 'newest', 'price-asc', 'price-desc'] as const;
+/**
+ * Sort options. "featured" puts featured products first, then newest; "manual" is
+ * the shop's own order (sortOrder), used by the home page selection.
+ */
+export const productSorts = ['featured', 'newest', 'price-asc', 'price-desc', 'manual'] as const;
 export type ProductSort = (typeof productSorts)[number];
 
 export interface ProductList {

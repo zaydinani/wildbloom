@@ -3,10 +3,11 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { CartDrawer } from '@/components/commerce';
 import { buttonStyles, Icon } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
 import { deliveryPriceValues } from '@/features/delivery/deliveryPrice';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
+import { useCartReconciliation } from '../../useCartReconciliation';
 import { useCart } from '../CartProvider';
 import styles from './CartDrawerContainer.module.scss';
 
@@ -15,8 +16,10 @@ export function CartDrawerContainer() {
   const locale = useLocale() as Locale;
   const t = useTranslations('cart');
   const tDelivery = useTranslations('delivery');
+  const { delivery } = useSiteConfig();
   const { lines, itemCount, subtotal, updateQuantity, removeItem, isDrawerOpen, closeDrawer } =
     useCart();
+  useCartReconciliation(isDrawerOpen);
 
   return (
     <CartDrawer
@@ -28,8 +31,8 @@ export function CartDrawerContainer() {
       onQuantityChange={updateQuantity}
       onRemove={removeItem}
       note={t('deliveryNote', {
-        city: siteConfig.delivery.city[locale],
-        price: tDelivery('price', deliveryPriceValues(locale)),
+        city: delivery.city[locale],
+        price: tDelivery('price', deliveryPriceValues(locale, delivery)),
       })}
       actions={
         <>

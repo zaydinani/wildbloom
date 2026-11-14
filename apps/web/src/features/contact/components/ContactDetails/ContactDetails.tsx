@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Icon, type IconName } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import type { Locale } from '@/i18n/locales';
+import { getSiteConfig } from '@/lib/data';
 import { formatOpeningHours } from '@/lib/format/hours';
 import { directionsUrl } from '@/lib/maps';
 import clsx from 'clsx';
@@ -27,9 +28,10 @@ export type ContactDetailsProps = {
 };
 
 /** Shop address, phone, WhatsApp, email and opening hours — all from site.config. */
-export function ContactDetails({ className }: ContactDetailsProps) {
-  const locale = useLocale();
-  const t = useTranslations('contact.details');
+export async function ContactDetails({ className }: ContactDetailsProps) {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations('contact.details');
+  const siteConfig = await getSiteConfig();
   const { contact, location } = siteConfig;
   const hours = formatOpeningHours(siteConfig.hours, locale);
 
@@ -51,7 +53,11 @@ export function ContactDetails({ className }: ContactDetailsProps) {
         </a>
       </Row>
       <Row icon="whatsapp" title="WhatsApp">
-        <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
+        <a
+          href={whatsappUrl({ phone: contact.whatsapp })}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {t('whatsapp')}
         </a>
       </Row>

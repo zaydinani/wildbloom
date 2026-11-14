@@ -10,11 +10,14 @@ export type {
 } from '@wildbloom/shared';
 
 /**
- * Where orders go. The template ships a browser-only implementation; replace it
- * with one that POSTs to your API or writes to MongoDB, keeping this signature.
+ * Where orders go in mock mode (DATA_SOURCE=mock): kept in this browser only.
+ * In API mode the order is placed with submitOrder() and then remembered here
+ * for the confirmation page.
  */
 export interface OrderRepository {
   create(draft: OrderDraft, paymentStatus: PaymentStatus): Promise<Order>;
+  /** Keeps an order placed elsewhere (the API) for the confirmation page. */
+  remember(order: Order): void;
   /** The order just placed in this browser session (for the confirmation page). */
   getLastOrder(): Order | null;
 }

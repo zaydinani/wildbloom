@@ -1,6 +1,7 @@
-import { useLocale } from 'next-intl';
+import { getLocale } from 'next-intl/server';
 import { Icon } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import type { Locale } from '@/i18n/locales';
+import { getSiteConfig } from '@/lib/data';
 import { formatTimeOfDay } from '@/lib/format/time';
 import clsx from 'clsx';
 import styles from './DeliverySlotList.module.scss';
@@ -9,9 +10,10 @@ export type DeliverySlotListProps = {
   className?: string;
 };
 
-/** Delivery time slots from site.config, as chips. */
-export function DeliverySlotList({ className }: DeliverySlotListProps) {
-  const locale = useLocale();
+/** Delivery time slots from the shop's settings, as chips. */
+export async function DeliverySlotList({ className }: DeliverySlotListProps) {
+  const locale = (await getLocale()) as Locale;
+  const siteConfig = await getSiteConfig();
 
   return (
     <ul className={clsx(styles.deliverySlotList, className)}>

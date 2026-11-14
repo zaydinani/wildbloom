@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Icon } from '@/components/ui';
 import type { Money } from '@/config/types';
 import { amountToFreeDelivery, getDeliveryFee, orderTotal } from '@/lib/cart';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { formatMoney } from '@/lib/format/money';
 import clsx from 'clsx';
 import styles from './CartSummary.module.scss';
@@ -23,8 +24,9 @@ export type CartSummaryProps = {
 export function CartSummary({ subtotal, actions, title, children, className }: CartSummaryProps) {
   const locale = useLocale();
   const t = useTranslations('cart');
-  const fee = getDeliveryFee(subtotal);
-  const toFree = amountToFreeDelivery(subtotal);
+  const { delivery } = useSiteConfig();
+  const fee = getDeliveryFee(subtotal, delivery);
+  const toFree = amountToFreeDelivery(subtotal, delivery);
   const titleId = useId();
 
   return (

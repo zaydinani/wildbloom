@@ -25,7 +25,7 @@ import {
   type ButtonVariant,
   type IconName,
 } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { Link } from '@/i18n/navigation';
 import type { AddOn, Product } from '@/lib/data/types';
 import { formatTimeOfDay } from '@/lib/format/time';
@@ -68,6 +68,7 @@ export type StyleguideProps = {
 
 /** Renders every ui/ and commerce/ component with its variants and states. */
 export function Styleguide({ products, addOns }: StyleguideProps) {
+  const siteConfig = useSiteConfig();
   const t = useTranslations('styleguide');
   const tc = useTranslations('common');
   const locale = useLocale();

@@ -3,7 +3,7 @@
 import { useId } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Icon, RadioGroup } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { intlLocale } from '@/i18n/locales';
 import { formatTimeOfDay } from '@/lib/format/time';
 import clsx from 'clsx';
@@ -37,6 +37,7 @@ export function DeliverySchedulePicker({
   dateError,
   slotError,
 }: DeliverySchedulePickerProps) {
+  const siteConfig = useSiteConfig();
   const locale = useLocale();
   const t = useTranslations('checkout.schedule');
   const groupName = useId();

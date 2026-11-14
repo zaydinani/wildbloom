@@ -47,7 +47,7 @@ const schema = z.object({
   ),
   stock: single.transform((value) => value === '1'),
   sort: single.transform((value): ProductSort =>
-    sortOptions.includes(value as ProductSort) ? (value as ProductSort) : 'featured',
+    (sortOptions as readonly string[]).includes(value ?? '') ? (value as ProductSort) : 'featured',
   ),
   page: single.transform((value) => Math.max(1, Number.parseInt(value ?? '1', 10) || 1)),
 });
