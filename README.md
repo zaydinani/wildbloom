@@ -59,7 +59,8 @@ Open http://localhost:3000. French is at `/`, English at `/en`.
 The repository is an npm workspaces monorepo. The storefront lives in `apps/web`; root scripts (`npm run dev`, `build`, `lint`, `typecheck`, `test`) run across every workspace.
 
 ```
-packages/shared/   Zod schemas and types shared with the future API (@wildbloom/shared)
+packages/shared/   Zod schemas and types shared by the storefront and the API (@wildbloom/shared)
+apps/api/          Express API (@wildbloom/api), in progress: see CLAUDE.md
 apps/web/          The Next.js storefront (everything below is inside it)
 src/
   app/            Routes only. Pages are thin: they fetch data and compose components.

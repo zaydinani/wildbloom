@@ -1,0 +1,124 @@
+import express from 'express';
+import request from 'supertest';
+import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
+import { createApp } from '../src/app';
+import { env, loadEnv } from '../src/config/env';
+import { HttpError } from '../src/lib/httpError';
+import { errorHandler } from '../src/middleware/errorHandler';
+import { validate, validated } from '../src/middleware/validate';
+
+const app = createApp(env);
+
+/** A small app with routes that fail on purpose, behind the real error handler. */
+function appWith(register: (router: express.Router) => void) {
+  const testApp = express();
+  testApp.use(express.json());
+  const router = express.Router();
+  register(router);
+  testApp.use(router);
+  testApp.use(errorHandler);
+  return testApp;
+}
+
+describe('error responses from the API', () => {
+  it('answers unknown routes with 404 in the error shape', async () => {
+    const response = await request(app).get('/api/does-not-exist');
+    expect(response.status).toBe(404);
+    expect(response.body).toEqual({
+      error: { code: 'NOT_FOUND', message: 'No route for GET /api/does-not-exist.' },
+    });
+  });
+
+  it('rejects malformed JSON with 400', async () => {
+    const response = await request(app)
+      .post('/api/health')
+      .set('Content-Type', 'application/json')
+      .send('{"broken":');
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('INVALID_JSON');
+  });
+
+  it('rejects bodies over the size limit with 413', async () => {
+    const response = await request(app)
+      .post('/api/health')
+      .send({ text: 'x'.repeat(150 * 1024) });
+    expect(response.status).toBe(413);
+    expect(response.body.error.code).toBe('PAYLOAD_TOO_LARGE');
+  });
+});
+
+describe('errorHandler', () => {
+  const schema = { body: z.object({ name: z.string().min(2, 'tooShort'), age: z.number() }) };
+  const testApp = appWith((router) => {
+    router.post('/people', validate(schema), (_request, response) => {
+      response.json(validated<typeof schema>(response).body);
+    });
+    router.get('/teapot', () => {
+      throw new HttpError(418, 'TEAPOT', 'I am a teapot.', { brew: 'tea' });
+    });
+    router.get('/async', async () => {
+      throw new HttpError(409, 'CONFLICT', 'Already exists.');
+    });
+    router.get('/boom', () => {
+      throw new Error('Database exploded');
+    });
+  });
+
+  it('turns zod errors into 400 with field details', async () => {
+    const response = await request(testApp).post('/people').send({ name: 'A' });
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+    expect(response.body.error.details.name).toEqual(['tooShort']);
+    expect(response.body.error.details.age).toHaveLength(1);
+  });
+
+  it('passes valid, parsed input on to the handler', async () => {
+    const response = await request(testApp).post('/people').send({ name: 'Salma', age: 30 });
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({ name: 'Salma', age: 30 });
+  });
+
+  it('uses the status, code, message and details of an HttpError', async () => {
+    const response = await request(testApp).get('/teapot');
+    expect(response.status).toBe(418);
+    expect(response.body).toEqual({
+      error: { code: 'TEAPOT', message: 'I am a teapot.', details: { brew: 'tea' } },
+    });
+  });
+
+  it('catches errors thrown by async handlers', async () => {
+    const response = await request(testApp).get('/async');
+    expect(response.status).toBe(409);
+    expect(response.body.error.code).toBe('CONFLICT');
+  });
+
+  it('answers unexpected errors with 500', async () => {
+    const response = await request(testApp).get('/boom');
+    expect(response.status).toBe(500);
+    expect(response.body.error.code).toBe('INTERNAL_ERROR');
+  });
+});
+
+describe('environment', () => {
+  it('fills in defaults', () => {
+    expect(loadEnv({})).toMatchObject({ NODE_ENV: 'development', API_PORT: 4000, TRUST_PROXY: 0 });
+  });
+
+  it('ignores PORT locally, where it belongs to the storefront', () => {
+    expect(loadEnv({ PORT: '3000' }).API_PORT).toBe(4000);
+  });
+
+  it('uses the host’s PORT in production unless API_PORT is set', () => {
+    expect(loadEnv({ NODE_ENV: 'production', PORT: '10000' }).API_PORT).toBe(10000);
+    expect(loadEnv({ NODE_ENV: 'production', PORT: '10000', API_PORT: '4000' }).API_PORT).toBe(
+      4000,
+    );
+  });
+
+  it('refuses to start with an invalid value, naming it', () => {
+    expect(() => loadEnv({ API_PORT: 'eighty', WEB_ORIGIN: 'not a url' })).toThrow(
+      /PORT[\s\S]*WEB_ORIGIN/,
+    );
+  });
+});

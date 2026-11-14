@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend phases have started: no API, database, auth or dashboard exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route, security, errors, tests) with no database yet; auth and dashboard don't exist yet. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -58,7 +58,17 @@ src/
 tests/unit/            Vitest: money, cart, schedule, checkout, data
 tests/e2e/             Playwright: purchase journeys + axe accessibility
 tests/visual/          Playwright screenshot comparison (baselines local, not committed)
-(planned) apps/api/   Express API — Phase 3
+apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside it:
+  src/config/env.ts  Env vars validated with zod at startup (fails fast)
+  src/app.ts         createApp(env): helmet, CORS (WEB_ORIGIN, credentials), 100kb JSON, cookies, rate limit, /api routes, 404, error handler
+  src/server.ts      Listens; graceful shutdown on SIGTERM/SIGINT
+  src/routes/        Route definitions only (index.ts mounts each feature under /api)
+  src/controllers/   Read request, call service, send response
+  src/services/      Business logic; the only layer that will touch the database
+  src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger
+  src/lib/           logger (pino), HttpError
+  tests/             vitest + supertest
+  .env.example
 ```
 
 ## 4. Decisions log
@@ -92,6 +102,12 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: `@wildbloom/shared` holds the contracts both apps need: locales/Localized, Money (any ISO currency; the storefront narrows it to its own with `shopMoneySchema`), catalog types + schemas, CartLine + schema, delivery settings/time slots, checkout schemas (`customerSchema`, `deliveryDetailsSchema(localPhonePattern)`, `orderInputSchema` with no prices), order types. Web modules (`config/types`, `lib/data/types`, `lib/cart/types`, `lib/orders/types`, `i18n/locales`) re-export them so components keep their imports.
 - 2026-11-14: Shared package ships TypeScript source (no build step); Next compiles it via `transpilePackages`.
 - 2026-11-14: ESLint for non-Next packages reuses `eslint-config-next/typescript` (typescript-eslint's recommended rules) rather than adding typescript-eslint as a dependency.
+- 2026-11-14: API on Express 5.3 (async errors reach the error handler without wrappers), helmet 8, cors, cookie-parser, express-rate-limit 8, pino 10, dotenv 18, zod 4; dev with `tsx watch`, tests with vitest + supertest. @types/express, @types/cors, @types/cookie-parser, @types/supertest added (approved).
+- 2026-11-14: API error shape `{ error: { code, message, details? } }`; zod errors → 400 `VALIDATION_ERROR` with `details` = field path → messages; body parse → 400 `INVALID_JSON`, too large → 413 `PAYLOAD_TOO_LARGE`, unknown route → 404 `NOT_FOUND`, otherwise 500 `INTERNAL_ERROR` (message hidden in production).
+- 2026-11-14: Layers: routes → controllers → services; validated input is read with `validated<typeof schemas>(response)` because Express 5 makes `request.query` read-only.
+- 2026-11-14: The API port comes from `API_PORT` (default 4000); `PORT` is honoured only in production, because locally it belongs to the storefront when both run from one terminal.
+- 2026-11-14: Rate limits: general 300 requests / 15 min on `/api`; `strictLimiter` 10 / 15 min ready for login and checkout. `TRUST_PROXY` env for hosting behind a proxy.
+- 2026-11-14: No API production build yet (it runs TypeScript through tsx, and the shared package ships TS source); decide build/bundling in the deployment phase.
 - 2026-11-14: Root `npm run dev` uses `scripts/dev.mjs` (plain Node) instead of a dependency like concurrently.
 - 2026-11-14: `tsconfig.base.json` at the root; ESLint config stays per package (web keeps the Next.js config and boundary rules); one root Prettier config.
 - Planned: Express + TypeScript API in `apps/api`, PostgreSQL in Docker, Prisma ORM.
@@ -132,7 +148,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ City-wide delivery model — v1.1.0
 - ✅ Monorepo (npm workspaces; storefront in apps/web)
 - ✅ Shared package (@wildbloom/shared: zod schemas + types)
-- ⏳ Express foundation (apps/api)
+- ✅ Express foundation (apps/api)
 - ⏳ Database (PostgreSQL in Docker + Prisma)
 - ⏳ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
 - ⏳ Public API + checkout (server-side prices, cutoff check, transactional orders, price snapshots)
@@ -151,23 +167,26 @@ Run everything from the repository root.
 ```bash
 npm install
 cp apps/web/.env.example apps/web/.env.local
-npm run dev            # every workspace with a dev script (web: http://localhost:3000, FR at /, EN at /en)
+cp apps/api/.env.example apps/api/.env
+npm run dev            # web (http://localhost:3000, FR at /, EN at /en) + api (http://localhost:4000/api/health)
 npm run dev:web        # storefront only
-npm run dev:api        # API only (once apps/api exists)
+npm run dev:api        # API only
 npm run build && npm start
 npm run lint           # all workspaces
 npm run typecheck      # all workspaces
-npm test               # unit tests in all workspaces (Vitest)
+npm test               # unit tests in all workspaces (Vitest; API uses supertest)
 npm run test:e2e       # builds, then Playwright journeys + axe (run `npx playwright install chromium` once)
 npm run test:visual    # needs a build and a local baseline (npm run test:visual:baseline)
 ```
 
-- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production).
+- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`; all documented in `apps/api/.env.example` and validated at startup.
 - Docker: none yet (planned with the database phase).
 
 ## 9. Known issues / TODO
 
 - SCSS abstracts fix (relative `@use` paths, commit `fd07cec`): only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
+- API: `strictLimiter` is defined but not mounted yet (login/checkout routes come later); no production build step yet.
+- Dev server occasionally logs "Unexpected end of JSON input" while pages still load (seen before the monorepo too; cause unknown).
 - Full test suite not run since the delivery change and the SCSS fix; visual baselines still show the old zone design (recapture when testing).
 - Lighthouse mobile performance 72–88 (a11y/best practices/SEO 100); remaining cost is JS start-up, fonts and photos.
 - Replace the 31 Unsplash demo photos before selling (licence restricts resale). Add a licence file for buyers. Social icons are trademarks.
@@ -180,6 +199,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 2 (shared package) done. `packages/shared` created as `@wildbloom/shared`; the storefront now takes its locale, money, catalog, cart, delivery and order types and schemas from it, with no visual or behaviour change. `orderInputSchema` is defined for the API but not used by the storefront yet.
+2026-11-14: Phase 3 (Express foundation) done. `apps/api` created with env validation, helmet, CORS, cookies, rate limits, JSON size limit, consistent error shape, `validate()` middleware, request logging, `GET /api/health` and 17 vitest + supertest tests. `npm run dev` starts web and API together.
 
-Next step: Phase 3 — Express foundation in `apps/api` (config with zod, routes/controllers/services/middleware, helmet, CORS, cookies, rate limits, error shape, `GET /api/health`, vitest + supertest).
+Next step: Phase 4 — open Docker Desktop first, then PostgreSQL 17 in Docker Compose, Prisma in `apps/api` (schema, migrations, seed from the storefront mock data, owner account), `db:*` and `setup` scripts, database check in `/api/health`.
