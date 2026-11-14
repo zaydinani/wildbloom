@@ -16,7 +16,8 @@ import {
   getRelatedProducts,
 } from '@/lib/data';
 import { products } from '@/lib/data/catalogue';
-import { localizedSchema, moneySchema, productSchema } from '@/lib/data/schemas';
+import { shopMoneySchema } from '@/lib/data/schemas';
+import { localizedSchema, moneySchema, productSchema } from '@wildbloom/shared';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { getDefaultVariant, getProductBadges, hasSizeChoice } from '@/lib/product';
 import { whatsappUrl } from '@/lib/whatsapp';
@@ -61,7 +62,8 @@ describe('data schemas', () => {
     expect(moneySchema.safeParse(minorUnits(100)).success).toBe(true);
     expect(moneySchema.safeParse(minorUnits(10.5)).success).toBe(false);
     expect(moneySchema.safeParse(minorUnits(-1)).success).toBe(false);
-    expect(moneySchema.safeParse({ amount: 100, currency: 'EUR' }).success).toBe(false);
+    expect(moneySchema.safeParse({ amount: 100, currency: 'EUR' }).success).toBe(true);
+    expect(shopMoneySchema.safeParse({ amount: 100, currency: 'EUR' }).success).toBe(false);
     expect(moneySchema.safeParse(100).success).toBe(false);
   });
 });

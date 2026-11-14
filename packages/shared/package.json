@@ -1,0 +1,22 @@
+{
+  "name": "@wildbloom/shared",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Zod schemas and TypeScript types shared by the Wildbloom storefront and API.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.3",
+    "typescript": "^5.9.3"
+  }
+}

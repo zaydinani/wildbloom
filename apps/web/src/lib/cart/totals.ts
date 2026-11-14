@@ -6,8 +6,7 @@ import type { CartLine } from './types';
 /** The delivery settings that affect prices. */
 export type DeliveryPricing = Pick<SiteConfig['delivery'], 'fee' | 'freeAbove'>;
 
-/** Most of one item a cart line can hold. */
-export const MAX_LINE_QUANTITY = 20;
+export { MAX_LINE_QUANTITY } from '@wildbloom/shared';
 
 /** Stable identity of a product + size + add-ons combination. */
 export function cartLineKey(productId: string, size: string, addOnIds: string[]): string {

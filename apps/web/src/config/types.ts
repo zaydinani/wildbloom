@@ -1,26 +1,11 @@
-import type { Localized } from '@/i18n/locales';
+import type { DeliverySettings, Localized, TimeOfDay, Weekday } from '@wildbloom/shared';
 
-/**
- * A price: integer minor units (centimes) plus its ISO 4217 currency.
- * { amount: 45000, currency: 'MAD' } is 450.00 MAD. Avoids float rounding in totals.
- */
-export type Money = { amount: number; currency: string };
-
-/** "HH:mm", 24-hour clock, in the shop's time zone. */
-export type TimeOfDay = `${number}:${number}`;
-
-export type Weekday = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su';
+export type { DeliveryTimeSlot, Money, TimeOfDay, Weekday } from '@wildbloom/shared';
 
 export interface OpeningHours {
   days: Weekday[];
   opens: TimeOfDay;
   closes: TimeOfDay;
-}
-
-export interface DeliveryTimeSlot {
-  id: string;
-  start: TimeOfDay;
-  end: TimeOfDay;
 }
 
 export interface SiteConfig {
@@ -61,22 +46,6 @@ export interface SiteConfig {
     /** ISO 4217 code. */
     code: string;
   };
-  delivery: {
-    /** Orders placed before this time can be delivered the same day. */
-    sameDayCutoff: TimeOfDay;
-    /** How far ahead customers can pick a delivery date. */
-    maxDaysAhead: number;
-    /** Preparation time: today's slots starting sooner than this are hidden. */
-    leadTimeMinutes: number;
-    /** Weekdays without delivery. */
-    closedDays: Weekday[];
-    /** The city delivered to, everywhere in it. Used in all delivery copy. */
-    city: Localized;
-    /** One fee for any address in the city. `minorUnits(0)` makes delivery always free. */
-    fee: Money;
-    /** Orders of this amount or more are delivered free. `null` disables it. */
-    freeAbove: Money | null;
-    timeSlots: DeliveryTimeSlot[];
-  };
+  delivery: DeliverySettings;
   social: Partial<Record<'instagram' | 'facebook' | 'tiktok' | 'pinterest', string>>;
 }

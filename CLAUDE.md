@@ -29,6 +29,7 @@ tsconfig.base.json   Shared compiler options; each package extends it
 scripts/dev.mjs      Runs every workspace's `dev` script together (no extra dependency)
 .prettierrc          Prettier config for the whole repo
 docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
+packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order). Ships TS source; web lists it in transpilePackages
 apps/web/            The storefront. Paths below are inside it:
   package.json       @wildbloom/web
   next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
@@ -38,7 +39,7 @@ src/
   app/global-error.tsx, sitemap.ts, robots.ts, icon.svg
   config/              site.config.ts (shop, location, delivery), shop.config.ts, nav.ts, money.ts (currency), types.ts
   data/                Mock content (products, categories, occasions, add-ons, taxonomy, page images)
-  lib/data/            ONLY access to data: getProducts()… + catalogue.ts (zod-validates mock data at load) + schemas.ts
+  lib/data/            ONLY access to data: getProducts()… + catalogue.ts (validates mock data with the shared schemas at load) + schemas.ts (storefront-only: shopMoneySchema, page content)
   lib/money/           Money arithmetic (refuses to mix currencies)
   lib/cart/            Cart types, totals, getDeliveryFee() (pure)
   lib/delivery/        Same-day cutoff, delivery days, time slots (pure)
@@ -58,7 +59,6 @@ tests/unit/            Vitest: money, cart, schedule, checkout, data
 tests/e2e/             Playwright: purchase journeys + axe accessibility
 tests/visual/          Playwright screenshot comparison (baselines local, not committed)
 (planned) apps/api/   Express API — Phase 3
-(planned) packages/shared/  @wildbloom/shared zod schemas + types — Phase 2
 ```
 
 ## 4. Decisions log
@@ -89,6 +89,9 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: Code hosted in a private GitHub repo (`zaydinani/wildbloom`); default branch renamed `master` → `main`, full history kept.
 - 2026-11-13: SCSS abstracts import each other with explicit relative paths (`@use './variables'`), because the dev server failed to resolve bare names.
 - 2026-11-14: Monorepo with npm workspaces (`apps/*`, `packages/*`); storefront moved to `apps/web` as `@wildbloom/web`, code unchanged. Planned packages: `apps/api` (`@wildbloom/api`), `packages/shared` (`@wildbloom/shared`).
+- 2026-11-14: `@wildbloom/shared` holds the contracts both apps need: locales/Localized, Money (any ISO currency; the storefront narrows it to its own with `shopMoneySchema`), catalog types + schemas, CartLine + schema, delivery settings/time slots, checkout schemas (`customerSchema`, `deliveryDetailsSchema(localPhonePattern)`, `orderInputSchema` with no prices), order types. Web modules (`config/types`, `lib/data/types`, `lib/cart/types`, `lib/orders/types`, `i18n/locales`) re-export them so components keep their imports.
+- 2026-11-14: Shared package ships TypeScript source (no build step); Next compiles it via `transpilePackages`.
+- 2026-11-14: ESLint for non-Next packages reuses `eslint-config-next/typescript` (typescript-eslint's recommended rules) rather than adding typescript-eslint as a dependency.
 - 2026-11-14: Root `npm run dev` uses `scripts/dev.mjs` (plain Node) instead of a dependency like concurrently.
 - 2026-11-14: `tsconfig.base.json` at the root; ESLint config stays per package (web keeps the Next.js config and boundary rules); one root Prettier config.
 - Planned: Express + TypeScript API in `apps/api`, PostgreSQL in Docker, Prisma ORM.
@@ -128,7 +131,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Storefront refactor (SCSS, structure, data/logic, a11y, SEO, tests, packaging) — v1.0.0
 - ✅ City-wide delivery model — v1.1.0
 - ✅ Monorepo (npm workspaces; storefront in apps/web)
-- ⏳ Shared package (zod schemas + types)
+- ✅ Shared package (@wildbloom/shared: zod schemas + types)
 - ⏳ Express foundation (apps/api)
 - ⏳ Database (PostgreSQL in Docker + Prisma)
 - ⏳ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
@@ -177,6 +180,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 1 (monorepo) done. Storefront moved to `apps/web` with only paths/config changed; root workspace scripts, `tsconfig.base.json` and `scripts/dev.mjs` added; installed package versions unchanged. Checks: typecheck, lint, Prettier, 114 unit tests, build (85 pages), 62 e2e/axe tests and the root `npm run dev` all pass.
+2026-11-14: Phase 2 (shared package) done. `packages/shared` created as `@wildbloom/shared`; the storefront now takes its locale, money, catalog, cart, delivery and order types and schemas from it, with no visual or behaviour change. `orderInputSchema` is defined for the API but not used by the storefront yet.
 
-Next step: Phase 2 — create `packages/shared` (`@wildbloom/shared`) and move the schemas and types both sides need into it.
+Next step: Phase 3 — Express foundation in `apps/api` (config with zod, routes/controllers/services/middleware, helmet, CORS, cookies, rate limits, error shape, `GET /api/health`, vitest + supertest).

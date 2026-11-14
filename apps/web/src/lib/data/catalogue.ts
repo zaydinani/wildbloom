@@ -8,15 +8,15 @@ import { products as rawProducts } from '@/data/products';
 import { colors as rawColors, flowerTypes as rawFlowerTypes } from '@/data/taxonomy';
 import { isSameMoney, minMoney } from '@/lib/money';
 import {
-  aboutContentSchema,
   addOnSchema,
   categorySchema,
   colorSchema,
   flowerTypeSchema,
-  homeContentSchema,
   occasionSchema,
   productSchema,
-} from './schemas';
+  type Money,
+} from '@wildbloom/shared';
+import { aboutContentSchema, homeContentSchema, shopMoneySchema } from './schemas';
 
 /*
  * The mock data, checked once when it loads. A mistake in a data file (a missing
@@ -76,8 +76,16 @@ assertUnique(
 );
 assertKnownIds('Home content', homeContent.featuredCategoryIds, categories);
 
+/** Every price must be in the shop's currency, or totals would mix currencies. */
+function assertShopCurrency(label: string, prices: Money[]) {
+  for (const price of prices) validate(label, shopMoneySchema, price);
+}
+
+for (const addOn of addOns) assertShopCurrency(`add-on "${addOn.id}"`, [addOn.price]);
+
 for (const product of products) {
   const label = `Product "${product.id}"`;
+  assertShopCurrency(label, [product.price, ...product.variants.map((variant) => variant.price)]);
   assertKnownIds(label, product.addOnIds, addOns);
   assertKnownIds(label, product.categoryIds, categories);
   assertKnownIds(label, product.occasionIds, occasions);

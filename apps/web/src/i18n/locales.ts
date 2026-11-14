@@ -1,14 +1,14 @@
 /**
  * Supported locales. To add a language:
- * 1. add it here (and its direction),
+ * 1. add it to `locales` in packages/shared/src/locale.ts, and its direction here,
  * 2. add src/messages/<locale>.json,
  * 3. add its slugs to `pathnames` in routing.ts,
  * 4. fill in the <locale> key of every `Localized` value (TypeScript will list them).
  */
-export const locales = ['fr', 'en'] as const;
-export const defaultLocale = 'fr' satisfies (typeof locales)[number];
+import type { Locale } from '@wildbloom/shared';
 
-export type Locale = (typeof locales)[number];
+export { defaultLocale, locales } from '@wildbloom/shared';
+export type { Locale, Localized } from '@wildbloom/shared';
 
 /** Text direction per locale — ready for RTL languages such as Arabic. */
 export const localeDirection: Record<Locale, 'ltr' | 'rtl'> = {
@@ -27,6 +27,3 @@ export const intlLocale: Record<Locale, string> = {
   fr: 'fr-MA',
   en: 'en-GB',
 };
-
-/** A value that exists in every supported locale. */
-export type Localized<T = string> = Record<Locale, T>;
