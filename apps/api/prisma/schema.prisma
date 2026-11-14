@@ -58,6 +58,8 @@ model User {
   role          Role                 @default(STAFF)
   /// Inactive users cannot sign in; kept so order history still names them.
   active        Boolean              @default(true)
+  /// Sessions issued before this are rejected, so a new password signs out other devices.
+  passwordChangedAt DateTime?
   statusChanges OrderStatusHistory[]
   createdAt     DateTime             @default(now())
   updatedAt     DateTime             @updatedAt
