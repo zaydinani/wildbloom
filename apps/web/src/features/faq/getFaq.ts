@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { deliveryPriceValues } from '@/features/delivery/deliveryPrice';
 import { formatTimeOfDay } from '@/lib/format/time';
@@ -27,6 +27,7 @@ export interface FaqGroup {
 
 /** FAQ groups with answers filled in from site.config (city, cutoff, delivery fee…). */
 export async function getFaq(locale: Locale): Promise<FaqGroup[]> {
+  const siteConfig = await getSiteConfig();
   const t = await getTranslations({ locale, namespace: 'faq.groups' });
   // Keys are checked by `structure` above; built as template strings they lose that typing.
   const translate = t as unknown as (
@@ -38,7 +39,7 @@ export async function getFaq(locale: Locale): Promise<FaqGroup[]> {
   const values = {
     city: location.city[locale],
     cutoff: formatTimeOfDay(delivery.sameDayCutoff, locale),
-    price: tDelivery('price', deliveryPriceValues(locale)),
+    price: tDelivery('price', deliveryPriceValues(locale, siteConfig.delivery)),
     slots: delivery.timeSlots
       .map(
         (slot) => `${formatTimeOfDay(slot.start, locale)} – ${formatTimeOfDay(slot.end, locale)}`,

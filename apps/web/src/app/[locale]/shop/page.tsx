@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Container, PageHeader } from '@/components/layout';
 import { Pagination } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { shopConfig } from '@/config/shop.config';
 import { ShopProductGrid } from '@/features/products/components/ShopProductGrid';
 import { ShopEmpty } from '@/features/products/components/ShopEmpty';
@@ -24,6 +24,7 @@ type ShopPageProps = {
 };
 
 export async function generateMetadata({ params }: ShopPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'shop' });
   const city = siteConfig.location.city[locale];
@@ -37,6 +38,7 @@ export async function generateMetadata({ params }: ShopPageProps): Promise<Metad
 }
 
 export default async function ShopPage({ params, searchParams }: ShopPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('shop');

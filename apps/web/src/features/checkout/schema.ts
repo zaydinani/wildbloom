@@ -1,6 +1,6 @@
 import { deliveryDetailsSchema } from '@wildbloom/shared';
 import { z } from 'zod';
-import { siteConfig } from '@/config/site.config';
+import type { SiteConfig } from '@/config/types';
 import { isValidDelivery, type ShopClock } from '@/lib/delivery/schedule';
 
 /*
@@ -11,18 +11,16 @@ import { isValidDelivery, type ShopClock } from '@/lib/delivery/schedule';
 export { customerSchema, GIFT_MESSAGE_MAX } from '@wildbloom/shared';
 
 /** Delivery step. Needs the shop clock to check the date and slot are still bookable. */
-export function deliverySchema(clock: ShopClock) {
-  return deliveryDetailsSchema(siteConfig.location.localPhonePattern).superRefine(
-    (value, context) => {
-      if (
-        value.date &&
-        value.slotId &&
-        !isValidDelivery(value.date, value.slotId, clock, siteConfig.delivery)
-      ) {
-        context.addIssue({ code: 'custom', path: ['slotId'], message: 'slotUnavailable' });
-      }
-    },
-  );
+export function deliverySchema(clock: ShopClock, config: SiteConfig) {
+  return deliveryDetailsSchema(config.location.localPhonePattern).superRefine((value, context) => {
+    if (
+      value.date &&
+      value.slotId &&
+      !isValidDelivery(value.date, value.slotId, clock, config.delivery)
+    ) {
+      context.addIssue({ code: 'custom', path: ['slotId'], message: 'slotUnavailable' });
+    }
+  });
 }
 
 export const reviewSchema = z.object({

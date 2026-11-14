@@ -1,5 +1,4 @@
-import { siteConfig } from '@/config/site.config';
-import type { Money } from '@/config/types';
+import type { Money, SiteConfig } from '@/config/types';
 import { maxMoney, minMoney } from '@/lib/money';
 import type { Weekday } from '@/config/types';
 import type { Locale } from '@/i18n/locales';
@@ -8,7 +7,7 @@ import { absoluteUrl, localizedUrl } from './urls';
 
 /*
  * schema.org structured data builders. Everything location-related comes from
- * site.config, so a shop in another city gets correct local SEO automatically.
+ * the shop's settings, so a shop in another city gets correct local SEO automatically.
  */
 
 const schemaDay: Record<Weekday, string> = {
@@ -24,7 +23,7 @@ const schemaDay: Record<Weekday, string> = {
 const toMajor = ({ amount }: Money) => (amount / 100).toFixed(2);
 
 /** The business behind the site, which search engines can show as a brand. */
-export function organizationJsonLd(locale: Locale) {
+export function organizationJsonLd(locale: Locale, siteConfig: SiteConfig) {
   const { contact, social } = siteConfig;
   return {
     '@context': 'https://schema.org',
@@ -45,7 +44,11 @@ export function organizationJsonLd(locale: Locale) {
 }
 
 /** The shop as a Florist (a LocalBusiness subtype). */
-export function floristJsonLd(locale: Locale, options: { image: string; priceRange?: string }) {
+export function floristJsonLd(
+  locale: Locale,
+  siteConfig: SiteConfig,
+  options: { image: string; priceRange?: string },
+) {
   const { location, contact, hours, social, delivery } = siteConfig;
   const city = location.city[locale];
   return {
@@ -88,7 +91,7 @@ export function floristJsonLd(locale: Locale, options: { image: string; priceRan
   };
 }
 
-export function websiteJsonLd(locale: Locale) {
+export function websiteJsonLd(locale: Locale, siteConfig: SiteConfig) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -100,7 +103,7 @@ export function websiteJsonLd(locale: Locale) {
   };
 }
 
-export function productJsonLd(product: Product, locale: Locale) {
+export function productJsonLd(product: Product, locale: Locale, siteConfig: SiteConfig) {
   const prices = product.variants.map((variant) => variant.price);
   const url = localizedUrl({ pathname: '/shop/[slug]', params: { slug: product.slug } }, locale);
   return {

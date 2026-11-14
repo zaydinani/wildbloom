@@ -19,7 +19,7 @@ const clock: ShopClock = { date: '2026-11-10', minutes: 600 };
 const name = { fr: 'Nom', en: 'Name' };
 
 function filledForm(overrides: Partial<CheckoutForm['delivery']> = {}): CheckoutForm {
-  const form = initialForm(clock);
+  const form = initialForm(clock, siteConfig);
   return {
     customer: { fullName: 'Salma Test', phone: '06 12 34 56 78', email: '' },
     delivery: {
@@ -55,6 +55,7 @@ describe('customer step', () => {
       { ...filledForm(), customer: { ...filledForm().customer, ...customer } },
       0,
       clock,
+      siteConfig,
     );
 
   it('accepts a complete customer', () => {
@@ -92,7 +93,7 @@ describe('customer step', () => {
 
 describe('delivery step', () => {
   const errorsFor = (delivery: Partial<CheckoutForm['delivery']>) =>
-    validateStep(filledForm(delivery), 1, clock);
+    validateStep(filledForm(delivery), 1, clock, siteConfig);
 
   it('accepts a complete delivery', () => {
     expect(errorsFor({})).toEqual({});
@@ -140,36 +141,36 @@ describe('delivery step', () => {
   it('reports a foreign customer number on the checkbox, since recipient fields are hidden', () => {
     const form = filledForm({ sendToSelf: true });
     form.customer.phone = '+33612345678';
-    expect(validateStep(form, 1, clock)).toEqual({ sendToSelf: 'selfPhoneNotLocal' });
+    expect(validateStep(form, 1, clock, siteConfig)).toEqual({ sendToSelf: 'selfPhoneNotLocal' });
   });
 });
 
 describe('review step', () => {
   it('requires accepting the terms', () => {
-    expect(validateStep({ ...filledForm(), acceptTerms: false }, 2, clock)).toEqual({
+    expect(validateStep({ ...filledForm(), acceptTerms: false }, 2, clock, siteConfig)).toEqual({
       acceptTerms: 'terms',
     });
-    expect(validateStep(filledForm(), 2, clock)).toEqual({});
+    expect(validateStep(filledForm(), 2, clock, siteConfig)).toEqual({});
   });
 });
 
 describe('initial choices', () => {
   it('preselects today and its first bookable slot', () => {
-    const { delivery } = initialForm(clock);
+    const { delivery } = initialForm(clock, siteConfig);
     expect(delivery).toMatchObject({ date: '2026-11-10', slotId: 'afternoon' });
   });
 
   it('moves to tomorrow morning after the cutoff', () => {
-    const { delivery } = initialForm({ date: '2026-11-10', minutes: 15 * 60 });
+    const { delivery } = initialForm({ date: '2026-11-10', minutes: 15 * 60 }, siteConfig);
     expect(delivery).toMatchObject({ date: '2026-11-11', slotId: 'morning' });
   });
 
   it('keeps the chosen slot when the new day still offers it', () => {
-    expect(slotForDate('2026-11-11', 'evening', clock)).toBe('evening');
+    expect(slotForDate('2026-11-11', 'evening', clock, siteConfig)).toBe('evening');
   });
 
   it('falls back to the first bookable slot otherwise', () => {
-    expect(slotForDate('2026-11-10', 'morning', clock)).toBe('afternoon');
+    expect(slotForDate('2026-11-10', 'morning', clock, siteConfig)).toBe('afternoon');
   });
 });
 
@@ -178,7 +179,7 @@ describe('buildOrderDraft', () => {
   const lines = [line({ quantity: 2, addOns })];
 
   it('delivers free once the order reaches freeAbove', () => {
-    const draft = buildOrderDraft(filledForm(), lines, clock, 'fr');
+    const draft = buildOrderDraft(filledForm(), lines, clock, 'fr', siteConfig);
     expect(draft.subtotal).toEqual(minorUnits(122000));
     expect(draft.deliveryFee).toEqual(minorUnits(0));
     expect(draft.total).toEqual(minorUnits(122000));
@@ -191,13 +192,14 @@ describe('buildOrderDraft', () => {
       [line({ unitPrice: minorUnits(25000) })],
       clock,
       'fr',
+      siteConfig,
     );
     expect(draft.deliveryFee).toEqual(siteConfig.delivery.fee);
     expect(draft.total).toEqual(minorUnits(25000 + siteConfig.delivery.fee.amount));
   });
 
   it('keeps the slot, address and cleaned contact details', () => {
-    const draft = buildOrderDraft(filledForm(), lines, clock, 'en');
+    const draft = buildOrderDraft(filledForm(), lines, clock, 'en', siteConfig);
     expect(draft.locale).toBe('en');
     expect(draft.customer).toEqual({
       fullName: 'Salma Test',
@@ -210,18 +212,20 @@ describe('buildOrderDraft', () => {
   });
 
   it('copies the customer when sending to self', () => {
-    const draft = buildOrderDraft(filledForm({ sendToSelf: true }), lines, clock, 'fr');
+    const draft = buildOrderDraft(filledForm({ sendToSelf: true }), lines, clock, 'fr', siteConfig);
     expect(draft.delivery.recipient).toEqual({ name: 'Salma Test', phone: '0612345678' });
   });
 
   it('leaves empty optional text out', () => {
-    const { delivery } = buildOrderDraft(filledForm(), lines, clock, 'fr');
+    const { delivery } = buildOrderDraft(filledForm(), lines, clock, 'fr', siteConfig);
     expect(delivery.instructions).toBeUndefined();
     expect(delivery.giftMessage).toBeUndefined();
   });
 
   it('refuses an invalid form rather than placing a bad order', () => {
-    expect(() => buildOrderDraft(filledForm({ address: '' }), lines, clock, 'fr')).toThrow();
+    expect(() =>
+      buildOrderDraft(filledForm({ address: '' }), lines, clock, 'fr', siteConfig),
+    ).toThrow();
   });
 });
 

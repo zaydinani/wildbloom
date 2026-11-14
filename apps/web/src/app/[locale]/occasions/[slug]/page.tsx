@@ -6,7 +6,7 @@ import { PageHeader, Section } from '@/components/layout';
 import { CardRail } from '@/components/sections';
 import { buttonStyles } from '@/components/ui';
 import { ShopProductGrid } from '@/features/products/components/ShopProductGrid';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/paths';
@@ -19,13 +19,15 @@ type OccasionPageProps = {
 };
 
 export async function generateStaticParams() {
-  const occasions = await getOccasions();
+  // API unreachable at build time: build nothing ahead, pages render on first visit.
+  const occasions = await getOccasions().catch(() => []);
   return routing.locales.flatMap((locale) =>
     occasions.map((occasion) => ({ locale, slug: occasion.slug })),
   );
 }
 
 export async function generateMetadata({ params }: OccasionPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale, slug } = await params;
   const occasion = await getOccasionBySlug(slug);
   if (!occasion) return {};

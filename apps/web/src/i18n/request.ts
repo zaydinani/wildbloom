@@ -1,6 +1,6 @@
 import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { routing } from './routing';
 
 export default getRequestConfig(async ({ requestLocale }) => {
@@ -9,7 +9,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
 
   return {
     locale,
-    timeZone: siteConfig.timeZone,
+    timeZone: (await getSiteConfig()).timeZone,
     messages: (await import(`../messages/${locale}.json`)).default,
   };
 });

@@ -43,6 +43,9 @@ export interface ProductQuery {
   /** Inclusive, in minor units. */
   maxPrice?: Money;
   inStockOnly?: boolean;
+  featured?: boolean;
+  /** Only these products. */
+  ids?: string[];
   sort?: ProductSort;
   limit?: number;
   offset?: number;

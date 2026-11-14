@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { defaultLocale, locales, type Locale } from '@/i18n/locales';
 
 /*
@@ -36,6 +36,7 @@ const taglines: Record<Locale, (city: string) => string> = {
 };
 
 export async function GET(request: NextRequest) {
+  const siteConfig = await getSiteConfig();
   const params = request.nextUrl.searchParams;
   const locale = (locales as readonly string[]).includes(params.get('locale') ?? '')
     ? (params.get('locale') as Locale)

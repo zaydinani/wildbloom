@@ -63,6 +63,12 @@ describe('GET /api/products matches the storefront mock data', () => {
     { name: 'newest', query: { sort: 'newest' }, mock: { sort: 'newest' } },
     { name: 'price ascending', query: { sort: 'price-asc' }, mock: { sort: 'price-asc' } },
     { name: 'price descending', query: { sort: 'price-desc' }, mock: { sort: 'price-desc' } },
+    { name: 'the shop’s own order', query: { sort: 'manual' }, mock: { sort: 'manual' } },
+    {
+      name: 'featured only, in the shop’s order',
+      query: { featured: '1', sort: 'manual', limit: '4' },
+      mock: { featured: true, sort: 'manual', limit: 4 },
+    },
     {
       name: 'filters combined, second page',
       query: { occasion: 'anniversaire', sort: 'price-asc', limit: '3', offset: '3' },

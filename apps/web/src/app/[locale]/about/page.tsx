@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader, Section } from '@/components/layout';
 import { CtaBanner, FeatureList, MediaText } from '@/components/sections';
 import { buttonStyles } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { localizedPath } from '@/i18n/paths';
@@ -15,6 +15,7 @@ type AboutPageProps = {
 };
 
 export async function generateMetadata({ params }: AboutPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'about' });
   const city = siteConfig.location.city[locale];
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: AboutPageProps): Promise<Meta
 }
 
 export default async function AboutPage({ params }: AboutPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('about');

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { locales, type Locale } from '@/i18n/locales';
 import { absoluteUrl, alternateUrls, localizedUrl, type Href } from './urls';
 
@@ -55,6 +55,7 @@ export async function buildMetadata({
   absoluteTitle = false,
   noindex = false,
 }: PageMetadataInput): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const t = await getTranslations({ locale, namespace: 'meta' });
   const url = localizedUrl(href, locale);
   const city = siteConfig.location.city[locale];

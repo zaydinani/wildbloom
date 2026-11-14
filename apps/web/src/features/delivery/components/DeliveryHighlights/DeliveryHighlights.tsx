@@ -1,7 +1,7 @@
-import { useLocale, useTranslations } from 'next-intl';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { FeatureList } from '@/components/sections';
-import { siteConfig } from '@/config/site.config';
 import type { Locale } from '@/i18n/locales';
+import { getSiteConfig } from '@/lib/data';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { deliveryPriceValues } from '../../deliveryPrice';
 
@@ -9,13 +9,13 @@ export type DeliveryHighlightsProps = {
   className?: string;
 };
 
-/** Same-day cutoff, delivery price and time slots, all read from site.config. */
-export function DeliveryHighlights({ className }: DeliveryHighlightsProps) {
-  const locale = useLocale() as Locale;
-  const t = useTranslations('delivery.highlights');
-  const { delivery } = siteConfig;
+/** Same-day cutoff, delivery price and time slots, all read from the shop's settings. */
+export async function DeliveryHighlights({ className }: DeliveryHighlightsProps) {
+  const locale = (await getLocale()) as Locale;
+  const t = await getTranslations('delivery.highlights');
+  const { delivery } = await getSiteConfig();
   const city = delivery.city[locale];
-  const price = deliveryPriceValues(locale);
+  const price = deliveryPriceValues(locale, delivery);
 
   return (
     <FeatureList

@@ -283,6 +283,17 @@
     "emptyAction": "Découvrir la boutique",
     "placeErrorTitle": "La commande n’a pas pu être envoyée",
     "placeErrorText": "Vérifiez votre connexion et réessayez. Rien n’a été débité.",
+    "orderErrors": {
+      "PRODUCT_UNAVAILABLE": "Un article de votre panier n’est plus disponible. Votre panier a été mis à jour : vérifiez-le avant de commander.",
+      "VARIANT_UNAVAILABLE": "Une taille choisie n’est plus proposée pour cet article. Votre panier a été mis à jour.",
+      "ADD_ON_UNAVAILABLE": "Une option choisie n’est plus proposée. Votre panier a été mis à jour.",
+      "PRICE_CHANGED": "Les prix ont changé depuis l’affichage de votre panier. Vérifiez le nouveau total, puis validez à nouveau.",
+      "CUTOFF_PASSED": "L’heure limite pour une livraison aujourd’hui est passée. Choisissez un autre jour.",
+      "DATE_UNAVAILABLE": "Ce jour de livraison n’est plus disponible. Choisissez-en un autre.",
+      "SLOT_UNAVAILABLE": "Ce créneau n’est plus disponible. Choisissez-en un autre.",
+      "IDEMPOTENCY_KEY_REUSED": "Votre commande a changé pendant l’envoi. Vérifiez-la et validez à nouveau.",
+      "RATE_LIMITED": "Trop de tentatives en peu de temps. Patientez quelques minutes avant de réessayer."
+    },
     "notice": {
       "pricesTitle": "Certains prix ont changé",
       "pricesText": "Votre panier a été mis à jour avec les prix actuels. Vérifiez le total avant de commander.",

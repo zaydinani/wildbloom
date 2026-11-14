@@ -214,8 +214,8 @@ describe('small formatters', () => {
   });
 
   it('builds WhatsApp links from digits only, encoding the message', () => {
-    expect(whatsappUrl(undefined, '+212 600-000')).toBe('https://wa.me/212600000');
-    expect(whatsappUrl('Salut & merci', '212600000')).toBe(
+    expect(whatsappUrl({ phone: '+212 600-000' })).toBe('https://wa.me/212600000');
+    expect(whatsappUrl({ phone: '212600000', message: 'Salut & merci' })).toBe(
       'https://wa.me/212600000?text=Salut%20%26%20merci',
     );
   });

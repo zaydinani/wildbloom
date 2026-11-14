@@ -8,5 +8,6 @@ export * from './locale';
 export * from './money';
 export * from './order';
 export * from './pricing';
+export * from './revalidate';
 export * from './schedule';
 export * from './store';

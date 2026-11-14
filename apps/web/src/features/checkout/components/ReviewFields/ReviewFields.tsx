@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Button, Checkbox, RadioGroup } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { useSiteConfig } from '@/lib/siteConfig/SiteConfigProvider';
 import { formatDeliveryDate } from '@/lib/delivery/schedule';
 import { intlLocale } from '@/i18n/locales';
 import { formatTimeOfDay } from '@/lib/format/time';
@@ -47,6 +47,7 @@ function Block({
 
 /** Step 3: read-back of everything entered, payment method and terms. */
 export function ReviewFields({ form, errors, onAcceptTerms, onEdit }: ReviewFieldsProps) {
+  const siteConfig = useSiteConfig();
   const locale = useLocale();
   const t = useTranslations('checkout');
   const errorFor = useFieldError(errors);

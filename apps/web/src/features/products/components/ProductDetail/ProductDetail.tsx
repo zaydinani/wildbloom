@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { ProductGallery } from '@/components/commerce';
 import { Accordion, Badge } from '@/components/ui';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import type { AddOn, Occasion, Product } from '@/lib/data/types';
@@ -28,6 +28,7 @@ export async function ProductDetail({
   occasions,
   breadcrumbs,
 }: ProductDetailProps) {
+  const siteConfig = await getSiteConfig();
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations('product');
   const tDelivery = await getTranslations('delivery');
@@ -76,7 +77,7 @@ export async function ProductDetail({
                   {t('deliveryText', {
                     city: siteConfig.location.city[locale],
                     cutoff: formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale),
-                    price: tDelivery('price', deliveryPriceValues(locale)),
+                    price: tDelivery('price', deliveryPriceValues(locale, siteConfig.delivery)),
                   })}{' '}
                   <Link href="/delivery">{t('deliveryLink')}</Link>
                 </p>

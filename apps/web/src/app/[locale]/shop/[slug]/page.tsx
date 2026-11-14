@@ -5,7 +5,7 @@ import { Section } from '@/components/layout';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Breadcrumbs } from '@/components/ui';
 import { shopConfig } from '@/config/shop.config';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import { ProductDetail } from '@/features/products/components/ProductDetail';
 import { ShopProductGrid } from '@/features/products/components/ShopProductGrid';
 import type { Locale } from '@/i18n/locales';
@@ -27,13 +27,15 @@ type ProductPageProps = {
 };
 
 export async function generateStaticParams() {
-  const slugs = await getAllProductSlugs();
+  // API unreachable at build time: build nothing ahead, pages render on first visit.
+  const slugs = await getAllProductSlugs().catch(() => []);
   return routing.locales.flatMap((locale) => slugs.map((slug) => ({ locale, slug })));
 }
 
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale, slug } = await params;
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlug(slug, locale);
   if (!product) return {};
   const t = await getTranslations({ locale, namespace: 'product' });
   const image = product.images[0];
@@ -51,10 +53,11 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale, slug } = await params;
   setRequestLocale(locale);
 
-  const product = await getProductBySlug(slug);
+  const product = await getProductBySlug(slug, locale);
   if (!product) notFound();
 
   const [addOns, allOccasions, related] = await Promise.all([
@@ -76,7 +79,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <>
-      <JsonLd data={[productJsonLd(product, locale), breadcrumbJsonLd(crumbs, url)]} />
+      <JsonLd data={[productJsonLd(product, locale, siteConfig), breadcrumbJsonLd(crumbs, url)]} />
       <Section spacing="sm" containerSize="xl">
         <ProductDetail
           product={product}

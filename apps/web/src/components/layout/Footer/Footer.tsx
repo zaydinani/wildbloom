@@ -1,7 +1,8 @@
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Icon, type IconName } from '@/components/ui';
 import { footerNav } from '@/config/nav';
-import { siteConfig } from '@/config/site.config';
+import type { SiteConfig } from '@/config/types';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { formatOpeningHours } from '@/lib/format/hours';
@@ -11,7 +12,7 @@ import { LanguageSwitcher } from '../LanguageSwitcher';
 import { Logo } from '../Logo';
 import styles from './Footer.module.scss';
 
-const socialIcons: Record<keyof typeof siteConfig.social, IconName> = {
+const socialIcons: Record<keyof SiteConfig['social'], IconName> = {
   instagram: 'instagram',
   facebook: 'facebook',
   tiktok: 'tiktok',
@@ -20,6 +21,7 @@ const socialIcons: Record<keyof typeof siteConfig.social, IconName> = {
 
 /** Site footer: brand, link columns, contact, opening hours. All data from site.config / nav. */
 export async function Footer() {
+  const siteConfig = await getSiteConfig();
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations('footer');
   const tNav = await getTranslations('nav');
@@ -90,7 +92,7 @@ export async function Footer() {
                 <span dir="ltr">{contact.phone}</span>
               </a>
               <a
-                href={whatsappUrl()}
+                href={whatsappUrl({ phone: contact.whatsapp })}
                 className={styles.footerContactRow}
                 target="_blank"
                 rel="noopener noreferrer"

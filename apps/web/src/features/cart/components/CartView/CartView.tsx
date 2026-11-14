@@ -6,6 +6,7 @@ import { CartItem } from '@/components/commerce';
 import { Button, buttonStyles, Icon, Skeleton, VisuallyHidden } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import { useHydrated } from '@/lib/hooks/useHydrated';
+import { useCartReconciliation } from '../../useCartReconciliation';
 import { useCart } from '../CartProvider';
 import { CartSummary } from '../CartSummary';
 import styles from './CartView.module.scss';
@@ -15,6 +16,7 @@ export function CartView() {
   const t = useTranslations('cart');
   const hydrated = useHydrated();
   const { lines, subtotal, updateQuantity, removeItem, clear } = useCart();
+  useCartReconciliation(true);
 
   if (!hydrated) {
     return (

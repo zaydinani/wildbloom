@@ -283,6 +283,17 @@
     "emptyAction": "Explore the shop",
     "placeErrorTitle": "Your order couldn’t be sent",
     "placeErrorText": "Check your connection and try again. Nothing has been charged.",
+    "orderErrors": {
+      "PRODUCT_UNAVAILABLE": "An item in your cart is no longer available. Your cart has been updated: check it before ordering.",
+      "VARIANT_UNAVAILABLE": "A size you chose is no longer offered for this item. Your cart has been updated.",
+      "ADD_ON_UNAVAILABLE": "An extra you chose is no longer offered. Your cart has been updated.",
+      "PRICE_CHANGED": "Prices changed since your cart was shown. Check the new total, then place your order again.",
+      "CUTOFF_PASSED": "The cutoff for same-day delivery has passed. Choose another day.",
+      "DATE_UNAVAILABLE": "This delivery day is no longer available. Choose another one.",
+      "SLOT_UNAVAILABLE": "This time slot is no longer available. Choose another one.",
+      "IDEMPOTENCY_KEY_REUSED": "Your order changed while it was being sent. Check it and place it again.",
+      "RATE_LIMITED": "Too many attempts in a short time. Wait a few minutes before trying again."
+    },
     "notice": {
       "pricesTitle": "Some prices have changed",
       "pricesText": "Your cart has been updated with current prices. Check the total before ordering.",

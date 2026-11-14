@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CollectionCard } from '@/components/commerce';
 import { Container, PageHeader } from '@/components/layout';
 import { CollectionGrid } from '@/components/sections';
-import { siteConfig } from '@/config/site.config';
+import { getSiteConfig } from '@/lib/data';
 import type { Locale } from '@/i18n/locales';
 import { localizedPath } from '@/i18n/paths';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -14,6 +14,7 @@ type OccasionsPageProps = {
 };
 
 export async function generateMetadata({ params }: OccasionsPageProps): Promise<Metadata> {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'occasions' });
   const city = siteConfig.location.city[locale];
@@ -26,6 +27,7 @@ export async function generateMetadata({ params }: OccasionsPageProps): Promise<
 }
 
 export default async function OccasionsPage({ params }: OccasionsPageProps) {
+  const siteConfig = await getSiteConfig();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('occasions');
