@@ -13,7 +13,7 @@ npm-debug.log*
 .claude/
 
 # visual regression
-/.visual-baseline/
-/test-results/
-/playwright-report/
-/blob-report/
+.visual-baseline/
+test-results/
+playwright-report/
+blob-report/

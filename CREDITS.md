@@ -30,7 +30,7 @@ All demo photos come from [Unsplash](https://unsplash.com) and are loaded from `
 - **Loading them from Unsplash:** the terms don’t clearly address this, and they restrict automated access outside Unsplash's API. Don't rely on it for a live site.
 - **Photographers:** the code only stores photo ids, so photographers aren't recorded here. Attribution isn't required, but each photo can be looked up from its id if you want to credit it.
 
-| Photo id                     | URL                                                          | Used in `src/data/`                      |
+| Photo id                     | URL                                                          | Used in `apps/web/src/data/`             |
 | ---------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
 | `1416879595882-3373a0480b5b` | https://images.unsplash.com/photo-1416879595882-3373a0480b5b | pages.ts                                 |
 | `1455659817273-f96807779a8a` | https://images.unsplash.com/photo-1455659817273-f96807779a8a | occasions.ts, products.ts                |
@@ -64,11 +64,11 @@ All demo photos come from [Unsplash](https://unsplash.com) and are loaded from `
 | `1591886960571-74d43a9d4166` | https://images.unsplash.com/photo-1591886960571-74d43a9d4166 | products.ts                              |
 | `1597826368522-9f4cb5a6ba48` | https://images.unsplash.com/photo-1597826368522-9f4cb5a6ba48 | products.ts                              |
 
-`src/app/icon.svg` and the logo mark in `components/layout/Logo` were drawn for this project. Generated share images (`/api/og`) contain only your text and colours.
+`apps/web/src/app/icon.svg` and the logo mark in `components/layout/Logo` were drawn for this project. Generated share images (`/api/og`) contain only your text and colours.
 
 ## Icons
 
-`src/components/ui/Icon/icons.tsx` is a set written for this project, not taken from an icon library, so no icon-library licence applies.
+`apps/web/src/components/ui/Icon/icons.tsx` is a set written for this project, not taken from an icon library, so no icon-library licence applies.
 
 **Flagged: trademarks.** `whatsapp`, `instagram`, `facebook` and `tiktok` depict those companies' logos. Using them to link to your own profiles is common practice, but they remain trademarks and each company publishes brand rules. Check those rules if you change the icons' colours or shapes, and don't imply endorsement.
 

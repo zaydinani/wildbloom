@@ -4,26 +4,34 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. Today it is a **frontend-only Next.js storefront with mock data**: no backend, database, auth or dashboard exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend phases have started: no API, database, auth or dashboard exist yet. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
 ## 2. Tech stack
 
-| Area | Choice (installed version) |
-| --- | --- |
-| Framework | Next.js 16.4.3 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3 (strict) |
-| i18n | next-intl 4.14.9 |
-| Styling | SCSS Modules (sass 1.107.1) + CSS custom properties, clsx 2.1.1. No Tailwind, no UI library |
-| Validation | zod 4.6.7 |
-| Fonts | Cormorant Garamond + Manrope via `next/font/google` (OFL) |
-| Tests | Vitest 5.1.0, Playwright 1.64.1 (Chromium), @axe-core/playwright 4.14.0 |
-| Tooling | ESLint 9.39.5 (architecture rules), Prettier 3.9.10 |
-| Runtime | Node >= 20.9 (developed on Node 24) |
+| Area       | Choice (installed version)                                                                  |
+| ---------- | ------------------------------------------------------------------------------------------- |
+| Framework  | Next.js 16.4.3 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3 (strict)             |
+| i18n       | next-intl 4.14.9                                                                            |
+| Styling    | SCSS Modules (sass 1.107.1) + CSS custom properties, clsx 2.1.1. No Tailwind, no UI library |
+| Validation | zod 4.6.7                                                                                   |
+| Fonts      | Cormorant Garamond + Manrope via `next/font/google` (OFL)                                   |
+| Tests      | Vitest 5.1.0, Playwright 1.64.1 (Chromium), @axe-core/playwright 4.14.0                     |
+| Tooling    | ESLint 9.39.5 (architecture rules), Prettier 3.9.10                                         |
+| Runtime    | Node >= 20.9 (developed on Node 24)                                                         |
 
 ## 3. Project structure
 
 ```
+package.json         Workspace root (workspaces: apps/*, packages/*); scripts run across workspaces
+tsconfig.base.json   Shared compiler options; each package extends it
+scripts/dev.mjs      Runs every workspace's `dev` script together (no extra dependency)
+.prettierrc          Prettier config for the whole repo
+docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
+apps/web/            The storefront. Paths below are inside it:
+  package.json       @wildbloom/web
+  next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
 src/
   app/[locale]/        Routes (thin pages). /styleguide is hidden + noindex. error.tsx, shop/loading.tsx
   app/api/             /api/products (wishlist + price re-check), /api/og (share images)
@@ -49,8 +57,8 @@ src/
 tests/unit/            Vitest: money, cart, schedule, checkout, data
 tests/e2e/             Playwright: purchase journeys + axe accessibility
 tests/visual/          Playwright screenshot comparison (baselines local, not committed)
-docs/OWNER-GUIDE.md    Owner crash course (for Zayd)
-README.md, CREDITS.md, CHANGELOG.md, .env.example
+(planned) apps/api/   Express API — Phase 3
+(planned) packages/shared/  @wildbloom/shared zod schemas + types — Phase 2
 ```
 
 ## 4. Decisions log
@@ -80,7 +88,9 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-13: Tests, builds, e2e and Lighthouse only at big milestones or when asked.
 - 2026-11-14: Code hosted in a private GitHub repo (`zaydinani/wildbloom`); default branch renamed `master` → `main`, full history kept.
 - 2026-11-13: SCSS abstracts import each other with explicit relative paths (`@use './variables'`), because the dev server failed to resolve bare names.
-- Planned (not built): monorepo with npm workspaces (`apps/web`, `apps/api`, `packages/shared` with zod schemas + types).
+- 2026-11-14: Monorepo with npm workspaces (`apps/*`, `packages/*`); storefront moved to `apps/web` as `@wildbloom/web`, code unchanged. Planned packages: `apps/api` (`@wildbloom/api`), `packages/shared` (`@wildbloom/shared`).
+- 2026-11-14: Root `npm run dev` uses `scripts/dev.mjs` (plain Node) instead of a dependency like concurrently.
+- 2026-11-14: `tsconfig.base.json` at the root; ESLint config stays per package (web keeps the Next.js config and boundary rules); one root Prettier config.
 - Planned: Express + TypeScript API in `apps/api`, PostgreSQL in Docker, Prisma ORM.
 - Planned: orders created server-side in one transaction; server recalculates prices, checks cutoff, stores price snapshots.
 - Planned: auth with email + password (bcrypt), JWT in httpOnly cookie, roles OWNER and STAFF.
@@ -117,7 +127,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 
 - ✅ Storefront refactor (SCSS, structure, data/logic, a11y, SEO, tests, packaging) — v1.0.0
 - ✅ City-wide delivery model — v1.1.0
-- ⏳ Monorepo (npm workspaces: apps/web, apps/api, packages/shared)
+- ✅ Monorepo (npm workspaces; storefront in apps/web)
 - ⏳ Shared package (zod schemas + types)
 - ⏳ Express foundation (apps/api)
 - ⏳ Database (PostgreSQL in Docker + Prisma)
@@ -133,19 +143,23 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 
 ## 8. How to run
 
+Run everything from the repository root.
+
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev            # http://localhost:3000 (FR at /, EN at /en)
+cp apps/web/.env.example apps/web/.env.local
+npm run dev            # every workspace with a dev script (web: http://localhost:3000, FR at /, EN at /en)
+npm run dev:web        # storefront only
+npm run dev:api        # API only (once apps/api exists)
 npm run build && npm start
-npm run lint
-npm run typecheck
-npm test               # unit (Vitest)
+npm run lint           # all workspaces
+npm run typecheck      # all workspaces
+npm test               # unit tests in all workspaces (Vitest)
 npm run test:e2e       # builds, then Playwright journeys + axe (run `npx playwright install chromium` once)
 npm run test:visual    # needs a build and a local baseline (npm run test:visual:baseline)
 ```
 
-- Env vars: `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production).
+- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production).
 - Docker: none yet (planned with the database phase).
 
 ## 9. Known issues / TODO
@@ -163,6 +177,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Added `dist`, `coverage` and `/blob-report/` to `.gitignore`, scanned for secrets (none), renamed `master` to `main` and pushed the full history to the new private repo https://github.com/zaydinani/wildbloom.
+2026-11-14: Phase 1 (monorepo) done. Storefront moved to `apps/web` with only paths/config changed; root workspace scripts, `tsconfig.base.json` and `scripts/dev.mjs` added; installed package versions unchanged. Checks: typecheck, lint, Prettier, 114 unit tests, build (85 pages), 62 e2e/axe tests and the root `npm run dev` all pass.
 
-Next step: start the monorepo phase (move the storefront to `apps/web`, add `apps/api` and `packages/shared` with npm workspaces).
+Next step: Phase 2 — create `packages/shared` (`@wildbloom/shared`) and move the schemas and types both sides need into it.

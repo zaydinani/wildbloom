@@ -37,13 +37,13 @@ There is **no admin panel and no database** yet. All content is in code files. Y
 
 You will spend 95% of your time in **five places**:
 
-| What               | File / folder                                  | Examples                                                               |
-| ------------------ | ---------------------------------------------- | ---------------------------------------------------------------------- |
-| Shop settings      | `src/config/site.config.ts`                    | Name, phone, WhatsApp, address, city, hours, delivery fee, cutoff time |
-| Catalogue settings | `src/config/shop.config.ts`                    | Products per page, price filter ranges                                 |
-| Catalogue content  | `src/data/*.ts`                                | Products, categories, occasions, add-ons, home/about photos            |
-| All visible text   | `src/messages/fr.json`, `src/messages/en.json` | Headings, buttons, FAQ, page descriptions                              |
-| Look & feel        | `src/styles/tokens.css`, `src/styles/fonts.ts` | Colours, fonts, spacing, roundness                                     |
+| What               | File / folder                                                    | Examples                                                               |
+| ------------------ | ---------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Shop settings      | `apps/web/src/config/site.config.ts`                             | Name, phone, WhatsApp, address, city, hours, delivery fee, cutoff time |
+| Catalogue settings | `apps/web/src/config/shop.config.ts`                             | Products per page, price filter ranges                                 |
+| Catalogue content  | `apps/web/src/data/*.ts`                                         | Products, categories, occasions, add-ons, home/about photos            |
+| All visible text   | `apps/web/src/messages/fr.json`, `apps/web/src/messages/en.json` | Headings, buttons, FAQ, page descriptions                              |
+| Look & feel        | `apps/web/src/styles/tokens.css`, `apps/web/src/styles/fonts.ts` | Colours, fonts, spacing, roundness                                     |
 
 Everything else (components, pages, logic) you normally don't touch for a client.
 
@@ -51,6 +51,7 @@ Everything else (components, pages, logic) you normally don't touch for a client
 
 ```
 wildBloom/
+├─ apps/web/         ← the storefront: everything below is inside it
 ├─ src/
 │  ├─ config/        ← shop settings (edit)
 │  ├─ data/          ← products & content (edit)
@@ -67,7 +68,7 @@ wildBloom/
 │  └─ i18n/          ← languages and translated URLs (sometimes)
 ├─ public/           ← your own images, files (add)
 ├─ docs/             ← this guide
-├─ .env.local        ← site URL (create from .env.example)
+├─ .env.local        ← site URL (create apps/web/.env.local from apps/web/.env.example)
 └─ README.md         ← technical readme for buyers
 ```
 
@@ -90,7 +91,7 @@ npm install
 ```
 
 ```bash
-cp .env.example .env.local
+cp apps/web/.env.example apps/web/.env.local
 ```
 
 ```bash
@@ -140,8 +141,8 @@ Do these in this order and the site will be fully converted:
 8. **`data/home.ts`, `data/pages.ts`**: hero and about photos (§8).
 9. **`messages/fr.json` + `en.json`**: about story, FAQ answers, taglines (§9).
 10. **`styles/tokens.css`**: brand colours; `styles/fonts.ts`: fonts (§11).
-11. **Logo**: text or image; replace `src/app/icon.svg` (favicon) (§4).
-12. **Share image colours**: `src/app/api/og/route.tsx` (§11).
+11. **Logo**: text or image; replace `apps/web/src/app/icon.svg` (favicon) (§4).
+12. **Share image colours**: `apps/web/src/app/api/og/route.tsx` (§11).
 13. `npm run typecheck` → `npm run build` → deploy (§17).
 14. **Google**: Search Console + Google Business Profile (§15).
 15. **Test order** end to end with the client watching (§13–14).
@@ -150,7 +151,7 @@ Do these in this order and the site will be fully converted:
 
 ## 4. Shop identity: name, logo, contact, socials
 
-File: **`src/config/site.config.ts`**
+File: **`apps/web/src/config/site.config.ts`**
 
 ```ts
 name: 'Wildbloom',                 // shop name: titles, footer, emails, structured data
@@ -189,14 +190,14 @@ Delete a line to hide that network in the footer. Only `instagram`, `facebook`, 
 ### Logo
 
 - **Text logo (default):** just change `logo.text`. The flower icon stays and uses the brand colours.
-- **Image logo:** put the file in `public/` (e.g. `public/logo.svg`, ideally SVG or a PNG ~320×80), then set `image: '/logo.svg'`. It replaces icon + text everywhere.
-- **Favicon (browser tab icon):** replace `src/app/icon.svg` with the client's icon (keep the same filename). PNG works too: delete `icon.svg` and add `src/app/icon.png` (512×512).
+- **Image logo:** put the file in `apps/web/public/` (e.g. `apps/web/public/logo.svg`, ideally SVG or a PNG ~320×80), then set `image: '/logo.svg'`. It replaces icon + text everywhere.
+- **Favicon (browser tab icon):** replace `apps/web/src/app/icon.svg` with the client's icon (keep the same filename). PNG works too: delete `icon.svg` and add `apps/web/src/app/icon.png` (512×512).
 
 ---
 
 ## 5. Location, hours and delivery rules
 
-Same file: **`src/config/site.config.ts`**. Everything here is reused automatically by: page titles, the announcement bar, the footer, the contact page, the map, FAQ answers, checkout and Google structured data.
+Same file: **`apps/web/src/config/site.config.ts`**. Everything here is reused automatically by: page titles, the announcement bar, the footer, the contact page, the map, FAQ answers, checkout and Google structured data.
 
 ### Location
 
@@ -233,12 +234,12 @@ location: {
 
 ```ts
 timeZone: 'Africa/Casablanca',   // e.g. 'Europe/Paris', 'Europe/Brussels'
-currency: { code: currencyCode }, // change it in src/config/money.ts, e.g. 'EUR'
+currency: { code: currencyCode }, // change it in apps/web/src/config/money.ts, e.g. 'EUR'
 ```
 
 The time zone matters: the same-day cutoff and today's slots are computed in **the shop's** time, not the visitor's.
 
-To change currency, edit `currencyCode` in `src/config/money.ts`, then check `src/i18n/locales.ts → intlLocale` (`fr: 'fr-MA'`): it controls number formatting (`1.250 MAD` vs `1 250,00 €`). For France use `fr-FR`.
+To change currency, edit `currencyCode` in `apps/web/src/config/money.ts`, then check `apps/web/src/i18n/locales.ts → intlLocale` (`fr: 'fr-MA'`): it controls number formatting (`1.250 MAD` vs `1 250,00 €`). For France use `fr-FR`.
 
 ### Opening hours
 
@@ -289,7 +290,7 @@ How they interact (good to explain to clients):
 
 ## 6. Products
 
-File: **`src/data/products.ts`**. Each product is one object in the `productInputs` list. The demo has 20 (`p-001` … `p-020`).
+File: **`apps/web/src/data/products.ts`**. Each product is one object in the `productInputs` list. The demo has 20 (`p-001` … `p-020`).
 
 ### Anatomy of a product
 
@@ -360,9 +361,9 @@ Size ids are always `classic`, `deluxe` or `grand` (their names "Classique / Del
 
 Two options:
 
-1. **Your own files (recommended for clients):** put them in `public/images/products/` and use `src: '/images/products/name.jpg'`.
+1. **Your own files (recommended for clients):** put them in `apps/web/public/images/products/` and use `src: '/images/products/name.jpg'`.
    - Format: JPG or WebP, around **1200 × 1500 px (portrait 4:5)**, under ~400 KB. Next.js resizes them automatically.
-2. **Online images:** any `https://` URL. The host must be allowed in **`next.config.ts`** (`images.remotePatterns`). Unsplash is already allowed; the `unsplash('photo-id')` helper builds the URL from an Unsplash photo id.
+2. **Online images:** any `https://` URL. The host must be allowed in **`apps/web/next.config.ts`** (`images.remotePatterns`). Unsplash is already allowed; the `unsplash('photo-id')` helper builds the URL from an Unsplash photo id.
 
 Always write a real `alt` text (what's in the photo): it's used by screen readers and Google Images.
 
@@ -384,7 +385,7 @@ Products in customers' carts keep the price they had when added, **but** checkou
 
 ## 7. Categories, occasions, flower types, colours, add-ons
 
-All in **`src/data/`**. Each creates filters and pages automatically.
+All in **`apps/web/src/data/`**. Each creates filters and pages automatically.
 
 ### Categories — `categories.ts`
 
@@ -436,7 +437,7 @@ A product only offers the add-ons listed in its `addOnIds`. The free handwritten
 
 > If you delete an id (category, occasion, flower type, colour, add-on) that products still reference, the product simply won't match that filter. Run `npm run typecheck` and search the id in `products.ts` to clean up.
 
-### Shop settings — `src/config/shop.config.ts`
+### Shop settings — `apps/web/src/config/shop.config.ts`
 
 ```ts
 pageSize: 12,          // products per shop page
@@ -455,7 +456,7 @@ Price filter labels ("Moins de 300 MAD", "300 MAD – 500 MAD") are generated fr
 
 ## 8. Home page and About page content
 
-### Photos — `src/data/home.ts` and `src/data/pages.ts`
+### Photos — `apps/web/src/data/home.ts` and `apps/web/src/data/pages.ts`
 
 ```ts
 // home.ts
@@ -495,7 +496,7 @@ The headline supports one emphasised part in italic colour: `"Des fleurs qui rac
 
 ## 9. Editing text (French and English)
 
-All visible text is in **`src/messages/fr.json`** and **`src/messages/en.json`**. They have exactly the same structure; only the values differ.
+All visible text is in **`apps/web/src/messages/fr.json`** and **`apps/web/src/messages/en.json`**. They have exactly the same structure; only the values differ.
 
 ### Where things are
 
@@ -558,13 +559,13 @@ node -e "const k=(o,p='')=>Object.entries(o).flatMap(([a,v])=>typeof v=='object'
 
 Questions are in `faq.groups.<group>.items.<id>` (groups: order, delivery, payment, flowers). Answers can use: `{city}`, `{cutoff}`, `{price}` (the delivery fee, e.g. "30 MAD, gratuite dès 500 MAD d’achat"), `{slots}`, `{days}`, `{phone}`, `{name}` — they stay correct when you change the config.
 
-**To add a question:** add its text in both message files, then add its id to the list in **`src/features/faq/getFaq.ts`** (`structure`). Order in that list = order on the page. The FAQ is also sent to Google as structured data (can appear as rich results).
+**To add a question:** add its text in both message files, then add its id to the list in **`apps/web/src/features/faq/getFaq.ts`** (`structure`). Order in that list = order on the page. The FAQ is also sent to Google as structured data (can appear as rich results).
 
 ---
 
 ## 10. Menus and links
 
-File: **`src/config/nav.ts`**
+File: **`apps/web/src/config/nav.ts`**
 
 ```ts
 export const mainNav = [               // header menu, in order
@@ -588,7 +589,7 @@ Header icons (wishlist ♡, cart 🛍) and the language switcher are built in.
 
 ## 11. Design: colours, fonts, shapes
 
-### Colours — `src/styles/tokens.css`
+### Colours — `apps/web/src/styles/tokens.css`
 
 Two layers:
 
@@ -614,11 +615,11 @@ Main roles:
 
 **Also update** (they can't read CSS variables):
 
-- `src/app/api/og/route.tsx` → `colors` (share images on WhatsApp/Facebook)
-- `src/app/icon.svg` → hex colours of the favicon
-- `src/app/[locale]/layout.tsx` → `themeColor` (mobile browser bar)
+- `apps/web/src/app/api/og/route.tsx` → `colors` (share images on WhatsApp/Facebook)
+- `apps/web/src/app/icon.svg` → hex colours of the favicon
+- `apps/web/src/app/[locale]/layout.tsx` → `themeColor` (mobile browser bar)
 
-### Fonts — `src/styles/fonts.ts`
+### Fonts — `apps/web/src/styles/fonts.ts`
 
 ```ts
 import { Cormorant_Garamond, Manrope } from 'next/font/google';
@@ -626,7 +627,7 @@ export const displayFont = Cormorant_Garamond({ … variable: '--font-display-fa
 export const bodyFont = Manrope({ … variable: '--font-body-family' });                    // text
 ```
 
-Pick any Google Font, replace the import name and the function name, keep the `variable` lines. Good pairs: Playfair Display + Inter, DM Serif Display + DM Sans, Fraunces + Work Sans. For share images to match, change `family=Cormorant+Garamond` in `src/app/api/og/route.tsx`.
+Pick any Google Font, replace the import name and the function name, keep the `variable` lines. Good pairs: Playfair Display + Inter, DM Serif Display + DM Sans, Fraunces + Work Sans. For share images to match, change `family=Cormorant+Garamond` in `apps/web/src/app/api/og/route.tsx`.
 
 ### Shapes, spacing, shadows
 
@@ -638,29 +639,29 @@ Also in `tokens.css`: `--radius-*` (roundness — set to small values for a shar
 
 ## 12. Pages and URLs
 
-| Page                | French URL                    | English URL                 | Folder in `src/app/[locale]/`     |
-| ------------------- | ----------------------------- | --------------------------- | --------------------------------- |
-| Home                | `/`                           | `/en`                       | `page.tsx`                        |
-| Shop                | `/boutique`                   | `/en/shop`                  | `shop/`                           |
-| Product             | `/boutique/<slug>`            | `/en/shop/<slug>`           | `shop/[slug]/`                    |
-| Occasions           | `/occasions`                  | `/en/occasions`             | `occasions/`                      |
-| One occasion        | `/occasions/<slug>`           | `/en/occasions/<slug>`      | `occasions/[slug]/`               |
-| Cart                | `/panier`                     | `/en/cart`                  | `cart/`                           |
-| Wishlist            | `/favoris`                    | `/en/wishlist`              | `wishlist/`                       |
-| Checkout            | `/commande`                   | `/en/checkout`              | `checkout/`                       |
-| Confirmation        | `/commande/confirmation`      | `/en/checkout/confirmation` | `checkout/confirmation/`          |
-| About               | `/a-propos`                   | `/en/about`                 | `about/`                          |
-| Contact             | `/contact`                    | `/en/contact`               | `contact/`                        |
-| FAQ                 | `/faq`                        | `/en/faq`                   | `faq/`                            |
-| Delivery            | `/livraison`                  | `/en/delivery`              | `delivery/`                       |
-| Styleguide (hidden) | `/styleguide`                 | `/en/styleguide`            | `styleguide/`                     |
-| Sitemap / robots    | `/sitemap.xml`, `/robots.txt` |                             | `src/app/sitemap.ts`, `robots.ts` |
+| Page                | French URL                    | English URL                 | Folder in `apps/web/src/app/[locale]/`     |
+| ------------------- | ----------------------------- | --------------------------- | ------------------------------------------ |
+| Home                | `/`                           | `/en`                       | `page.tsx`                                 |
+| Shop                | `/boutique`                   | `/en/shop`                  | `shop/`                                    |
+| Product             | `/boutique/<slug>`            | `/en/shop/<slug>`           | `shop/[slug]/`                             |
+| Occasions           | `/occasions`                  | `/en/occasions`             | `occasions/`                               |
+| One occasion        | `/occasions/<slug>`           | `/en/occasions/<slug>`      | `occasions/[slug]/`                        |
+| Cart                | `/panier`                     | `/en/cart`                  | `cart/`                                    |
+| Wishlist            | `/favoris`                    | `/en/wishlist`              | `wishlist/`                                |
+| Checkout            | `/commande`                   | `/en/checkout`              | `checkout/`                                |
+| Confirmation        | `/commande/confirmation`      | `/en/checkout/confirmation` | `checkout/confirmation/`                   |
+| About               | `/a-propos`                   | `/en/about`                 | `about/`                                   |
+| Contact             | `/contact`                    | `/en/contact`               | `contact/`                                 |
+| FAQ                 | `/faq`                        | `/en/faq`                   | `faq/`                                     |
+| Delivery            | `/livraison`                  | `/en/delivery`              | `delivery/`                                |
+| Styleguide (hidden) | `/styleguide`                 | `/en/styleguide`            | `styleguide/`                              |
+| Sitemap / robots    | `/sitemap.xml`, `/robots.txt` |                             | `apps/web/src/app/sitemap.ts`, `robots.ts` |
 
 Shop filters live in the URL, so you can share filtered links with clients or in Instagram bios, e.g. `/boutique?occasion=anniversaire&color=rouge`, `/boutique?category=plantes&sort=price-asc`.
 
 ### Change a public URL
 
-File: **`src/i18n/routing.ts`** → `pathnames`:
+File: **`apps/web/src/i18n/routing.ts`** → `pathnames`:
 
 ```ts
 '/shop': { fr: '/boutique', en: '/shop' },
@@ -670,17 +671,17 @@ Change `fr: '/boutique'` to `'/fleurs'` and every link updates. The left side (`
 
 ### Add a simple new page (e.g. "Événements")
 
-1. Create `src/app/[locale]/events/page.tsx` — copy `about/page.tsx` and simplify.
+1. Create `apps/web/src/app/[locale]/events/page.tsx` — copy `about/page.tsx` and simplify.
 2. Add `'/events': { fr: '/evenements', en: '/events' }` to `pathnames` in `routing.ts`.
 3. Add its texts in both message files (e.g. a new `events` section).
 4. Optional: link it in `config/nav.ts` (+ a `nav.events` label).
-5. Add `{ href: '/events', priority: 0.6 }` to `staticPages` in `src/app/sitemap.ts`.
+5. Add `{ href: '/events', priority: 0.6 }` to `staticPages` in `apps/web/src/app/sitemap.ts`.
 
 Building blocks you can use in pages: `PageHeader`, `Section`, `MediaText`, `FeatureList`, `CtaBanner`, `CollectionGrid`, `MapEmbed` (see them at `/styleguide` and in existing pages).
 
 ### Remove the styleguide (before delivering to a client)
 
-Delete `src/app/[locale]/styleguide/` and the `styleguide` section in both message files. (It's already hidden from Google.)
+Delete `apps/web/src/app/[locale]/styleguide/` and the `styleguide` section in both message files. (It's already hidden from Google.)
 
 ---
 
@@ -788,10 +789,10 @@ If a client needs real order storage, email notifications or a dashboard, see §
 
 The cleanest approach is to keep both languages (English helps tourists/expats). If a client really wants French only:
 
-1. `src/i18n/locales.ts` → `locales = ['fr'] as const` and remove `en` from `localeDirection`, `localeLabel`, `intlLocale`.
-2. `src/i18n/routing.ts` → turn `{ fr: '/boutique', en: '/shop' }` into `'/boutique'` style values (keep only French).
+1. `apps/web/src/i18n/locales.ts` → `locales = ['fr'] as const` and remove `en` from `localeDirection`, `localeLabel`, `intlLocale`.
+2. `apps/web/src/i18n/routing.ts` → turn `{ fr: '/boutique', en: '/shop' }` into `'/boutique'` style values (keep only French).
 3. Run `npm run typecheck`: it lists every `en:` entry to delete in config and data files (and in `lib/seo/metadata.ts → ogLocale`, `api/og/route.tsx → taglines`).
-4. Delete `src/messages/en.json`.
+4. Delete `apps/web/src/messages/en.json`.
 5. Hide the language switcher: remove `<LanguageSwitcher …/>` from `components/layout/Header/Header.tsx` and `Footer/Footer.tsx`.
 
 ### Add a language (e.g. Arabic, RTL)
@@ -865,7 +866,7 @@ What to hand over to a client: the domain, the live site, their WhatsApp flow ex
 The components are written to be portable:
 
 - **`components/ui/`** (buttons, inputs, modal, drawer, toast, stepper, accordion…) depend only on:
-  `src/styles/tokens.css`, `src/styles/abstracts/`, the `clsx` and `sass` packages, a Sass load path in `next.config.ts`, and `src/lib/hooks/useDialog.ts` (modal/drawer).
+  `apps/web/src/styles/tokens.css`, `apps/web/src/styles/abstracts/`, the `clsx` and `sass` packages, a Sass load path in `apps/web/next.config.ts`, and `apps/web/src/lib/hooks/useDialog.ts` (modal/drawer).
   Copy those + the components you need into another Next.js/React project.
 - **`components/sections/`** (Hero, FeatureList, MediaText, CtaBanner, CardRail, MapEmbed…) also need `components/layout/Container`.
 - **`components/commerce/`** need `next-intl` (they read translations) and the cart/product types.
@@ -878,38 +879,38 @@ They receive all text as props (ui) or translations (commerce), and all colours 
 
 The template was built so these can be added without rewriting pages.
 
-| Upgrade                               | Where it plugs in                 | Notes                                                                                                                                |
-| ------------------------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| **Products in a database** (MongoDB…) | `src/lib/data/*.ts`               | Re-implement `getProducts`, `getProductBySlug`, `getOccasions`… returning the same types (`lib/data/types.ts`). Pages don't change.  |
-| **Store orders + email the shop**     | `src/lib/orders/`                 | Write a repository whose `create()` POSTs to an API route that saves the order and sends an email; swap it in `lib/orders/index.ts`. |
-| **Online payment** (Stripe, CMI)      | `src/features/checkout/payments/` | Implement a `PaymentProvider`, register it in `payments/index.ts`, add its labels under `checkout.payment`.                          |
-| **Admin dashboard**                   | New `app/admin/` area             | Once products/orders are in a database: CRUD for products, list of orders with status.                                               |
-| **Customer accounts**                 | Auth library (Auth.js, Clerk…)    | Optional; cash-on-delivery shops rarely need it.                                                                                     |
+| Upgrade                               | Where it plugs in                          | Notes                                                                                                                                |
+| ------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Products in a database** (MongoDB…) | `apps/web/src/lib/data/*.ts`               | Re-implement `getProducts`, `getProductBySlug`, `getOccasions`… returning the same types (`lib/data/types.ts`). Pages don't change.  |
+| **Store orders + email the shop**     | `apps/web/src/lib/orders/`                 | Write a repository whose `create()` POSTs to an API route that saves the order and sends an email; swap it in `lib/orders/index.ts`. |
+| **Online payment** (Stripe, CMI)      | `apps/web/src/features/checkout/payments/` | Implement a `PaymentProvider`, register it in `payments/index.ts`, add its labels under `checkout.payment`.                          |
+| **Admin dashboard**                   | New `app/admin/` area                      | Once products/orders are in a database: CRUD for products, list of orders with status.                                               |
+| **Customer accounts**                 | Auth library (Auth.js, Clerk…)             | Optional; cash-on-delivery shops rarely need it.                                                                                     |
 
 ---
 
 ## 21. Troubleshooting
 
-| Problem                                              | Cause → fix                                                                                                        |
-| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `npm run dev` says port in use                       | Another app uses it → `npm run dev -- -p 3001`                                                                     |
-| "Another next dev server is already running"         | A previous `npm run dev` is still running for this project → use its URL, or close that terminal                   |
-| Red error page after editing a `.json`               | Invalid JSON (missing comma/quote) → check the line in the error / VS Code red underline                           |
-| Text shows like `home.hero.title`                    | Key missing in that language's messages file → add it                                                              |
-| `npm run typecheck` error "Property 'en' is missing" | You added something with only `fr` → add the `en` value                                                            |
-| Typecheck error on an id (e.g. size)                 | Typo in an id (`'delux'`) → use the exact ids                                                                      |
-| Image error "hostname is not configured"             | Image from a new website → add its host to `next.config.ts → images.remotePatterns`, or put the image in `public/` |
-| Image not showing from `public/`                     | Path must start with `/` and not include `public`: `'/images/products/x.jpg'`                                      |
-| Product doesn't appear on home                       | Needs `featured: true` (and only the first 8 featured show)                                                        |
-| Product page 404                                     | Slug typo in the URL, or slug changed                                                                              |
-| Old prices in a cart after editing                   | Normal: checkout re-checks and corrects them automatically                                                         |
-| Want to reset your test cart                         | Browser DevTools → Application → Local storage → delete `wildbloom:cart:v2` / `wildbloom:wishlist:v1`              |
-| Today can't be selected at checkout                  | It's past the cutoff, or no slot fits the lead time, or the day is in `closedDays` (by design)                     |
-| Wrong times at checkout                              | `timeZone` in `site.config.ts`                                                                                     |
-| Share preview shows old image                        | WhatsApp/Facebook cache previews; use Facebook's Sharing Debugger to refresh                                       |
-| Google shows `localhost` links                       | `NEXT_PUBLIC_SITE_URL` not set on the host → set it and redeploy                                                   |
-| Map shows the wrong place                            | Coordinates in `site.config.ts`, or paste the Google embed URL in `mapEmbedUrl`                                    |
-| Some demo images blank in dev                        | The dev image optimizer occasionally times out on Unsplash → refresh; doesn't happen with your own images          |
+| Problem                                              | Cause → fix                                                                                                                 |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev` says port in use                       | Another app uses it → `npm run dev -- -p 3001`                                                                              |
+| "Another next dev server is already running"         | A previous `npm run dev` is still running for this project → use its URL, or close that terminal                            |
+| Red error page after editing a `.json`               | Invalid JSON (missing comma/quote) → check the line in the error / VS Code red underline                                    |
+| Text shows like `home.hero.title`                    | Key missing in that language's messages file → add it                                                                       |
+| `npm run typecheck` error "Property 'en' is missing" | You added something with only `fr` → add the `en` value                                                                     |
+| Typecheck error on an id (e.g. size)                 | Typo in an id (`'delux'`) → use the exact ids                                                                               |
+| Image error "hostname is not configured"             | Image from a new website → add its host to `next.config.ts → images.remotePatterns`, or put the image in `apps/web/public/` |
+| Image not showing from `apps/web/public/`            | Path must start with `/` and not include `public`: `'/images/products/x.jpg'`                                               |
+| Product doesn't appear on home                       | Needs `featured: true` (and only the first 8 featured show)                                                                 |
+| Product page 404                                     | Slug typo in the URL, or slug changed                                                                                       |
+| Old prices in a cart after editing                   | Normal: checkout re-checks and corrects them automatically                                                                  |
+| Want to reset your test cart                         | Browser DevTools → Application → Local storage → delete `wildbloom:cart:v2` / `wildbloom:wishlist:v1`                       |
+| Today can't be selected at checkout                  | It's past the cutoff, or no slot fits the lead time, or the day is in `closedDays` (by design)                              |
+| Wrong times at checkout                              | `timeZone` in `site.config.ts`                                                                                              |
+| Share preview shows old image                        | WhatsApp/Facebook cache previews; use Facebook's Sharing Debugger to refresh                                                |
+| Google shows `localhost` links                       | `NEXT_PUBLIC_SITE_URL` not set on the host → set it and redeploy                                                            |
+| Map shows the wrong place                            | Coordinates in `site.config.ts`, or paste the Google embed URL in `mapEmbedUrl`                                             |
+| Some demo images blank in dev                        | The dev image optimizer occasionally times out on Unsplash → refresh; doesn't happen with your own images                   |
 
 ---
 
@@ -918,8 +919,8 @@ The template was built so these can be added without rewriting pages.
 | I want to…                               | Edit                                                                        |
 | ---------------------------------------- | --------------------------------------------------------------------------- |
 | Change shop name / logo text             | `config/site.config.ts` → `name`, `logo.text`                               |
-| Use an image logo                        | Put file in `public/`, set `logo.image`                                     |
-| Change favicon                           | `src/app/icon.svg`                                                          |
+| Use an image logo                        | Put file in `apps/web/public/`, set `logo.image`                            |
+| Change favicon                           | `apps/web/src/app/icon.svg`                                                 |
 | Change phone / email / WhatsApp          | `site.config.ts` → `contact`                                                |
 | Change social links                      | `site.config.ts` → `social`                                                 |
 | Change city / address / map              | `site.config.ts` → `location`                                               |
