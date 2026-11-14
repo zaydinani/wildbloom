@@ -86,6 +86,27 @@ export interface Product {
   createdAt: string;
 }
 
+/** The shop's sort options. "featured" puts featured products first, then newest. */
+export const productSorts = ['featured', 'newest', 'price-asc', 'price-desc'] as const;
+export type ProductSort = (typeof productSorts)[number];
+
+export interface ProductList {
+  items: Product[];
+  /** Total matches before limit/offset, for pagination. */
+  total: number;
+}
+
+/** GET /api/products/:slug: a product with everything its page shows. */
+export interface ProductDetail {
+  product: Product;
+  /** The add-ons offered with it, in display order. */
+  addOns: AddOn[];
+  categories: Category[];
+  occasions: Occasion[];
+  /** Its slug in every language, for the language switcher. */
+  slugs: Localized;
+}
+
 export const idSchema = z.string().min(1);
 export const slugSchema = z
   .string()

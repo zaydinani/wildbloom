@@ -26,6 +26,7 @@
     "lint": "npm run lint --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
+    "test:integration": "npm run test:integration -w @wildbloom/api",
     "test:e2e": "npm run test:e2e -w @wildbloom/web",
     "test:visual": "npm run test:visual -w @wildbloom/web",
     "test:visual:baseline": "npm run test:visual:baseline -w @wildbloom/web",

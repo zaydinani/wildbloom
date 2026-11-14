@@ -1,12 +1,6 @@
-import type { DeliverySettings, Localized, TimeOfDay, Weekday } from '@wildbloom/shared';
+import type { DeliverySettings, Localized, OpeningHours } from '@wildbloom/shared';
 
-export type { DeliveryTimeSlot, Money, TimeOfDay, Weekday } from '@wildbloom/shared';
-
-export interface OpeningHours {
-  days: Weekday[];
-  opens: TimeOfDay;
-  closes: TimeOfDay;
-}
+export type { DeliveryTimeSlot, Money, OpeningHours, TimeOfDay, Weekday } from '@wildbloom/shared';
 
 export interface SiteConfig {
   name: string;
