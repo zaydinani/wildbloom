@@ -42,6 +42,8 @@ export interface PublicSettings {
     postalCode: string;
     city: Localized;
   };
+  /** Regex (as a string) for local phone numbers: the recipient's phone must match. */
+  localPhonePattern: string;
   hours: OpeningHours[];
   /** Only active time slots, in display order. */
   delivery: DeliverySettings;

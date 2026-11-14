@@ -14,11 +14,18 @@ export const generalLimiter = rateLimit({
   message: message('Too many requests. Please try again in a few minutes.'),
 });
 
-/** For login and checkout routes: few attempts, to slow down password guessing and order spam. */
-export const strictLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  limit: 10,
-  standardHeaders: 'draft-8',
-  legacyHeaders: false,
-  message: message('Too many attempts. Please wait 15 minutes and try again.'),
-});
+/** Few attempts per visitor (IP) in 15 minutes. Each limiter counts on its own. */
+const strict = () =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    message: message('Too many attempts. Please wait 15 minutes and try again.'),
+  });
+
+/** Login and password change: slows down password guessing. */
+export const strictLimiter = strict();
+
+/** Placing orders: slows down order spam, without eating into the login allowance. */
+export const orderLimiter = strict();

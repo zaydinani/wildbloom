@@ -3,6 +3,11 @@ import { idSchema, variantSizeSchema, type VariantSize } from './catalog';
 import { localizedSchema, type Localized } from './locale';
 import { moneySchema, type Money } from './money';
 
+/** Stable identity of a product + size + add-ons combination (a cart line's key). */
+export function cartLineKey(productId: string, size: string, addOnIds: string[]): string {
+  return [productId, size, [...addOnIds].sort().join('+')].join(':');
+}
+
 /** Most of one item a cart line can hold. */
 export const MAX_LINE_QUANTITY = 20;
 
