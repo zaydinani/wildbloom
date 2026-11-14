@@ -101,24 +101,36 @@ describe('errorHandler', () => {
 });
 
 describe('environment', () => {
+  // The one variable without a default.
+  const required = { DATABASE_URL: 'postgresql://user:pass@localhost:5432/db' };
+
   it('fills in defaults', () => {
-    expect(loadEnv({})).toMatchObject({ NODE_ENV: 'development', API_PORT: 4000, TRUST_PROXY: 0 });
+    expect(loadEnv(required)).toMatchObject({
+      NODE_ENV: 'development',
+      API_PORT: 4000,
+      TRUST_PROXY: 0,
+    });
   });
 
   it('ignores PORT locally, where it belongs to the storefront', () => {
-    expect(loadEnv({ PORT: '3000' }).API_PORT).toBe(4000);
+    expect(loadEnv({ ...required, PORT: '3000' }).API_PORT).toBe(4000);
   });
 
   it('uses the host’s PORT in production unless API_PORT is set', () => {
-    expect(loadEnv({ NODE_ENV: 'production', PORT: '10000' }).API_PORT).toBe(10000);
-    expect(loadEnv({ NODE_ENV: 'production', PORT: '10000', API_PORT: '4000' }).API_PORT).toBe(
-      4000,
-    );
+    expect(loadEnv({ ...required, NODE_ENV: 'production', PORT: '10000' }).API_PORT).toBe(10000);
+    expect(
+      loadEnv({ ...required, NODE_ENV: 'production', PORT: '10000', API_PORT: '4000' }).API_PORT,
+    ).toBe(4000);
   });
 
   it('refuses to start with an invalid value, naming it', () => {
     expect(() => loadEnv({ API_PORT: 'eighty', WEB_ORIGIN: 'not a url' })).toThrow(
       /PORT[\s\S]*WEB_ORIGIN/,
     );
+  });
+
+  it('requires a PostgreSQL connection string', () => {
+    expect(() => loadEnv({})).toThrow(/DATABASE_URL/);
+    expect(() => loadEnv({ DATABASE_URL: 'mysql://localhost/db' })).toThrow(/DATABASE_URL/);
   });
 });

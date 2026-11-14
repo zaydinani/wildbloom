@@ -1,15 +1,20 @@
+import { checkDatabase, type DatabaseStatus } from './database.service';
+
 export type Health = {
-  status: 'ok';
+  /** "degraded" when the API runs but cannot reach the database. */
+  status: 'ok' | 'degraded';
   /** Seconds since the API process started. */
   uptime: number;
   timestamp: string;
+  database: DatabaseStatus;
 };
 
-/** The API's own state. The database check joins this once there is a database. */
-export function getHealth(): Health {
+export async function getHealth(): Promise<Health> {
+  const database = await checkDatabase();
   return {
-    status: 'ok',
+    status: database === 'connected' ? 'ok' : 'degraded',
     uptime: Math.round(process.uptime()),
     timestamp: new Date().toISOString(),
+    database,
   };
 }

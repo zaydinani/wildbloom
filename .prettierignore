@@ -4,3 +4,4 @@ package-lock.json
 .visual-baseline
 test-results
 playwright-report
+apps/api/src/generated
