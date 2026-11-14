@@ -1,0 +1,12 @@
+{
+  // Integration tests compare the API with the storefront's mock data, imported with the web "@/" alias.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    // The vitest config imports testEnv.ts with its extension, as Vite's native config loader asks.
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@/*": ["../../../web/src/*"]
+    }
+  },
+  "include": ["./**/*.ts", "../../vitest.integration.config.ts"]
+}

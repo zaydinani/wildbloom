@@ -1,8 +1,10 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
+    // Integration tests need a database: they have their own config (vitest.integration.config.ts).
+    exclude: [...configDefaults.exclude, 'tests/integration/**'],
     environment: 'node',
     // Tests never read apps/api/.env: they get a known, quiet configuration.
     // The database URL is never dialled: tests mock the Prisma client.

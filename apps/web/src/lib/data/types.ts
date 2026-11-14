@@ -1,4 +1,4 @@
-import type { ImageAsset, Money, Product } from '@wildbloom/shared';
+import type { ImageAsset, Money, ProductSort } from '@wildbloom/shared';
 
 export type {
   AddOn,
@@ -8,6 +8,8 @@ export type {
   ImageAsset,
   Occasion,
   Product,
+  ProductList,
+  ProductSort,
   ProductVariant,
   VariantSize,
 } from '@wildbloom/shared';
@@ -31,8 +33,6 @@ export interface AboutContent {
   studioImage: ImageAsset;
 }
 
-export type ProductSort = 'featured' | 'newest' | 'price-asc' | 'price-desc';
-
 export interface ProductQuery {
   category?: string;
   occasion?: string;
@@ -46,10 +46,4 @@ export interface ProductQuery {
   sort?: ProductSort;
   limit?: number;
   offset?: number;
-}
-
-export interface ProductList {
-  items: Product[];
-  /** Total matches before limit/offset, for pagination. */
-  total: number;
 }

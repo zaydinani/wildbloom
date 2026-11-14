@@ -51,18 +51,18 @@ enum PaymentMethod {
 
 /// Someone who signs in to the dashboard.
 model User {
-  id            String               @id @default(cuid())
-  email         String               @unique
-  passwordHash  String
-  name          String
-  role          Role                 @default(STAFF)
+  id                String               @id @default(cuid())
+  email             String               @unique
+  passwordHash      String
+  name              String
+  role              Role                 @default(STAFF)
   /// Inactive users cannot sign in; kept so order history still names them.
-  active        Boolean              @default(true)
+  active            Boolean              @default(true)
   /// Sessions issued before this are rejected, so a new password signs out other devices.
   passwordChangedAt DateTime?
-  statusChanges OrderStatusHistory[]
-  createdAt     DateTime             @default(now())
-  updatedAt     DateTime             @updatedAt
+  statusChanges     OrderStatusHistory[]
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
 }
 
 // ─── Catalogue ──────────────────────────────────────────────────────────────
@@ -72,6 +72,8 @@ model Product {
   /// Lowest variant price, for listings and sorting.
   basePrice    Int
   currency     String               @db.Char(3)
+  /// Hidden from the shop and refused at checkout when false (kept for past orders).
+  active       Boolean              @default(true)
   inStock      Boolean              @default(true)
   featured     Boolean              @default(false)
   sortOrder    Int                  @default(0)
@@ -89,8 +91,9 @@ model Product {
   createdAt    DateTime             @default(now())
   updatedAt    DateTime             @updatedAt
 
-  @@index([sortOrder])
-  @@index([featured, sortOrder])
+  @@index([active, sortOrder])
+  @@index([active, featured, sortOrder])
+  @@index([active, basePrice])
 }
 
 model ProductTranslation {
