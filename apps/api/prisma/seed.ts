@@ -8,13 +8,13 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { siteConfig } from '@/config/site.config';
 import { addOns, categories, colors, flowerTypes, occasions, products } from '@/lib/data/catalogue';
 import enMessages from '@/messages/en.json';
 import frMessages from '@/messages/fr.json';
 import { locales, type Localized, type VariantSize as ShopSize } from '@wildbloom/shared';
+import { hashPassword } from '../src/lib/password';
 import { PrismaClient, type Prisma, VariantSize } from '../src/generated/prisma/client';
 
 const seedEnv = z
@@ -24,8 +24,6 @@ const seedEnv = z
     SEED_ADMIN_PASSWORD: z.string().min(12, 'Use at least 12 characters.'),
   })
   .parse(process.env);
-
-const BCRYPT_COST = 12;
 
 const sizeLabels: Localized<Record<ShopSize, string>> = {
   fr: frMessages.product.sizes,
@@ -290,7 +288,7 @@ async function seedDelivery(tx: Tx) {
 
 async function seedOwner(tx: Tx) {
   const email = seedEnv.SEED_ADMIN_EMAIL.toLowerCase();
-  const passwordHash = await bcrypt.hash(seedEnv.SEED_ADMIN_PASSWORD, BCRYPT_COST);
+  const passwordHash = await hashPassword(seedEnv.SEED_ADMIN_PASSWORD);
   await tx.user.upsert({
     where: { email },
     create: { email, passwordHash, name: 'Owner', role: 'OWNER' },

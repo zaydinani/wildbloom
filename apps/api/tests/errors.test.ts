@@ -101,8 +101,11 @@ describe('errorHandler', () => {
 });
 
 describe('environment', () => {
-  // The one variable without a default.
-  const required = { DATABASE_URL: 'postgresql://user:pass@localhost:5432/db' };
+  // The variables without a default.
+  const required = {
+    DATABASE_URL: 'postgresql://user:pass@localhost:5432/db',
+    JWT_SECRET: 'a-test-secret-that-is-at-least-32-chars',
+  };
 
   it('fills in defaults', () => {
     expect(loadEnv(required)).toMatchObject({
@@ -132,5 +135,15 @@ describe('environment', () => {
   it('requires a PostgreSQL connection string', () => {
     expect(() => loadEnv({})).toThrow(/DATABASE_URL/);
     expect(() => loadEnv({ DATABASE_URL: 'mysql://localhost/db' })).toThrow(/DATABASE_URL/);
+  });
+
+  it('reads the session length and checks the secret', () => {
+    expect(loadEnv(required).JWT_EXPIRES_IN).toBe(7 * 86_400);
+    expect(loadEnv({ ...required, JWT_EXPIRES_IN: '12h' }).JWT_EXPIRES_IN).toBe(12 * 3600);
+    expect(() => loadEnv({ ...required, JWT_EXPIRES_IN: 'forever' })).toThrow(/JWT_EXPIRES_IN/);
+    expect(() => loadEnv({ ...required, JWT_SECRET: 'short' })).toThrow(/JWT_SECRET/);
+    const placeholder = { ...required, JWT_SECRET: 'replace-with-at-least-32-random-characters' };
+    expect(loadEnv(placeholder).JWT_SECRET).toBe(placeholder.JWT_SECRET);
+    expect(() => loadEnv({ ...placeholder, NODE_ENV: 'production' })).toThrow(/JWT_SECRET/);
   });
 });

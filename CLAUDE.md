@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route with database check, security, errors, tests) with a PostgreSQL database (Docker) and Prisma schema seeded from the storefront mock data; the storefront still reads mock files. Auth and dashboard don't exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route with database check, security, errors, tests) with a PostgreSQL database (Docker) and Prisma schema seeded from the storefront mock data; the storefront still reads mock files. Admin auth (login, session cookie, roles) exists as API endpoints; the dashboard UI doesn't exist yet. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -18,7 +18,8 @@ Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other 
 | Validation | zod 4.6.7                                                                                   |
 | Fonts      | Cormorant Garamond + Manrope via `next/font/google` (OFL)                                   |
 | Tests      | Vitest 5.1.0, Playwright 1.64.1 (Chromium), @axe-core/playwright 4.14.0                     |
-| Database   | PostgreSQL 17 (Docker Compose), Prisma ORM 7.10.1 + @prisma/adapter-pg, bcryptjs 3.0.3      |
+| Database   | PostgreSQL 17 (Docker Compose), Prisma ORM 7.10.1 + @prisma/adapter-pg                      |
+| Auth       | bcryptjs 3.0.3, jsonwebtoken 9.0.3 (+ @types/jsonwebtoken), httpOnly cookie                 |
 | Tooling    | ESLint 9.39.5 (architecture rules), Prettier 3.9.10                                         |
 | Runtime    | Node >= 20.9 (developed on Node 24)                                                         |
 
@@ -32,7 +33,7 @@ docker-compose.yml   Local PostgreSQL 17 (named volume, healthcheck, port from r
 .env.example         Root env for Docker Compose (POSTGRES_USER/PASSWORD/DB/PORT)
 .prettierrc          Prettier config for the whole repo
 docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
-packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order). Ships TS source; web lists it in transpilePackages
+packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order, auth). Ships TS source; web lists it in transpilePackages
 apps/web/            The storefront. Paths below are inside it:
   package.json       @wildbloom/web
   next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
@@ -68,8 +69,8 @@ apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside 
   src/routes/        Route definitions only (index.ts mounts each feature under /api)
   src/controllers/   Read request, call service, send response
   src/services/      Business logic; the only layer that imports prisma (database.service: checkDatabase, disconnectDatabase)
-  src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger
-  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter)
+  src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger, auth (requireAuth, requireRole, currentUser)
+  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter), password.ts (bcrypt hash/verify), session.ts (JWT cookie set/clear/read)
   src/generated/     Prisma client output (git-ignored; `prisma generate` runs on npm install)
   prisma.config.ts   Prisma 7 config: loads .env, schema path, migrations path, seed command, datasource URL
   prisma/schema.prisma, prisma/migrations/  Database schema + SQL migrations
@@ -125,7 +126,10 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: Seed owner password is set only on creation (re-runs never reset it); link tables are replaced per product so removed links disappear.
 - 2026-11-14: `/api/health` returns `database: connected|unreachable`, and 503 `degraded` when the database is down; API unit tests mock the Prisma client (no Docker needed for `npm test`).
 - Planned: orders created server-side in one transaction; server recalculates prices, checks cutoff, stores price snapshots.
-- Planned: auth with email + password (bcrypt), JWT in httpOnly cookie, roles OWNER and STAFF.
+- 2026-11-14: Auth: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/change-password`. JWT (HS256 pinned, only `sub` = user id) in cookie `wb_session`: httpOnly, `sameSite: lax`, `path: /`, `secure` in production, max-age = `JWT_EXPIRES_IN` (default 7d). `JWT_SECRET` must be 32+ chars; the `.env.example` placeholder is refused in production.
+- 2026-11-14: Login answers wrong email, wrong password and disabled account with the same 401 `INVALID_CREDENTIALS`, and compares against a dummy hash for unknown emails so timing doesn't reveal accounts. `strictLimiter` (10 / 15 min per IP) on login and change-password. Errors: 401 `UNAUTHENTICATED`, 403 `FORBIDDEN`, 400 `INVALID_CURRENT_PASSWORD`.
+- 2026-11-14: `User.passwordChangedAt` (migration `user_password_changed_at`): sessions issued before it are rejected, so changing the password signs out other devices; the current one gets a new cookie. `requireAuth` reloads the user on every request (must exist and be active). `requireRole(role)`: OWNER passes every role check.
+- 2026-11-14: Password rules (shared `changePasswordSchema`): 12+ characters, at most 72 bytes (bcrypt's limit, refused instead of truncated), must differ from the current one. Emails are trimmed and lower-cased. bcrypt cost 12 in `lib/password.ts`, used by the seed too.
 - Planned: dashboard in `apps/web` under `/admin`, FR and EN. Page order: orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users.
 - Planned: storefront `DATA_SOURCE=mock|api` switch.
 - Planned: deployment — web on Vercel, API on Render or Railway, Postgres on Neon or Supabase, API on a subdomain.
@@ -153,6 +157,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - WhatsApp: floating button, "Order via WhatsApp" on products, order recap from the confirmation page.
 - Pages: home, shop, product, occasions, cart, wishlist, checkout, confirmation, about, contact (form → WhatsApp, map), FAQ, delivery, 404, error pages, hidden styleguide.
 - SEO: metadata, canonical, hreflang, Open Graph/Twitter, generated OG images; JSON-LD Florist, Organization, WebSite, Product, BreadcrumbList, FAQPage; sitemap and robots.
+- API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles. No dashboard UI yet.
 - Accessibility: WCAG AA contrast, skip link, landmarks, focus management in dialogs, 44px tap areas, reduced motion; axe reports 0 issues (last full run before the delivery change).
 
 ## 7. Roadmap
@@ -163,7 +168,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Shared package (@wildbloom/shared: zod schemas + types)
 - ✅ Express foundation (apps/api)
 - ✅ Database (PostgreSQL in Docker + Prisma)
-- ⏳ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
+- ✅ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
 - ⏳ Public API + checkout (server-side prices, cutoff check, transactional orders, price snapshots)
 - ⏳ Connect storefront (`DATA_SOURCE=mock|api`)
 - ⏳ Dashboard foundation (`/admin`, FR/EN)
@@ -198,13 +203,14 @@ npm run test:e2e       # builds, then Playwright journeys + axe (run `npx playwr
 npm run test:visual    # needs a build and a local baseline (npm run test:visual:baseline)
 ```
 
-- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`, `DATABASE_URL`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` (seed only); root `.env` → `POSTGRES_USER/PASSWORD/DB/PORT` for Docker Compose (keep it in step with `DATABASE_URL`); all documented in `apps/api/.env.example` and validated at startup.
+- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`, `DATABASE_URL`, `JWT_SECRET` (32+ random chars), `JWT_EXPIRES_IN` (e.g. `7d`), `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` (seed only); root `.env` → `POSTGRES_USER/PASSWORD/DB/PORT` for Docker Compose (keep it in step with `DATABASE_URL`); all documented in `apps/api/.env.example` and validated at startup.
 - Docker: `docker-compose.yml` at the root runs Postgres 17 only; `docker compose down -v` deletes the data volume.
 
 ## 9. Known issues / TODO
 
 - SCSS abstracts fix (relative `@use` paths, commit `fd07cec`): only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
-- API: `strictLimiter` is defined but not mounted yet (login/checkout routes come later); no production build step yet.
+- API: no production build step yet. `strictLimiter` counts per IP in memory (resets on restart, not shared between instances).
+- Auth: no "forgot password" flow and no user management endpoints yet (dashboard phases). Cookie domain for an API on a subdomain is decided at deployment.
 - Database credentials live twice locally (root `.env` for Docker, `DATABASE_URL` in `apps/api/.env`); change both together.
 - The storefront still reads mock files; the database is not used by the site until the `DATA_SOURCE` phase. Seed SEO title/description columns are empty (the storefront builds them).
 - Dev server occasionally logs "Unexpected end of JSON input" while pages still load (seen before the monorepo too; cause unknown).
@@ -220,6 +226,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 4 (database) done. PostgreSQL 17 in Docker Compose, Prisma 7 schema (29 tables: users, catalogue + translations, links, time slots, store settings, customers, orders with snapshots and status history), first migration `init`, idempotent seed from the storefront data (20 products, 4 add-ons, 6 categories, 7 occasions, 3 time slots, settings, OWNER account with bcrypt hash), `db:*` and `setup` scripts, Prisma singleton used only by services, `/api/health` reports the database (200 connected / 503 unreachable, checked live). 19 API + 114 web unit tests pass.
+2026-11-14: Phase 5 (auth) done. Login/logout/me/change-password endpoints, JWT in an httpOnly `wb_session` cookie, `requireAuth` + `requireRole`, generic login error, rate limits on login and change-password, `passwordChangedAt` migration (password change signs out other sessions), shared `loginSchema`/`changePasswordSchema`/`AuthUser`. Checked live against the seeded owner (wrong password 401, login 200 with httpOnly cookie, me 200, logout, me 401). 33 API + 114 web unit tests pass; typecheck, lint, Prettier clean. Phases 5–8 brief: stop after each phase for review.
 
-Next step: Phase 5 — Auth (email + password with bcrypt, JWT in httpOnly cookie, roles OWNER/STAFF, mount `strictLimiter` on login).
+Next step: Phase 6 — public API (products with filters/sort/pagination, product by slug with other-locale slug, categories, occasions, add-ons, public settings, delivery slots by date), shapes matching `@wildbloom/shared`, cache headers.
