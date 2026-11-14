@@ -4,7 +4,9 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. Today it is a **frontend-only Next.js storefront with mock data**: no backend, database, auth or dashboard exist yet. Version 1.1.0 on `master`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. Today it is a **frontend-only Next.js storefront with mock data**: no backend, database, auth or dashboard exist yet. Version 1.1.0 on `main`.
+
+**GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
 ## 2. Tech stack
 
@@ -76,6 +78,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-13: Delivery: no zones. One fee for the whole city: `delivery.city`, `delivery.fee` = 30 MAD, `delivery.freeAbove` = 500 MAD (free when subtotal >= 500). City always from config.
 - 2026-11-13: Florist JSON-LD `areaServed` = the city only.
 - 2026-11-13: Tests, builds, e2e and Lighthouse only at big milestones or when asked.
+- 2026-11-14: Code hosted in a private GitHub repo (`zaydinani/wildbloom`); default branch renamed `master` → `main`, full history kept.
 - 2026-11-13: SCSS abstracts import each other with explicit relative paths (`@use './variables'`), because the dev server failed to resolve bare names.
 - Planned (not built): monorepo with npm workspaces (`apps/web`, `apps/api`, `packages/shared` with zod schemas + types).
 - Planned: Express + TypeScript API in `apps/api`, PostgreSQL in Docker, Prisma ORM.
@@ -83,7 +86,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - Planned: auth with email + password (bcrypt), JWT in httpOnly cookie, roles OWNER and STAFF.
 - Planned: dashboard in `apps/web` under `/admin`, FR and EN. Page order: orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users.
 - Planned: storefront `DATA_SOURCE=mock|api` switch.
-- Planned: deployment — web on Vercel, API on Render or Railway, Postgres on Neon or Supabase, API on a subdomain; private GitHub repo.
+- Planned: deployment — web on Vercel, API on Render or Railway, Postgres on Neon or Supabase, API on a subdomain.
 
 ## 5. Rules and conventions
 
@@ -97,7 +100,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - **Data layer**: components only use `src/lib/data` functions, never `src/data` files.
 - **Money**: never use floats or plain numbers for prices; use `lib/money` helpers and `formatMoney`.
 - **Testing**: run tests, builds, e2e or Lighthouse only at big milestones or when asked. During normal work, at most `npm run typecheck` when types or shared code change. Report results as a short summary.
-- **Git**: commit only when asked; branch first when on `master`. No remote yet.
+- **Git**: commit only when asked; branch first when on `main`. Commit and push to GitHub (`origin`) at the end of each phase.
 
 ## 6. Features (working today)
 
@@ -125,7 +128,8 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ⏳ Dashboard pages (orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users)
 - ⏳ Images (upload/storage)
 - ⏳ Tests (API + dashboard)
-- ⏳ Docs + deployment (Vercel, Render/Railway, Neon/Supabase, API subdomain, private GitHub repo)
+- ✅ Private GitHub repo
+- ⏳ Docs + deployment (Vercel, Render/Railway, Neon/Supabase, API subdomain)
 
 ## 8. How to run
 
@@ -150,7 +154,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 - Full test suite not run since the delivery change and the SCSS fix; visual baselines still show the old zone design (recapture when testing).
 - Lighthouse mobile performance 72–88 (a11y/best practices/SEO 100); remaining cost is JS start-up, fonts and photos.
 - Replace the 31 Unsplash demo photos before selling (licence restricts resale). Add a licence file for buyers. Social icons are trademarks.
-- No git remote yet; GitHub repo not created.
 - Open question: remove `robots.txt` `Disallow` for private pages and rely on `noindex`?
 - Open question: remove the shop `loading.tsx` until there is a real database (no-JS visitors may see skeletons)?
 - Hidden `/styleguide` scrolls sideways on phones.
@@ -160,6 +163,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-13: Replaced delivery zones with one city-wide fee (commit `75ce7dd`, merged to `master`), saved the "tests only at milestones" rule, fixed a dev-server SCSS error by making abstracts imports relative, and created this file (both in commit `fd07cec` on `master`).
+2026-11-14: Added `dist`, `coverage` and `/blob-report/` to `.gitignore`, scanned for secrets (none), renamed `master` to `main` and pushed the full history to the new private repo https://github.com/zaydinani/wildbloom.
 
 Next step: start the monorepo phase (move the storefront to `apps/web`, add `apps/api` and `packages/shared` with npm workspaces).
