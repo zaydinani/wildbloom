@@ -4,7 +4,7 @@ import { MAX_LINE_QUANTITY } from './cart';
 import { idSchema, variantSizeSchema } from './catalog';
 import type { TimeOfDay } from './delivery';
 import { localeSchema, type Locale } from './locale';
-import type { Money } from './money';
+import { moneySchema, type Money } from './money';
 
 /*
  * Checkout and order contracts. Validation messages are translation keys
@@ -55,9 +55,13 @@ export function deliveryDetailsSchema(localPhonePattern: string) {
   });
 }
 
+/** Most lines one order can hold (a real cart is far below this). */
+export const MAX_ORDER_LINES = 50;
+
 /**
  * What a client sends to place an order. It carries no prices: the server
- * looks them up and computes every total itself.
+ * looks them up and computes every total itself. Unknown fields (a "price" a
+ * tampered client adds) are dropped.
  */
 export function orderInputSchema(localPhonePattern: string) {
   return z.object({
@@ -69,13 +73,53 @@ export function orderInputSchema(localPhonePattern: string) {
         z.object({
           productId: idSchema,
           size: variantSizeSchema,
-          addOnIds: z.array(idSchema),
+          addOnIds: z.array(idSchema).max(20),
           quantity: z.number().int().min(1).max(MAX_LINE_QUANTITY),
         }),
       )
-      .min(1),
+      .min(1)
+      .max(MAX_ORDER_LINES),
+    /**
+     * The total the customer saw. Never used to charge: when it differs from the
+     * server's total the order is refused with PRICE_CHANGED, so nobody pays a
+     * price they weren't shown.
+     */
+    expectedTotal: moneySchema.optional(),
   });
 }
+
+/**
+ * Sent in the `Idempotency-Key` header: one random key per checkout attempt
+ * (e.g. crypto.randomUUID()). Sending the same key again returns the same order
+ * instead of creating a second one (double clicks, retries after a timeout).
+ */
+export const idempotencyKeySchema = z
+  .string()
+  .regex(/^[A-Za-z0-9_-]{16,100}$/, 'Use 16–100 letters, digits, dashes or underscores.');
+
+/**
+ * Why an order was refused. The storefront translates these codes
+ * (checkout.errors.<code>); `details` says which product or line.
+ */
+export const orderErrorCodes = [
+  /** A product is missing, inactive or out of stock. details: { productId } */
+  'PRODUCT_UNAVAILABLE',
+  /** The size doesn't exist for that product. details: { productId, size } */
+  'VARIANT_UNAVAILABLE',
+  /** An add-on is inactive or not offered with that product. details: { productId, addOnId } */
+  'ADD_ON_UNAVAILABLE',
+  /** Today's same-day cutoff has passed. */
+  'CUTOFF_PASSED',
+  /** The date can't be booked (past, too far ahead, or a closed day). */
+  'DATE_UNAVAILABLE',
+  /** The time slot is inactive, unknown, or starts too soon. */
+  'SLOT_UNAVAILABLE',
+  /** The total differs from `expectedTotal`. details: { total } */
+  'PRICE_CHANGED',
+  /** The idempotency key was already used for a different order. */
+  'IDEMPOTENCY_KEY_REUSED',
+] as const;
+export type OrderErrorCode = (typeof orderErrorCodes)[number];
 
 export type OrderInput = z.output<ReturnType<typeof orderInputSchema>>;
 

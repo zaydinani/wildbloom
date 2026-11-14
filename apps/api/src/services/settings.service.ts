@@ -37,6 +37,7 @@ export async function getPublicSettings(): Promise<PublicSettings> {
     timeZone: settings.timezone,
     contact: { phone: settings.phone, email: settings.email, whatsapp: settings.whatsappNumber },
     address: { streetAddress: settings.streetAddress, postalCode: settings.postalCode, city },
+    localPhonePattern: settings.localPhonePattern,
     hours: hoursColumn.parse(settings.openingHours),
     delivery: {
       sameDayCutoff: settings.sameDayCutoff as TimeOfDay,

@@ -216,6 +216,7 @@ describe('GET /api/settings', () => {
         postalCode: siteConfig.location.postalCode,
         city: siteConfig.location.city,
       },
+      localPhonePattern: siteConfig.location.localPhonePattern,
       hours: siteConfig.hours,
       delivery: siteConfig.delivery,
     });

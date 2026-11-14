@@ -1,33 +1,27 @@
+import {
+  amountToFreeDelivery as sharedAmountToFreeDelivery,
+  getDeliveryFee as sharedGetDeliveryFee,
+  type DeliveryPricing,
+  type Money,
+} from '@wildbloom/shared';
 import { siteConfig } from '@/config/site.config';
-import type { Money, SiteConfig } from '@/config/types';
-import { addMoney, compareMoney, money, multiplyMoney, subtractMoney, sumMoney } from '@/lib/money';
-import type { CartLine } from './types';
 
-/** The delivery settings that affect prices. */
-export type DeliveryPricing = Pick<SiteConfig['delivery'], 'fee' | 'freeAbove'>;
+/*
+ * Cart totals. The pricing rules live in @wildbloom/shared so the API prices
+ * orders with exactly the same code; here they default to this shop's settings.
+ */
 
-export { MAX_LINE_QUANTITY } from '@wildbloom/shared';
+export {
+  cartLineKey,
+  cartSubtotal,
+  lineTotal,
+  lineUnitTotal,
+  MAX_LINE_QUANTITY,
+  orderTotal,
+} from '@wildbloom/shared';
+export type { DeliveryPricing } from '@wildbloom/shared';
 
-/** Stable identity of a product + size + add-ons combination. */
-export function cartLineKey(productId: string, size: string, addOnIds: string[]): string {
-  return [productId, size, [...addOnIds].sort().join('+')].join(':');
-}
-
-/** Price of one item including its add-ons. */
-export function lineUnitTotal(line: CartLine): Money {
-  return line.addOns.reduce((sum, addOn) => addMoney(sum, addOn.price), line.unitPrice);
-}
-
-export function lineTotal(line: CartLine): Money {
-  return multiplyMoney(lineUnitTotal(line), line.quantity);
-}
-
-/** `currency` is what an empty cart adds up to. */
-export function cartSubtotal(lines: CartLine[], currency: string): Money {
-  return sumMoney(lines.map(lineTotal), currency);
-}
-
-export function cartItemCount(lines: CartLine[]): number {
+export function cartItemCount(lines: { quantity: number }[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
@@ -39,10 +33,7 @@ export function getDeliveryFee(
   subtotal: Money,
   pricing: DeliveryPricing = siteConfig.delivery,
 ): Money {
-  const { fee, freeAbove } = pricing;
-  return freeAbove !== null && compareMoney(subtotal, freeAbove) >= 0
-    ? money(0, fee.currency)
-    : fee;
+  return sharedGetDeliveryFee(subtotal, pricing);
 }
 
 /** Amount left to reach free delivery, or null when it's disabled, reached or already free. */
@@ -50,14 +41,5 @@ export function amountToFreeDelivery(
   subtotal: Money,
   pricing: DeliveryPricing = siteConfig.delivery,
 ): Money | null {
-  const { fee, freeAbove } = pricing;
-  if (freeAbove === null || fee.amount === 0 || compareMoney(subtotal, freeAbove) >= 0) {
-    return null;
-  }
-  return subtractMoney(freeAbove, subtotal);
-}
-
-/** What the customer pays. */
-export function orderTotal(subtotal: Money, fee: Money): Money {
-  return addMoney(subtotal, fee);
+  return sharedAmountToFreeDelivery(subtotal, pricing);
 }

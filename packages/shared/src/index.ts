@@ -7,5 +7,6 @@ export * from './delivery';
 export * from './locale';
 export * from './money';
 export * from './order';
+export * from './pricing';
 export * from './schedule';
 export * from './store';

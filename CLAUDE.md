@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route with database check, security, errors, tests) with a PostgreSQL database (Docker) and Prisma schema seeded from the storefront mock data; the storefront still reads mock files. Admin auth (login, session cookie, roles) and the public read API (catalogue, settings, delivery slots) exist; checkout, the storefront connection and the dashboard UI don't exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; today it contains only the **frontend Next.js storefront with mock data** (`apps/web`). The backend has started: `apps/api` is an Express foundation (health route with database check, security, errors, tests) with a PostgreSQL database (Docker) and Prisma schema seeded from the storefront mock data; the storefront still reads mock files. Admin auth (login, session cookie, roles) the public read API (catalogue, settings, delivery slots) and the checkout endpoint (`POST /api/orders`) exist; the storefront doesn't call the API yet and the dashboard UI doesn't exist. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -33,7 +33,7 @@ docker-compose.yml   Local PostgreSQL 17 (named volume, healthcheck, port from r
 .env.example         Root env for Docker Compose (POSTGRES_USER/PASSWORD/DB/PORT)
 .prettierrc          Prettier config for the whole repo
 docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
-packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order, auth, api query schemas, schedule = delivery cutoff/slot rules, store = public settings). Ships TS source; web lists it in transpilePackages
+packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order, auth, api query schemas, schedule = delivery cutoff/slot rules, store = public settings, money arithmetic, pricing = line/subtotal/fee/total). Ships TS source; web lists it in transpilePackages
 apps/web/            The storefront. Paths below are inside it:
   package.json       @wildbloom/web
   next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
@@ -44,8 +44,8 @@ src/
   config/              site.config.ts (shop, location, delivery), shop.config.ts, nav.ts, money.ts (currency), types.ts
   data/                Mock content (products, categories, occasions, add-ons, taxonomy, page images)
   lib/data/            ONLY access to data: getProducts()… + catalogue.ts (validates mock data with the shared schemas at load) + schemas.ts (storefront-only: shopMoneySchema, page content)
-  lib/money/           Money arithmetic (refuses to mix currencies)
-  lib/cart/            Cart types, totals, getDeliveryFee() (pure)
+  lib/money/           Re-exports the shared money arithmetic (refuses to mix currencies)
+  lib/cart/            Cart types; re-exports the shared pricing, getDeliveryFee()/amountToFreeDelivery() default to siteConfig
   lib/delivery/        Re-exports the shared schedule rules + date formatting
   lib/orders/          Order types + OrderRepository (sessionStorage implementation)
   lib/seo/             buildMetadata, productTitle, JSON-LD builders, URL helpers
@@ -68,9 +68,9 @@ apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside 
   src/server.ts      Listens; graceful shutdown on SIGTERM/SIGINT
   src/routes/        Route definitions only (index.ts mounts each feature under /api)
   src/controllers/   Read request, call service, send response
-  src/services/      Business logic; the only layer that imports prisma (database, auth, catalogue = products/taxonomy/add-ons mapped to shared types, settings = public settings + delivery availability)
+  src/services/      Business logic; the only layer that imports prisma (database, auth, catalogue = products/taxonomy/add-ons mapped to shared types, settings = public settings + delivery availability, order = checkout, notification = notifyNewOrder log line)
   src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger, auth (requireAuth, requireRole, currentUser), cache (cacheFor)
-  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter), password.ts (bcrypt hash/verify), session.ts (JWT cookie set/clear/read), localized.ts (translation rows → { fr, en })
+  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter), password.ts (bcrypt hash/verify), session.ts (JWT cookie set/clear/read), localized.ts (translation rows → { fr, en }), orderNumber.ts, fingerprint.ts (SHA-256 of a request body)
   src/generated/     Prisma client output (git-ignored; `prisma generate` runs on npm install)
   prisma.config.ts   Prisma 7 config: loads .env, schema path, migrations path, seed command, datasource URL
   prisma/schema.prisma, prisma/migrations/  Database schema + SQL migrations
@@ -134,7 +134,13 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: Delivery scheduling (`shopClock`, `getDeliveryDays`, `getSlotsFor`, `isValidDelivery`, new `getDeliveryOptions`, `isoDateSchema`) moved to `@wildbloom/shared/schedule`; web `lib/delivery/schedule.ts` re-exports it and keeps the date formatting. `OpeningHours`, `ProductSort`, `ProductList` moved to shared and re-exported by web.
 - 2026-11-14: Cache headers on public GETs: `public, max-age=60, stale-while-revalidate=300` (catalogue), 300 s (settings), 30 s (delivery slots, as they change with the clock; checkout re-checks).
 - 2026-11-14: Integration tests run against a separate `<DATABASE_URL db>_test` database recreated every run (guard refuses any name not ending in `_test`); `npm test` stays Docker-free.
-- Planned: orders created server-side in one transaction; server recalculates prices, checks cutoff, stores price snapshots.
+- 2026-11-14: Checkout `POST /api/orders`. Body = shared `orderInputSchema(localPhonePattern)` (locale, customer, delivery, lines of productId/size/addOnIds/quantity, max 50 lines, optional `expectedTotal`); unknown fields such as prices are dropped. The body is validated in the service because the phone rule is a shop setting (`StoreSettings.localPhonePattern`, also in `PublicSettings`). Returns `{ order }` in the shared `Order` shape (201, or 200 + `Idempotent-Replayed: true` on replay).
+- 2026-11-14: Order checks, in order: idempotent replay → delivery (`CUTOFF_PASSED`, `DATE_UNAVAILABLE`, `SLOT_UNAVAILABLE`, all 409) → products (`PRODUCT_UNAVAILABLE` 409 for missing/inactive/out of stock; `VARIANT_UNAVAILABLE`, `ADD_ON_UNAVAILABLE` 422, with `details`) → prices from the database with the shared `priceOrder` → `PRICE_CHANGED` (409, `details.total`) when `expectedTotal` differs. Codes listed in shared `orderErrorCodes` for translation. A duplicated add-on id is charged once.
+- 2026-11-14: Money arithmetic and pricing (`lineUnitTotal`, `lineTotal`, `cartSubtotal`, `getDeliveryFee`, `amountToFreeDelivery`, `orderTotal`, `priceOrder`) and `cartLineKey` moved to `@wildbloom/shared`; web re-exports them (fee functions default to siteConfig).
+- 2026-11-14: One transaction: customer upserted by phone (name/email updated), order with snapshots (product name, image URL, variant label, unit price, line total, add-on names/prices, time slot), items, first `OrderStatusHistory` (null → PENDING). Order number `WB-YYMMDD-XXXX` (shop date + 4 chars without 0/O/1/I), retried up to 5 times on a duplicate. Snapshot names are in the order's language (the response repeats them for both locales).
+- 2026-11-14: Idempotency: optional `Idempotency-Key` header (16–100 chars), stored unique on `Order` with a SHA-256 of the body (minus `expectedTotal`); same key + same body → the earlier order, same key + different body → 422 `IDEMPOTENCY_KEY_REUSED`; two simultaneous requests are resolved by the unique constraint. Prisma 7 + pg adapter reports duplicates by constraint name (`Order_<field>_key`) in `error.meta`.
+- 2026-11-14: `orderLimiter` (10 / 15 min per IP) is its own counter, separate from login's `strictLimiter`. `notifyNewOrder()` logs `order.created` with number, total, date, slot, item count and locale only (no contact details or address); it never throws.
+- 2026-11-14: `prisma migrate dev` refuses to run non-interactively when it shows a warning; then generate the SQL with `prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --script` into a new migration folder, review it, and apply with `prisma migrate deploy` (done for `order_idempotency`).
 - 2026-11-14: Auth: `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`, `POST /api/auth/change-password`. JWT (HS256 pinned, only `sub` = user id) in cookie `wb_session`: httpOnly, `sameSite: lax`, `path: /`, `secure` in production, max-age = `JWT_EXPIRES_IN` (default 7d). `JWT_SECRET` must be 32+ chars; the `.env.example` placeholder is refused in production.
 - 2026-11-14: Login answers wrong email, wrong password and disabled account with the same 401 `INVALID_CREDENTIALS`, and compares against a dummy hash for unknown emails so timing doesn't reveal accounts. `strictLimiter` (10 / 15 min per IP) on login and change-password. Errors: 401 `UNAUTHENTICATED`, 403 `FORBIDDEN`, 400 `INVALID_CURRENT_PASSWORD`.
 - 2026-11-14: `User.passwordChangedAt` (migration `user_password_changed_at`): sessions issued before it are rejected, so changing the password signs out other devices; the current one gets a new cookie. `requireAuth` reloads the user on every request (must exist and be active). `requireRole(role)`: OWNER passes every role check.
@@ -166,7 +172,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - WhatsApp: floating button, "Order via WhatsApp" on products, order recap from the confirmation page.
 - Pages: home, shop, product, occasions, cart, wishlist, checkout, confirmation, about, contact (form → WhatsApp, map), FAQ, delivery, 404, error pages, hidden styleguide.
 - SEO: metadata, canonical, hreflang, Open Graph/Twitter, generated OG images; JSON-LD Florist, Organization, WebSite, Product, BreadcrumbList, FAQPage; sitemap and robots.
-- API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles; public catalogue (products with filters/sort/pagination, product by slug, categories, occasions, add-ons, flower types, colours), public settings and delivery slots by date. The storefront doesn't call it yet. No dashboard UI yet.
+- API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles; public catalogue (products with filters/sort/pagination, product by slug, categories, occasions, add-ons, flower types, colours), public settings and delivery slots by date; checkout `POST /api/orders` (server-side prices, delivery checks, one transaction with snapshots, idempotency key, rate limit, translatable error codes, new-order log). The storefront doesn't call it yet. No dashboard UI yet.
 - Accessibility: WCAG AA contrast, skip link, landmarks, focus management in dialogs, 44px tap areas, reduced motion; axe reports 0 issues (last full run before the delivery change).
 
 ## 7. Roadmap
@@ -179,7 +185,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Database (PostgreSQL in Docker + Prisma)
 - ✅ Auth (email + password, bcrypt, JWT httpOnly cookie, OWNER/STAFF)
 - ✅ Public API (catalogue, settings, delivery slots)
-- ⏳ Checkout endpoint (server-side prices, cutoff check, transactional orders, price snapshots)
+- ✅ Checkout endpoint (server-side prices, cutoff check, transactional orders, price snapshots, idempotency)
 - ⏳ Connect storefront (`DATA_SOURCE=mock|api`)
 - ⏳ Dashboard foundation (`/admin`, FR/EN)
 - ⏳ Dashboard pages (orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users)
@@ -222,6 +228,7 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 - SCSS abstracts fix (relative `@use` paths, commit `fd07cec`): only the home page was checked in dev; the root cause of the dev-only resolution error is unknown.
 - API: no production build step yet. `strictLimiter` counts per IP in memory (resets on restart, not shared between instances).
 - Public API: link tables have no position column, so a product's category/occasion/flower/colour ids come back in the linked table's order, not the authoring order (no visible effect today). Related products and the price-range bounds have no endpoint yet (needed in the storefront-connection phase).
+- Orders: the dev database holds one live-check order (`WB-261114-VRTC`, customer "Live Check"); `npm run db:reset` clears it. A product whose currency differs from the shop's makes checkout fail with a 500 (money refuses to mix currencies). Notifications are only a log line.
 - Auth: no "forgot password" flow and no user management endpoints yet (dashboard phases). Cookie domain for an API on a subdomain is decided at deployment.
 - Database credentials live twice locally (root `.env` for Docker, `DATABASE_URL` in `apps/api/.env`); change both together.
 - The storefront still reads mock files; the database is not used by the site until the `DATA_SOURCE` phase. Seed SEO title/description columns are empty (the storefront builds them).
@@ -238,6 +245,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 6 (public API) done. Products (filters, sort, pagination, ids), product by slug with `slugs` per language, categories, occasions, add-ons, flower types, colours, public settings, delivery slots by date; `Product.active` migration; schedule rules moved to `@wildbloom/shared`; cache headers; integration suite on a fresh `wildbloom_test` database with parity tests proving the API returns the same products, order and shapes as the storefront's mock data. Fixed on the way: an empty `date` gave a 500 (now 400). 33 API unit + 32 integration + 114 web unit tests pass; typecheck, lint, Prettier clean. Phase 5 (auth) merged to main. Phases 5–8 brief: stop after each phase for review.
+2026-11-14: Phase 7 (checkout) done. `POST /api/orders` with server-side prices (shared money + pricing functions now used by both apps), delivery date/slot/cutoff checks, product/variant/add-on checks, PRICE_CHANGED against the total the customer saw, one transaction (customer upsert, order with snapshots, items, first status), order numbers with retry, idempotency key with request fingerprint, separate order rate limit, translatable error codes, notifyNewOrder log. Migration `order_idempotency` (idempotency key + hash, item image snapshot, store phone pattern). Checked live (order WB-261114-VRTC, 150 + 30 MAD, log line). 33 API unit + 48 integration + 114 web unit tests pass; typecheck, lint, Prettier clean. Phase 6 merged to main. Phases 5–8 brief: stop after each phase for review.
 
-Next step: Phase 7 — `POST /api/orders` (server-side prices, move price/fee functions to shared, cutoff + slot check, one transaction with snapshots, order number with retry, idempotency key, strict rate limit, translatable error codes, `notifyNewOrder()` log).
+Next step: Phase 8 — connect the storefront (`DATA_SOURCE=mock|api`, lib/data via the API with Next caching + revalidation tags, protected `POST /api/revalidate`, settings from the API, checkout to `POST /api/orders` with idempotency key and translated errors, cart reconciliation, API-down states), then the full test suite and manual checks in both modes.

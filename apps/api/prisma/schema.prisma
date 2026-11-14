@@ -402,6 +402,8 @@ model StoreSettings {
   email             String
   streetAddress     String
   postalCode        String
+  /// Regex for local phone numbers; the recipient's phone must match (Morocco by default).
+  localPhonePattern String   @default("^(?:\\+212|00212|0)[5-7]\\d{8}$")
   /// [{ days: ["Mo", …], opens: "09:00", closes: "20:00" }]
   openingHours      Json
   createdAt         DateTime @default(now())
@@ -428,6 +430,10 @@ model Order {
   id                   String               @id @default(cuid())
   /// Human-friendly reference, e.g. "WB-261114-7K3F".
   number               String               @unique
+  /// Sent by the client once per checkout attempt: a repeat returns this order instead of a new one.
+  idempotencyKey       String?              @unique
+  /// Fingerprint of the request body, to refuse a reused key with a different order.
+  requestHash          String?
   customerId           String
   customer             Customer             @relation(fields: [customerId], references: [id], onDelete: Restrict)
   status               OrderStatus          @default(PENDING)
@@ -473,6 +479,8 @@ model OrderItem {
   productId    String?
   product      Product?         @relation(fields: [productId], references: [id], onDelete: SetNull)
   productName  String
+  /// Main image at the time of the order, for the confirmation page and the dashboard.
+  imageUrl     String?
   variantSize  VariantSize
   variantLabel String
   /// Variant price, without add-ons.

@@ -276,6 +276,7 @@ async function seedDelivery(tx: Tx) {
     email: contact.email,
     streetAddress: location.streetAddress,
     postalCode: location.postalCode,
+    localPhonePattern: location.localPhonePattern,
     // Copied into plain objects: Prisma's Json input type does not accept interfaces.
     openingHours: siteConfig.hours.map(({ days, opens, closes }) => ({ days, opens, closes })),
   };
