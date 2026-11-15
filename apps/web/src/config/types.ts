@@ -25,6 +25,8 @@ export interface SiteConfig {
     country: Localized;
     /** ISO 3166-1 alpha-2 code. */
     countryCode: string;
+    /** International dialling code without + (Morocco: 212). Turns local numbers (06…) into WhatsApp links. */
+    callingCode: string;
     streetAddress: string;
     postalCode: string;
     geo: { latitude: number; longitude: number };

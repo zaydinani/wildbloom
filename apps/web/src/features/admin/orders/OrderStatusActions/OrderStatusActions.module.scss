@@ -1,0 +1,18 @@
+@use 'abstracts' as *;
+
+.orderStatusActions {
+  @include flex-column;
+  gap: space(4);
+}
+
+.orderStatusActionsButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
+
+.orderStatusActionsDone {
+  @include text(sm);
+  margin: 0;
+  color: color(text-muted);
+}

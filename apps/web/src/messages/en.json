@@ -816,6 +816,120 @@
       "title": "The dashboard isn’t responding",
       "text": "The shop’s server can’t be reached right now. Try again in a moment.",
       "retry": "Try again"
+    },
+    "orderStatus": {
+      "PENDING": "Pending",
+      "CONFIRMED": "Confirmed",
+      "PREPARING": "Preparing",
+      "OUT_FOR_DELIVERY": "Out for delivery",
+      "DELIVERED": "Delivered",
+      "CANCELLED": "Cancelled"
+    },
+    "orders": {
+      "title": "Orders",
+      "count": "{count, plural, =0 {No orders} one {# order} other {# orders}}",
+      "empty": "No orders match these filters.",
+      "columns": {
+        "number": "No.",
+        "status": "Status",
+        "delivery": "Delivery",
+        "customer": "Customer",
+        "createdAt": "Placed",
+        "items": "Items",
+        "total": "Total"
+      },
+      "sort": {
+        "ascending": "sorted ascending",
+        "descending": "sorted descending"
+      },
+      "pagination": {
+        "nav": "Order pages",
+        "previous": "Previous page",
+        "next": "Next page",
+        "page": "Page {page}"
+      },
+      "filters": {
+        "search": "Search",
+        "searchPlaceholder": "Order number, name or phone",
+        "clearSearch": "Clear the search",
+        "status": "Status",
+        "allStatuses": "All statuses",
+        "from": "Placed from",
+        "to": "Placed until",
+        "deliveryDate": "Delivery day",
+        "today": "Today’s deliveries",
+        "reset": "Clear filters"
+      },
+      "detail": {
+        "metaTitle": "Order {number}",
+        "back": "All orders",
+        "placedOn": "Placed on {date}",
+        "print": "Print the delivery slip",
+        "whatsappCustomer": "WhatsApp customer",
+        "whatsappRecipient": "WhatsApp recipient",
+        "items": "Items",
+        "subtotal": "Subtotal",
+        "deliveryFee": "Delivery",
+        "free": "Free",
+        "total": "Total",
+        "payment": "Paid in cash on delivery.",
+        "delivery": "Delivery",
+        "when": "When",
+        "recipient": "Recipient",
+        "address": "Address",
+        "instructions": "Directions",
+        "giftMessage": "Gift card",
+        "anonymous": "Anonymous card: don’t name the sender.",
+        "none": "—",
+        "customer": "Customer",
+        "name": "Name",
+        "phone": "Phone",
+        "email": "Email",
+        "status": "Status",
+        "history": "History",
+        "byCheckout": "website (order)",
+        "placedOnline": "Order placed on the website"
+      },
+      "actions": {
+        "note": "Note (optional)",
+        "noteHint": "Kept in the history with the next status change.",
+        "to": {
+          "CONFIRMED": "Confirm",
+          "PREPARING": "Start preparing",
+          "OUT_FOR_DELIVERY": "Hand to the courier",
+          "DELIVERED": "Mark as delivered",
+          "CANCELLED": "Cancel the order"
+        },
+        "final": "This order is finished: its status can’t change any more.",
+        "cancelTitle": "Cancel this order?",
+        "cancelText": "The customer won’t be delivered. This can’t be undone.",
+        "cancelConfirm": "Yes, cancel",
+        "cancelKeep": "Keep the order",
+        "close": "Close"
+      },
+      "notes": {
+        "label": "Internal notes",
+        "hint": "Seen by the team only, never by the customer.",
+        "save": "Save the notes",
+        "saved": "Notes saved"
+      },
+      "errors": {
+        "title": "Couldn’t do that",
+        "INVALID_STATUS_TRANSITION": "This status change isn’t allowed from the current status.",
+        "ORDER_CHANGED": "Someone changed this order meanwhile. The page has been updated.",
+        "ORDER_NOT_FOUND": "This order no longer exists.",
+        "VALIDATION_ERROR": "The text is too long.",
+        "UNAVAILABLE": "The server isn’t responding. Try again in a moment."
+      },
+      "whatsapp": {
+        "customer": "Hello {name}, this is {shop}. About your order {number}: ",
+        "recipient": "Hello {name}, this is {shop}. We have flowers to deliver to you (order {number}) on {date}, between {start} and {end}."
+      },
+      "slip": {
+        "title": "Delivery slip {number}",
+        "from": "From {name}",
+        "anonymous": "Anonymous card"
+      }
     }
   }
 }

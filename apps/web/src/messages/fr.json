@@ -816,6 +816,120 @@
       "title": "Le tableau de bord ne répond pas",
       "text": "Le serveur de la boutique est injoignable pour le moment. Réessayez dans un instant.",
       "retry": "Réessayer"
+    },
+    "orderStatus": {
+      "PENDING": "En attente",
+      "CONFIRMED": "Confirmée",
+      "PREPARING": "En préparation",
+      "OUT_FOR_DELIVERY": "En livraison",
+      "DELIVERED": "Livrée",
+      "CANCELLED": "Annulée"
+    },
+    "orders": {
+      "title": "Commandes",
+      "count": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+      "empty": "Aucune commande ne correspond à ces filtres.",
+      "columns": {
+        "number": "N°",
+        "status": "Statut",
+        "delivery": "Livraison",
+        "customer": "Client",
+        "createdAt": "Passée le",
+        "items": "Articles",
+        "total": "Total"
+      },
+      "sort": {
+        "ascending": "tri croissant",
+        "descending": "tri décroissant"
+      },
+      "pagination": {
+        "nav": "Pages des commandes",
+        "previous": "Page précédente",
+        "next": "Page suivante",
+        "page": "Page {page}"
+      },
+      "filters": {
+        "search": "Rechercher",
+        "searchPlaceholder": "N° de commande, nom ou téléphone",
+        "clearSearch": "Effacer la recherche",
+        "status": "Statut",
+        "allStatuses": "Tous les statuts",
+        "from": "Passée à partir du",
+        "to": "Passée jusqu’au",
+        "deliveryDate": "Jour de livraison",
+        "today": "Livraisons du jour",
+        "reset": "Effacer les filtres"
+      },
+      "detail": {
+        "metaTitle": "Commande {number}",
+        "back": "Toutes les commandes",
+        "placedOn": "Passée le {date}",
+        "print": "Imprimer le bon de livraison",
+        "whatsappCustomer": "WhatsApp client",
+        "whatsappRecipient": "WhatsApp destinataire",
+        "items": "Articles",
+        "subtotal": "Sous-total",
+        "deliveryFee": "Livraison",
+        "free": "Gratuite",
+        "total": "Total",
+        "payment": "Paiement en espèces à la livraison.",
+        "delivery": "Livraison",
+        "when": "Quand",
+        "recipient": "Destinataire",
+        "address": "Adresse",
+        "instructions": "Indications",
+        "giftMessage": "Carte message",
+        "anonymous": "Carte anonyme : ne pas indiquer l’expéditeur.",
+        "none": "—",
+        "customer": "Client",
+        "name": "Nom",
+        "phone": "Téléphone",
+        "email": "E-mail",
+        "status": "Statut",
+        "history": "Historique",
+        "byCheckout": "site (commande)",
+        "placedOnline": "Commande passée sur le site"
+      },
+      "actions": {
+        "note": "Note (facultatif)",
+        "noteHint": "Gardée dans l’historique avec le prochain changement de statut.",
+        "to": {
+          "CONFIRMED": "Confirmer",
+          "PREPARING": "Commencer la préparation",
+          "OUT_FOR_DELIVERY": "Remettre au livreur",
+          "DELIVERED": "Marquer comme livrée",
+          "CANCELLED": "Annuler la commande"
+        },
+        "final": "Cette commande est terminée : son statut ne peut plus changer.",
+        "cancelTitle": "Annuler cette commande ?",
+        "cancelText": "Le client ne sera pas livré. Ce changement ne peut pas être défait.",
+        "cancelConfirm": "Oui, annuler",
+        "cancelKeep": "Garder la commande",
+        "close": "Fermer"
+      },
+      "notes": {
+        "label": "Notes internes",
+        "hint": "Visibles par l’équipe seulement, jamais par le client.",
+        "save": "Enregistrer les notes",
+        "saved": "Notes enregistrées"
+      },
+      "errors": {
+        "title": "Action impossible",
+        "INVALID_STATUS_TRANSITION": "Ce changement de statut n’est pas permis depuis le statut actuel.",
+        "ORDER_CHANGED": "Quelqu’un a modifié cette commande entre-temps. La page a été mise à jour.",
+        "ORDER_NOT_FOUND": "Cette commande n’existe plus.",
+        "VALIDATION_ERROR": "Le texte est trop long.",
+        "UNAVAILABLE": "Le serveur ne répond pas. Réessayez dans un instant."
+      },
+      "whatsapp": {
+        "customer": "Bonjour {name}, c’est {shop}. Au sujet de votre commande {number} : ",
+        "recipient": "Bonjour {name}, c’est {shop}. Nous avons des fleurs à vous livrer (commande {number}) le {date}, entre {start} et {end}."
+      },
+      "slip": {
+        "title": "Bon de livraison {number}",
+        "from": "De la part de {name}",
+        "anonymous": "Carte anonyme"
+      }
     }
   }
 }

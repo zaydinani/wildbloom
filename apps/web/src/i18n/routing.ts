@@ -34,6 +34,7 @@ export const routing = defineRouting({
     '/admin': '/admin',
     '/admin/login': '/admin/login',
     '/admin/orders': '/admin/orders',
+    '/admin/orders/[id]': '/admin/orders/[id]',
     '/admin/products': '/admin/products',
     '/admin/categories': '/admin/categories',
     '/admin/occasions': '/admin/occasions',

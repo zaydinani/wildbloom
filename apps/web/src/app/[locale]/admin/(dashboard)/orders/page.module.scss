@@ -1,0 +1,18 @@
+@use 'abstracts' as *;
+
+.ordersPageNumber {
+  @include text(sm, semibold);
+  color: color(primary);
+  white-space: nowrap;
+}
+
+// Second line inside a cell (time slot, phone).
+.ordersPageMuted {
+  display: block;
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.ordersPagePagination {
+  margin-block-start: space(6);
+}

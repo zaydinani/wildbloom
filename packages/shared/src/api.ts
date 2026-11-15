@@ -17,7 +17,7 @@ const idList = z
   .pipe(z.array(idSchema).max(50));
 
 /** "1"/"true" → true, "0"/"false" → false. */
-const flag = z
+export const flagSchema = z
   .enum(['1', '0', 'true', 'false'])
   .transform((value) => value === '1' || value === 'true');
 
@@ -39,8 +39,8 @@ export const productListQuerySchema = z.object({
   /** Inclusive, in minor units, against the product's lowest price. */
   minPrice: amount.optional(),
   maxPrice: amount.optional(),
-  featured: flag.optional(),
-  inStock: flag.optional(),
+  featured: flagSchema.optional(),
+  inStock: flagSchema.optional(),
   /** Only these products (e.g. the wishlist or the cart). */
   ids: idList.optional(),
   sort: z.enum(productSorts).default('featured'),

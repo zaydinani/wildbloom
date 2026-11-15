@@ -31,6 +31,7 @@ export const siteConfig: SiteConfig = {
     region: { fr: 'Tanger-Tétouan-Al Hoceïma', en: 'Tangier-Tetouan-Al Hoceima' },
     country: { fr: 'Maroc', en: 'Morocco' },
     countryCode: 'MA',
+    callingCode: '212',
     streetAddress: '12 Boulevard Pasteur',
     postalCode: '90000',
     geo: { latitude: 35.7806, longitude: -5.8137 },

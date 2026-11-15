@@ -38,3 +38,19 @@
     padding-inline: space(8);
   }
 }
+
+// Printing (delivery slips): only the page content, no navigation.
+@media print {
+  .adminLayout {
+    display: block;
+    background-color: transparent;
+  }
+
+  .adminLayoutSidebar {
+    display: none;
+  }
+
+  .adminLayoutMain {
+    padding: 0;
+  }
+}

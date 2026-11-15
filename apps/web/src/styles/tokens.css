@@ -39,6 +39,7 @@
   --palette-amber-600: #9e601a;
   --palette-amber-50: #fbf0e1;
   --palette-red-600: #b23a3a;
+  --palette-red-700: #962f2f;
   --palette-red-50: #fbe9e7;
   --palette-blue-600: #3d6a8a;
   --palette-blue-50: #e8f0f5;
@@ -89,6 +90,8 @@
   --color-warning-soft: var(--palette-amber-50);
   --color-danger: var(--palette-red-600);
   --color-danger-soft: var(--palette-red-50);
+  --color-danger-hover: var(--palette-red-700);
+  --color-on-danger: var(--palette-white);
   --color-info: var(--palette-blue-600);
   --color-info-soft: var(--palette-blue-50);
 

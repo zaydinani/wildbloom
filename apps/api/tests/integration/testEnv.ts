@@ -21,4 +21,6 @@ export const testEnv = {
   JWT_SECRET: 'integration-secret-that-is-at-least-32-chars',
   SEED_ADMIN_EMAIL: 'owner@wildbloom.test',
   SEED_ADMIN_PASSWORD: 'integration-password',
+  SEED_STAFF_EMAIL: 'staff@wildbloom.test',
+  SEED_STAFF_PASSWORD: 'integration-staff-password',
 };

@@ -87,6 +87,17 @@
   }
 }
 
+.buttonVariantDanger {
+  background-color: color(danger);
+  color: color(on-danger);
+}
+
+@include on-hover {
+  .buttonVariantDanger:hover:not(:disabled) {
+    background-color: color(danger-hover);
+  }
+}
+
 .buttonVariantOutline {
   background-color: transparent;
   border-color: color(border-strong);
