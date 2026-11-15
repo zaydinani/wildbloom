@@ -5,8 +5,19 @@ import { z } from 'zod';
  * checkout schemas, so the dashboard can show them in French or English.
  */
 
+/**
+ * Name of the httpOnly cookie holding the dashboard session. The API sets it;
+ * the storefront's server reads it to forward it to the API on behalf of the user.
+ */
+export const SESSION_COOKIE = 'wb_session';
+
 export const roles = ['OWNER', 'STAFF'] as const;
 export type Role = (typeof roles)[number];
+
+/** Whether `user` may do what `role` may. Owners may do everything staff may. */
+export function hasRole(user: { role: Role }, role: Role): boolean {
+  return user.role === role || user.role === 'OWNER';
+}
 
 /** A signed-in dashboard user, as the API returns it. Never carries the password hash. */
 export interface AuthUser {

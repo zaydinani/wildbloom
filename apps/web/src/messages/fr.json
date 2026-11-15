@@ -752,5 +752,70 @@
     "text": "Cette page n’a pas pu s’afficher. Réessayez, ou revenez à l’accueil.",
     "retry": "Réessayer",
     "home": "Retour à l’accueil"
+  },
+  "admin": {
+    "meta": {
+      "title": "Tableau de bord",
+      "titleTemplate": "%s · Tableau de bord Wildbloom"
+    },
+    "skipToContent": "Aller au contenu",
+    "nav": {
+      "label": "Navigation du tableau de bord",
+      "overview": "Vue d’ensemble",
+      "orders": "Commandes",
+      "products": "Produits",
+      "categories": "Catégories",
+      "occasions": "Occasions",
+      "addOns": "Suppléments",
+      "delivery": "Livraison",
+      "customers": "Clients",
+      "settings": "Paramètres",
+      "users": "Utilisateurs",
+      "viewShop": "Voir la boutique"
+    },
+    "topbar": {
+      "openMenu": "Ouvrir le menu",
+      "menuTitle": "Menu",
+      "closeMenu": "Fermer le menu",
+      "logout": "Se déconnecter"
+    },
+    "roles": {
+      "OWNER": "Propriétaire",
+      "STAFF": "Équipe"
+    },
+    "login": {
+      "title": "Connexion",
+      "intro": "Accédez au tableau de bord de votre boutique.",
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "submit": "Se connecter",
+      "failedTitle": "Connexion impossible",
+      "errors": {
+        "required": "Ce champ est obligatoire.",
+        "email": "Adresse e-mail invalide.",
+        "tooLong": "Trop long.",
+        "INVALID_CREDENTIALS": "E-mail ou mot de passe incorrect.",
+        "RATE_LIMITED": "Trop de tentatives. Réessayez dans 15 minutes.",
+        "UNAVAILABLE": "Le serveur ne répond pas. Réessayez dans un instant."
+      }
+    },
+    "comingSoon": {
+      "title": "Bientôt disponible",
+      "text": "Cette section arrive dans une prochaine étape."
+    },
+    "forbidden": {
+      "title": "Accès réservé",
+      "text": "Cette section est réservée au propriétaire de la boutique."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "text": "Cette page n’existe pas dans le tableau de bord.",
+      "back": "Retour à la vue d’ensemble"
+    },
+    "error": {
+      "title": "Le tableau de bord ne répond pas",
+      "text": "Le serveur de la boutique est injoignable pour le moment. Réessayez dans un instant.",
+      "retry": "Réessayer"
+    }
   }
 }

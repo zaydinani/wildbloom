@@ -1,0 +1,10 @@
+@use 'abstracts' as *;
+
+.adminError {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(5);
+  max-inline-size: token(panel-lg);
+  margin-inline: auto;
+  padding: space(16) token(gutter);
+}

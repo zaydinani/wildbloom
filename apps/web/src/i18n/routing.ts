@@ -3,7 +3,7 @@ import { defaultLocale, locales } from './locales';
 
 /**
  * URL structure. Keys are the internal route paths (matching folders in
- * src/app/[locale]); values are the public, localized URLs.
+ * src/app/[locale], route groups left out); values are the public, localized URLs.
  * French has no prefix ("/boutique"), English is prefixed ("/en/shop").
  */
 export const routing = defineRouting({
@@ -30,7 +30,22 @@ export const routing = defineRouting({
     '/faq': '/faq',
     '/delivery': { fr: '/livraison', en: '/delivery' },
     '/styleguide': '/styleguide',
+    // Dashboard: same paths in every language (/admin, /en/admin).
+    '/admin': '/admin',
+    '/admin/login': '/admin/login',
+    '/admin/orders': '/admin/orders',
+    '/admin/products': '/admin/products',
+    '/admin/categories': '/admin/categories',
+    '/admin/occasions': '/admin/occasions',
+    '/admin/add-ons': '/admin/add-ons',
+    '/admin/delivery': '/admin/delivery',
+    '/admin/customers': '/admin/customers',
+    '/admin/settings': '/admin/settings',
+    '/admin/users': '/admin/users',
   },
 });
 
 export type AppPathname = keyof typeof routing.pathnames;
+
+/** Routes without params (no [slug]): the ones a plain href can point to. */
+export type StaticPathname = Exclude<AppPathname, `${string}[${string}]${string}`>;

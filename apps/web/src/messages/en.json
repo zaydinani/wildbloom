@@ -752,5 +752,70 @@
     "text": "This page couldn’t be displayed. Try again, or go back to the home page.",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "admin": {
+    "meta": {
+      "title": "Dashboard",
+      "titleTemplate": "%s · Wildbloom dashboard"
+    },
+    "skipToContent": "Skip to content",
+    "nav": {
+      "label": "Dashboard navigation",
+      "overview": "Overview",
+      "orders": "Orders",
+      "products": "Products",
+      "categories": "Categories",
+      "occasions": "Occasions",
+      "addOns": "Add-ons",
+      "delivery": "Delivery",
+      "customers": "Customers",
+      "settings": "Settings",
+      "users": "Users",
+      "viewShop": "View the shop"
+    },
+    "topbar": {
+      "openMenu": "Open the menu",
+      "menuTitle": "Menu",
+      "closeMenu": "Close the menu",
+      "logout": "Sign out"
+    },
+    "roles": {
+      "OWNER": "Owner",
+      "STAFF": "Staff"
+    },
+    "login": {
+      "title": "Sign in",
+      "intro": "Open your shop’s dashboard.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "failedTitle": "Couldn’t sign in",
+      "errors": {
+        "required": "This field is required.",
+        "email": "Invalid email address.",
+        "tooLong": "Too long.",
+        "INVALID_CREDENTIALS": "Email or password is incorrect.",
+        "RATE_LIMITED": "Too many attempts. Try again in 15 minutes.",
+        "UNAVAILABLE": "The server isn’t responding. Try again in a moment."
+      }
+    },
+    "comingSoon": {
+      "title": "Coming soon",
+      "text": "This section arrives in a later step."
+    },
+    "forbidden": {
+      "title": "Restricted",
+      "text": "This section is for the shop’s owner only."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "text": "This page doesn’t exist in the dashboard.",
+      "back": "Back to the overview"
+    },
+    "error": {
+      "title": "The dashboard isn’t responding",
+      "text": "The shop’s server can’t be reached right now. Try again in a moment.",
+      "retry": "Try again"
+    }
   }
 }

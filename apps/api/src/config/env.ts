@@ -20,6 +20,17 @@ const envSchema = z
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, 'Use a postgresql:// connection string.'),
     // Signs the session tokens. Anyone who knows it can sign in as any user.
     JWT_SECRET: z.string().min(32, 'Use at least 32 random characters.'),
+    /** Optional cookie domain, e.g. ".shop.com" when the API is on api.shop.com. Empty = unset. */
+    COOKIE_DOMAIN: z
+      .string()
+      .optional()
+      .transform((value) => value || undefined)
+      .pipe(
+        z
+          .string()
+          .regex(/^\.?[a-z0-9-]+(\.[a-z0-9-]+)+$/i, 'Use a domain such as .your-shop.com.')
+          .optional(),
+      ),
     /** How long a session lasts, e.g. "7d" or "12h". Parsed to seconds. */
     JWT_EXPIRES_IN: z
       .string()

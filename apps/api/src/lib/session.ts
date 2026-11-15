@@ -1,5 +1,6 @@
 import type { CookieOptions, Response } from 'express';
 import jwt from 'jsonwebtoken';
+import { SESSION_COOKIE } from '@wildbloom/shared';
 import { env } from '../config/env';
 
 /*
@@ -7,7 +8,7 @@ import { env } from '../config/env';
  * httpOnly cookie so page scripts can never read it.
  */
 
-export const SESSION_COOKIE = 'wb_session';
+export { SESSION_COOKIE } from '@wildbloom/shared';
 
 const ALGORITHM = 'HS256';
 
@@ -18,6 +19,9 @@ const cookieOptions: CookieOptions = {
   // Sent on top-level navigation from other sites but not on their cross-site POSTs (CSRF).
   sameSite: 'lax',
   path: '/',
+  // Production with the API on a subdomain (api.shop.com): ".shop.com", so the
+  // storefront's server also receives the cookie and can check the session.
+  ...(env.COOKIE_DOMAIN && { domain: env.COOKIE_DOMAIN }),
 };
 
 export type SessionClaims = {

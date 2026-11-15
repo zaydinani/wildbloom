@@ -1,0 +1,64 @@
+@use 'abstracts' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: space(6);
+  min-block-size: 100%;
+  padding: space(6) space(4);
+}
+
+.sidebarBrand {
+  padding-inline: space(2);
+}
+
+.sidebarNav {
+  flex: 1;
+}
+
+.sidebarList {
+  display: flex;
+  flex-direction: column;
+  gap: space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebarLink {
+  @include flex-row-center;
+  @include text(sm, medium);
+  gap: space(3);
+  min-block-size: token(touch-target);
+  padding-inline: space(3);
+  border-radius: radius(sm);
+  color: color(text-muted);
+  text-decoration: none;
+  transition:
+    background-color token(duration-fast) token(ease-out),
+    color token(duration-fast) token(ease-out);
+
+  @include on-hover {
+    &:hover {
+      background-color: color(surface-sunken);
+      color: color(text);
+    }
+  }
+}
+
+.sidebarLinkIsActive {
+  background-color: color(primary-soft);
+  color: color(primary);
+
+  @include on-hover {
+    &:hover {
+      background-color: color(primary-soft);
+      color: color(primary-hover);
+    }
+  }
+}
+
+.sidebarFooter {
+  padding-block-start: space(4);
+  border-block-start: token(border-thin) solid color(border);
+}

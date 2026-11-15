@@ -29,6 +29,18 @@ export default defineConfig([
               message: 'ui/ primitives must stay free of business logic and app code.',
             },
             {
+              target: './src/components/admin',
+              from: [
+                './src/features',
+                './src/app',
+                './src/data',
+                './src/lib/data',
+                './src/lib/admin-api',
+              ],
+              message:
+                'admin/ components stay presentational: the dashboard features pass data and actions in.',
+            },
+            {
               target: ['./src/components/commerce', './src/components/sections'],
               from: ['./src/features', './src/app'],
               message:

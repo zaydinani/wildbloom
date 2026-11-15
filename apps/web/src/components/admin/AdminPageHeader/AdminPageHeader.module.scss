@@ -1,0 +1,30 @@
+@use 'abstracts' as *;
+
+.adminPageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: space(4);
+  margin-block-end: space(8);
+}
+
+.adminPageHeaderTitle {
+  margin: 0;
+  font-family: token(font-display);
+  font-size: token(text-3xl);
+  font-weight: token(weight-regular);
+  line-height: token(leading-display);
+}
+
+.adminPageHeaderDescription {
+  @include text(md);
+  margin: space(2) 0 0;
+  color: color(text-muted);
+}
+
+.adminPageHeaderActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
