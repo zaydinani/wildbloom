@@ -137,6 +137,15 @@ describe('environment', () => {
     expect(() => loadEnv({ DATABASE_URL: 'mysql://localhost/db' })).toThrow(/DATABASE_URL/);
   });
 
+  it('reads an optional cookie domain, empty meaning unset', () => {
+    expect(loadEnv(required).COOKIE_DOMAIN).toBeUndefined();
+    expect(loadEnv({ ...required, COOKIE_DOMAIN: '' }).COOKIE_DOMAIN).toBeUndefined();
+    expect(loadEnv({ ...required, COOKIE_DOMAIN: '.shop.example' }).COOKIE_DOMAIN).toBe(
+      '.shop.example',
+    );
+    expect(() => loadEnv({ ...required, COOKIE_DOMAIN: 'not a domain' })).toThrow(/COOKIE_DOMAIN/);
+  });
+
   it('reads the session length and checks the secret', () => {
     expect(loadEnv(required).JWT_EXPIRES_IN).toBe(7 * 86_400);
     expect(loadEnv({ ...required, JWT_EXPIRES_IN: '12h' }).JWT_EXPIRES_IN).toBe(12 * 3600);

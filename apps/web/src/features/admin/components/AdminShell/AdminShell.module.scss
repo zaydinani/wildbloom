@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+// The sidebar is always visible on large screens: the menu button is only for phones and tablets.
+.adminShellMenuButton {
+  margin-inline-start: calc(space(2) * -1);
+
+  @include mq(lg) {
+    display: none;
+  }
+}
+
+.adminShellShopLink {
+  @include flex-row-center;
+  @include text(sm);
+  gap: space(2);
+  min-block-size: token(touch-target);
+  padding-inline: space(3);
+  color: color(text-muted);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}

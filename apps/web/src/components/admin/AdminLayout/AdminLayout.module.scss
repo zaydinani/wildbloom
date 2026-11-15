@@ -1,0 +1,40 @@
+@use 'abstracts' as *;
+
+.adminLayout {
+  min-block-size: 100dvh;
+  background-color: color(bg);
+
+  @include mq(lg) {
+    display: grid;
+    grid-template-columns: token(admin-sidebar-width) minmax(0, 1fr);
+  }
+}
+
+.adminLayoutSidebar {
+  display: none;
+
+  @include mq(lg) {
+    position: sticky;
+    inset-block-start: 0;
+    display: block;
+    block-size: 100dvh;
+    overflow-y: auto;
+    border-inline-end: token(border-thin) solid color(border);
+    background-color: color(surface-muted);
+  }
+}
+
+.adminLayoutBody {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.adminLayoutMain {
+  flex: 1;
+  padding: space(6) token(gutter) space(12);
+
+  @include mq(md) {
+    padding-inline: space(8);
+  }
+}

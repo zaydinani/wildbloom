@@ -1,0 +1,46 @@
+@use 'abstracts' as *;
+
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: z(sticky);
+  @include flex-row-center;
+  justify-content: space-between;
+  gap: space(4);
+  block-size: token(header-height);
+  padding-inline: token(gutter);
+  border-block-end: token(border-thin) solid color(border);
+  background-color: color-mix(in srgb, color(bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(token(blur-lg));
+
+  @include mq(md) {
+    padding-inline: space(8);
+  }
+}
+
+.topbarStart,
+.topbarEnd {
+  @include flex-row-center;
+  gap: space(3);
+}
+
+.topbarUser {
+  display: none;
+  margin: 0;
+  text-align: end;
+
+  @include mq(sm) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.topbarUserName {
+  @include text(sm, medium);
+  color: color(text);
+}
+
+.topbarUserRole {
+  @include text(xs);
+  color: color(text-muted);
+}

@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; it contains the **Next.js storefront** (`apps/web`), the **Express API** (`apps/api`: PostgreSQL in Docker + Prisma, admin auth, public catalogue/settings/delivery API, checkout `POST /api/orders`) and **`@wildbloom/shared`** (contracts and pure logic both apps use). The storefront runs on mock files (`DATA_SOURCE=mock`, default: the demo needs no backend) or on the API (`DATA_SOURCE=api`). The dashboard UI doesn't exist yet. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; it contains the **Next.js storefront** (`apps/web`), the **Express API** (`apps/api`: PostgreSQL in Docker + Prisma, admin auth, public catalogue/settings/delivery API, checkout `POST /api/orders`) and **`@wildbloom/shared`** (contracts and pure logic both apps use). The storefront runs on mock files (`DATA_SOURCE=mock`, default: the demo needs no backend) or on the API (`DATA_SOURCE=api`). The admin dashboard lives in apps/web under `/admin` (FR at `/admin`, EN at `/en/admin`): sign-in, protected pages, roles and the shell exist; its sections are placeholders until Phases 10–12. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -38,16 +38,19 @@ apps/web/            The storefront. Paths below are inside it:
   package.json       @wildbloom/web
   next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
 src/
-  app/[locale]/        Routes (thin pages). /styleguide is hidden + noindex. error.tsx, shop/loading.tsx
+  app/[locale]/layout.tsx  Root: <html>, fonts, translations, SiteConfigProvider, toasts (no shop chrome)
+  app/[locale]/(shop)/ Storefront routes (thin pages) + layout with header, footer, cart, wishlist, JSON-LD. Route group: URLs unchanged. /styleguide is hidden + noindex. error.tsx, not-found.tsx, shop/loading.tsx
+  app/[locale]/admin/  Dashboard: layout (noindex, admin translations), login/, (dashboard)/ (signed-in shell + one page per section), error.tsx
   app/api/             /api/products (wishlist + mock-mode price re-check), /api/og (share images), /api/revalidate (tag revalidation, secret)
   app/global-error.tsx, sitemap.ts, robots.ts, icon.svg
-  config/              site.config.ts (shop defaults; API-owned fields are overridden in api mode), dataSource.ts (DATA_SOURCE, API URLs), shop.config.ts, nav.ts, money.ts (currency), types.ts
+  config/              adminNav.ts (dashboard sections, icon, lowest role), site.config.ts (shop defaults; API-owned fields are overridden in api mode), dataSource.ts (DATA_SOURCE, API URLs), shop.config.ts, nav.ts, money.ts (currency), types.ts
   data/                Mock content (products, categories, occasions, add-ons, taxonomy, page images)
   lib/data/            ONLY access to data: getProducts()… (mock or API per DATA_SOURCE) + api.ts (cached, tagged fetches) + settings.ts (getSiteConfig) + catalogue.ts (validates mock data with the shared schemas at load) + schemas.ts (storefront-only: shopMoneySchema, page content)
   lib/money/           Re-exports the shared money arithmetic (refuses to mix currencies)
   lib/cart/            Cart types; re-exports the shared pricing, getDeliveryFee()/amountToFreeDelivery() default to siteConfig
   lib/delivery/        Re-exports the shared schedule rules + date formatting
   lib/orders/          Order types, OrderRepository (sessionStorage: mock orders + last order for the confirmation page), apiOrders.ts (submitOrder → POST /api/orders, OrderFailedError)
+  lib/admin-api/       Dashboard ↔ API: client.ts (browser, credentials include, 401 → callback), server.ts (forwards the session cookie, getAdminUser cached per render), session.ts (requireAdmin), errors.ts (AdminApiError)
   lib/siteConfig/      SiteConfigProvider + useSiteConfig() / useDataSource() for client components
   lib/seo/             buildMetadata, productTitle, JSON-LD builders, URL helpers
   lib/format/          Money, time, opening-hours formatting
@@ -55,13 +58,16 @@ src/
   components/layout/   Header (+ HeaderNavLink, HeaderMobileMenu, HeaderIconLink), Footer, Section, PageHeader…
   components/commerce/ ProductCard, PriceTag, CartDrawer… — state passed via props/slots
   components/sections/ Hero, FeatureList, CtaBanner, MediaText…
+  components/admin/    Dashboard building blocks, presentational (ESLint: no features/app/data imports): AdminLayout, Sidebar, Topbar, AdminPageHeader. DataTable, StatCard… come with the phases that use them
+  features/admin/      Dashboard logic: AdminShell (sidebar/drawer/topbar), LoginForm, LogoutButton, AdminSection (placeholder + role check), login.ts (pure rules), useAdminClient
   features/            Stateful logic: cart, wishlist, checkout (checkoutLogic.ts, useCheckout.ts, payments/), delivery, products (shop filters), contact, faq, shell
   i18n/                Locales, routing (localized pathnames), navigation
   messages/            fr.json, en.json (all UI text, typed keys)
   styles/              tokens.css (design tokens), globals.css, fonts.ts, abstracts/ (SCSS functions, mixins, variables)
   proxy.ts             next-intl middleware
 tests/unit/            Vitest: money, cart, schedule, checkout, data
-tests/e2e/             Playwright: purchase journeys + axe accessibility
+tests/e2e/             Playwright: purchase journeys + axe accessibility (mock mode, no backend)
+tests/admin-e2e/       Playwright dashboard tests (playwright.admin.config.ts): own API on :4100, own build on :3101, <db>_e2e recreated each run, owner + staff accounts
 tests/visual/          Playwright screenshot comparison (baselines local, not committed)
 apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside it:
   src/config/env.ts  Env vars validated with zod at startup (fails fast)
@@ -77,7 +83,8 @@ apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside 
   prisma/schema.prisma, prisma/migrations/  Database schema + SQL migrations
   prisma/seed.ts     Idempotent seed: imports the storefront catalogue/settings (web "@/" alias via prisma/tsconfig.json) + OWNER account
   tests/             Unit: vitest + supertest, Prisma mocked (no Docker)
-  tests/integration/ Real API + real Postgres: globalSetup drops/creates/migrates/seeds `<db>_test`; parity tests compare with the storefront's mock data
+  scripts/resetDatabase.ts  Drops/creates/migrates/seeds a throwaway database (name must end in _test or _e2e)
+  tests/integration/ Real API + real Postgres: globalSetup recreates `<db>_test` with scripts/resetDatabase.ts; parity tests compare with the storefront's mock data
   vitest.integration.config.ts
   .env.example
 ```
@@ -146,7 +153,15 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: Login answers wrong email, wrong password and disabled account with the same 401 `INVALID_CREDENTIALS`, and compares against a dummy hash for unknown emails so timing doesn't reveal accounts. `strictLimiter` (10 / 15 min per IP) on login and change-password. Errors: 401 `UNAUTHENTICATED`, 403 `FORBIDDEN`, 400 `INVALID_CURRENT_PASSWORD`.
 - 2026-11-14: `User.passwordChangedAt` (migration `user_password_changed_at`): sessions issued before it are rejected, so changing the password signs out other devices; the current one gets a new cookie. `requireAuth` reloads the user on every request (must exist and be active). `requireRole(role)`: OWNER passes every role check.
 - 2026-11-14: Password rules (shared `changePasswordSchema`): 12+ characters, at most 72 bytes (bcrypt's limit, refused instead of truncated), must differ from the current one. Emails are trimmed and lower-cased. bcrypt cost 12 in `lib/password.ts`, used by the seed too.
-- Planned: dashboard in `apps/web` under `/admin`, FR and EN. Page order: orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users.
+- Dashboard in `apps/web` under `/admin`, FR and EN. Page order of the build: orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users.
+- 2026-11-15: Admin routes are not localized (same path in both languages: `/admin`, `/en/admin`); listed in `routing.pathnames`. `StaticPathname` type = routes without params (sidebar links).
+- 2026-11-15: The storefront chrome moved from `[locale]/layout.tsx` into a `(shop)` route group layout so `/admin` has its own shell; one root layout, so no full reloads between them. The admin namespace is excluded from the shop's client messages and given to the dashboard by a nested `NextIntlClientProvider` (nested providers replace messages, so it passes `admin`, `common`, `languageSwitcher`). Next 16 types layout `params` as `{ locale: string }` (pages may narrow to `Locale`).
+- 2026-11-15: How auth works between web and API: the browser logs in directly against the API (`POST /api/auth/login`, `credentials: 'include'`); the API sets the httpOnly `wb_session` cookie (name in shared `SESSION_COOKIE`). Cookies ignore ports, so on localhost the browser also sends it to the storefront; in production set the API's `COOKIE_DOMAIN=.your-shop.com` (API on a subdomain) so the storefront's server receives it too. Server components read it with `cookies()` and forward it as a `Cookie` header to the API (`lib/admin-api/server.ts`, `cache: 'no-store'`); the web never decodes the JWT, the API checks it on every call. Client components call the API with `credentials: 'include'` (`createAdminClient`); a 401 sends them to the login page.
+- 2026-11-15: Route protection follows the Next 16 auth guide (layouts don't re-run on client navigation): every dashboard page calls `requireAdmin(locale)` (React-cached `getAdminUser()` → `GET /api/auth/me`), which redirects signed-out users to `/admin/login`; the dashboard layout calls it too to show the user. No proxy-based check. The login page redirects signed-in users to `/admin`. OWNER-only sections (delivery, settings, users) are hidden from STAFF in the sidebar and refused by the page itself ("Accès réservé"). Shared `hasRole(user, role)` (OWNER passes every check) is used by the API middleware and the dashboard.
+- 2026-11-15: Admin pages: `robots: noindex, nofollow` metadata, `/admin` disallowed in robots.txt (both locales), not in the sitemap. The dashboard needs `NEXT_PUBLIC_API_URL` whatever `DATA_SOURCE` is (it only talks to the API).
+- 2026-11-15: Five admin icons added to the icon set (grid, tag, users, settings, signOut; signOut mirrors in RTL); storefront icons unchanged. New token `--admin-sidebar-width`. Note: the `on-hover` mixin only wraps a media query — put `&:hover` inside it.
+- 2026-11-15: Seed: optional STAFF account from `SEED_STAFF_EMAIL`/`SEED_STAFF_PASSWORD` (both or neither); like the owner, its password is set only on creation.
+- 2026-11-15: Dashboard e2e (`npm run test:e2e:admin`) uses a separate Playwright config: webServer API (`tsx src/server.ts`, port 4100, readiness by port because /api/health is 503 until the database exists) and a storefront build (port 3101, `NEXT_PUBLIC_API_URL` of the e2e API); globalSetup recreates `<db>_e2e` then waits for health. One worker (shared database and login rate limit). The storefront e2e suite stays Docker-free.
 - 2026-11-14: `DATA_SOURCE=mock|api` in apps/web (server-only env, default `mock`); `NEXT_PUBLIC_API_URL` (browser + server), optional `API_URL` (server-to-server). Client code gets the mode and API URL from `SiteConfigProvider`, not from env.
 - 2026-11-14: `lib/data` functions keep their signatures and call the API in api mode: products through the API filters (parity proven by the integration tests), related products / price range / slugs from the full product list (paged), taxonomy and add-ons from their endpoints. Page content (home/about images) stays in files (not in the database). `getProductBySlug(slug, locale)` now takes the locale. New `manual` sort (the shop's own order) for featured/related lists in both sources.
 - 2026-11-14: Caching: `fetch(…, { cache: 'force-cache', next: { tags, revalidate: 3600 } })`, tags `products` (products, add-ons), `categories` (categories, occasions, flower types, colours), `settings`. `POST /api/revalidate` (Bearer `REVALIDATE_SECRET`, body `{ tags }` validated with shared `revalidateRequestSchema`, constant-time secret check, 404 when no secret) calls `revalidateTag(tag, { expire: 0 })` (Next 16 two-argument form; webhook-style immediate expiry).
@@ -180,7 +195,8 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - WhatsApp: floating button, "Order via WhatsApp" on products, order recap from the confirmation page.
 - Pages: home, shop, product, occasions, cart, wishlist, checkout, confirmation, about, contact (form → WhatsApp, map), FAQ, delivery, 404, error pages, hidden styleguide.
 - SEO: metadata, canonical, hreflang, Open Graph/Twitter, generated OG images; JSON-LD Florist, Organization, WebSite, Product, BreadcrumbList, FAQPage; sitemap and robots.
-- API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles; public catalogue (products with filters/sort/pagination, product by slug, categories, occasions, add-ons, flower types, colours), public settings and delivery slots by date; checkout `POST /api/orders` (server-side prices, delivery checks, one transaction with snapshots, idempotency key, rate limit, translatable error codes, new-order log). The storefront uses it when `DATA_SOURCE=api`. No dashboard UI yet.
+- API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles; public catalogue (products with filters/sort/pagination, product by slug, categories, occasions, add-ons, flower types, colours), public settings and delivery slots by date; checkout `POST /api/orders` (server-side prices, delivery checks, one transaction with snapshots, idempotency key, rate limit, translatable error codes, new-order log). The storefront uses it when `DATA_SOURCE=api`.
+- Dashboard (`/admin`, `/en/admin`): login with translated errors, protected pages, sign-out, sidebar (drawer on phones), topbar (user, role, language, sign-out), OWNER-only sections hidden from STAFF and refused by URL, placeholder pages for every section, noindex.
 - Accessibility: WCAG AA contrast, skip link, landmarks, focus management in dialogs, 44px tap areas, reduced motion; axe reports 0 issues (last full run before the delivery change).
 
 ## 7. Roadmap
@@ -195,7 +211,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Public API (catalogue, settings, delivery slots)
 - ✅ Checkout endpoint (server-side prices, cutoff check, transactional orders, price snapshots, idempotency)
 - ✅ Connect storefront (`DATA_SOURCE=mock|api`)
-- ⏳ Dashboard foundation (`/admin`, FR/EN)
+- ✅ Dashboard foundation (`/admin`, FR/EN)
 - ⏳ Dashboard pages (orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users)
 - ⏳ Images (upload/storage)
 - ⏳ Tests (API + dashboard)
@@ -227,12 +243,14 @@ npm run typecheck      # all workspaces
 npm test               # unit tests in all workspaces (Vitest; API uses supertest; no Docker needed)
 npm run test:integration  # API against a fresh <db>_test database (needs Postgres: npm run db:up)
 npm run test:e2e       # builds, then Playwright journeys + axe (run `npx playwright install chromium` once)
+npm run test:e2e:admin # dashboard e2e: own API (:4100) + build (:3101) + fresh <db>_e2e (needs Postgres: npm run db:up)
 npm run test:visual    # needs a build and a local baseline (npm run test:visual:baseline)
 ```
 
-- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production), `DATA_SOURCE` (`mock`|`api`), `NEXT_PUBLIC_API_URL` (needed in api mode; the API's `WEB_ORIGIN` must be this site's origin for checkout CORS), optional `API_URL`, `REVALIDATE_SECRET` (enables `POST /api/revalidate`). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`, `DATABASE_URL`, `JWT_SECRET` (32+ random chars), `JWT_EXPIRES_IN` (e.g. `7d`), `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` (seed only); root `.env` → `POSTGRES_USER/PASSWORD/DB/PORT` for Docker Compose (keep it in step with `DATABASE_URL`); all documented in `apps/api/.env.example` and validated at startup.
+- Env vars: `apps/web/.env.local` → `NEXT_PUBLIC_SITE_URL` (public URL, no trailing slash; required in production), `DATA_SOURCE` (`mock`|`api`), `NEXT_PUBLIC_API_URL` (needed in api mode; the API's `WEB_ORIGIN` must be this site's origin for checkout CORS), optional `API_URL`, `REVALIDATE_SECRET` (enables `POST /api/revalidate`). `apps/api/.env` → `NODE_ENV`, `API_PORT` (4000; in production the host's `PORT` is used if unset), `WEB_ORIGIN` (CORS origin), `LOG_LEVEL`, `TRUST_PROXY`, `DATABASE_URL`, `JWT_SECRET` (32+ random chars), `JWT_EXPIRES_IN` (e.g. `7d`), `COOKIE_DOMAIN` (optional, production with the API on a subdomain), `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`, optional `SEED_STAFF_EMAIL`/`SEED_STAFF_PASSWORD` (seed only); root `.env` → `POSTGRES_USER/PASSWORD/DB/PORT` for Docker Compose (keep it in step with `DATABASE_URL`); all documented in `apps/api/.env.example` and validated at startup.
 - Mock vs api mode: mock needs nothing else. Api mode needs Postgres + the API running (also at build time: `next build` fetches the catalogue; if the API is down then, product/occasion pages render on first visit instead). Dev mode never caches, so test caching/revalidation with `npm run build && npm start`.
 - Revalidation: `curl -X POST http://localhost:3000/api/revalidate -H "Authorization: Bearer $REVALIDATE_SECRET" -H "Content-Type: application/json" -d '{"tags":["products","categories","settings"]}'`.
+- Dashboard: open http://localhost:3000/admin (API must run: `npm run dev`). Sign in with `SEED_ADMIN_EMAIL`/`SEED_ADMIN_PASSWORD` from apps/api/.env (or the STAFF account if set and seeded).
 - Docker: `docker-compose.yml` at the root runs Postgres 17 only; `docker compose down -v` deletes the data volume.
 
 ## 9. Known issues / TODO
@@ -241,11 +259,11 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 - API: no production build step yet. `strictLimiter` counts per IP in memory (resets on restart, not shared between instances).
 - Public API: link tables have no position column, so a product's category/occasion/flower/colour ids come back in the linked table's order, not the authoring order (no visible effect today). Related products and the price-range bounds have no endpoint yet (needed in the storefront-connection phase).
 - Orders: the dev database holds one live-check order (`WB-261114-VRTC`, customer "Live Check"); `npm run db:reset` clears it. A product whose currency differs from the shop's makes checkout fail with a 500 (money refuses to mix currencies). Notifications are only a log line.
-- Auth: no "forgot password" flow and no user management endpoints yet (dashboard phases). Cookie domain for an API on a subdomain is decided at deployment.
+- Auth: no "forgot password" flow and no user management endpoints yet (Phase 12). Production cookie setup (`COOKIE_DOMAIN`, HTTPS for `secure`) is untested until deployment. The login rate limit (10 / 15 min per IP) also applies to e2e runs; the dashboard e2e suite logs in about 6 times.
 - Database credentials live twice locally (root `.env` for Docker, `DATABASE_URL` in `apps/api/.env`); change both together.
 - Api mode: home/about page images stay in mock files; SEO title/description columns are not used (the storefront builds them); the language switcher keeps the same product slug (fine today: slugs are equal in both languages, the API already returns `slugs` per language). Nothing calls `POST /api/revalidate` yet (the dashboard will). In api mode a failed revalidation with the API down shows the error view until the API is back (pages are not served stale after an `{ expire: 0 }` revalidation).
 - Dev server occasionally logs "Unexpected end of JSON input" while pages still load (seen before the monorepo too; cause unknown).
-- Visual baselines (local, not committed) were recaptured on 2026-11-14 after checking that every difference from the old ones came from the approved delivery change; anyone else must capture their own with npm run test:visual:baseline. e2e and visual tests run in mock mode only (no automated e2e in api mode; api mode was checked by hand).
+- Visual baselines (local, not committed): styleguide shots recaptured on 2026-11-15 (new admin icons in the icon grid; diff checked); the rest recaptured on 2026-11-14 after checking that every difference from the old ones came from the approved delivery change; anyone else must capture their own with npm run test:visual:baseline. e2e and visual tests run in mock mode only (no automated e2e in api mode; api mode was checked by hand).
 - Lighthouse mobile performance 72–88 (a11y/best practices/SEO 100); remaining cost is JS start-up, fonts and photos.
 - Replace the 31 Unsplash demo photos before selling (licence restricts resale). Add a licence file for buyers. Social icons are trademarks.
 - Open question: remove `robots.txt` `Disallow` for private pages and rely on `noindex`?
@@ -257,8 +275,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-14: Phase 8 (connect the storefront) done. `DATA_SOURCE=mock|api` switch in apps/web; lib/data reads the API with tagged Next.js caching; protected `POST /api/revalidate`; settings from the API through `getSiteConfig()` / `useSiteConfig()`; checkout posts to `POST /api/orders` with an idempotency key and translated refusal messages; cart reconciliation on cart open; friendly API-down states. Full suite: 33 API unit + 50 integration + 119 web unit + 62 e2e (mock mode, journeys + axe) pass; typecheck, lint, Prettier clean. The first e2e run caught a regression (WhatsApp links built with the message as the phone after a signature change); fixed by giving `whatsappUrl` named arguments. Checked by hand in api mode (production build): browse, filters, product FR/EN, cart with add-ons, a price raised in the database caught before ordering, order WB-261114-9N89 with correct snapshots in Prisma Studio, revalidation of products and settings, API-down pages and checkout. Phase 7 merged to main. Phases 5–8 brief complete.
+2026-11-15: Phase 9 (dashboard foundation) done. `/admin` with login (translated errors, redirect when already signed in), protected pages via `requireAdmin` on every page, sign-out, AdminShell (sidebar, phone drawer, topbar with user/role/language/sign-out), OWNER-only sections hidden and refused for STAFF, placeholder pages for all 10 sections, noindex + robots. Storefront chrome moved into a `(shop)` route group (URLs and screens unchanged: 69/69 visual pass, styleguide re-baselined for the new icons). API: optional `COOKIE_DOMAIN`, shared `SESSION_COOKIE` and `hasRole`, optional STAFF seed, reusable `scripts/resetDatabase.ts`. Tests added: 3 API unit (cookie domain), 10 web unit (admin client, login rules, menu by role), 6 dashboard e2e (+ axe). All pass: typecheck, lint, 36 API unit, 50 integration, 129 web unit, 62 storefront e2e, 6 dashboard e2e, 69 visual. Phases 9–12 brief: stop after each phase for review.
 
-Then (same day): full suite rerun on main, all green: 33 API unit, 119 web unit, 50 integration, 62 e2e/axe, 69 visual (twice). Visual baselines recaptured after reviewing the diffs (home, delivery, styleguide and checkout screens: only the delivery change). Fixed a flaky visual check: the pointer stayed on the address field after "Continuer" (hover border), now parked at 0,0 for every viewport.
-
-Next step: the dashboard foundation (`/admin`, FR/EN), which will call `POST /api/revalidate` after edits.
+Next step: Phase 10 — orders (admin API: list with filters/search/sort/pagination, detail, status transitions with history, internal notes; pages: list with DataTable, detail with timeline, WhatsApp buttons, printable delivery slip).

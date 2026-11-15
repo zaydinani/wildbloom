@@ -22,6 +22,14 @@ const seedEnv = z
     DATABASE_URL: z.string().min(1),
     SEED_ADMIN_EMAIL: z.email(),
     SEED_ADMIN_PASSWORD: z.string().min(12, 'Use at least 12 characters.'),
+    // Optional STAFF account (both or neither).
+    SEED_STAFF_EMAIL: z.union([z.literal(''), z.email()]).optional(),
+    SEED_STAFF_PASSWORD: z
+      .union([z.literal(''), z.string().min(12, 'Use at least 12 characters.')])
+      .optional(),
+  })
+  .refine((env) => !env.SEED_STAFF_EMAIL === !env.SEED_STAFF_PASSWORD, {
+    message: 'Set both SEED_STAFF_EMAIL and SEED_STAFF_PASSWORD, or neither.',
   })
   .parse(process.env);
 
@@ -287,14 +295,27 @@ async function seedDelivery(tx: Tx) {
   });
 }
 
-async function seedOwner(tx: Tx) {
-  const email = seedEnv.SEED_ADMIN_EMAIL.toLowerCase();
-  const passwordHash = await hashPassword(seedEnv.SEED_ADMIN_PASSWORD);
+/** Creates the account once; a re-run keeps its password (it may have been changed since). */
+async function seedUser(
+  tx: Tx,
+  email: string,
+  password: string,
+  name: string,
+  role: 'OWNER' | 'STAFF',
+) {
+  const address = email.toLowerCase();
   await tx.user.upsert({
-    where: { email },
-    create: { email, passwordHash, name: 'Owner', role: 'OWNER' },
-    update: { role: 'OWNER', active: true },
+    where: { email: address },
+    create: { email: address, passwordHash: await hashPassword(password), name, role },
+    update: { role, active: true },
   });
+}
+
+async function seedUsers(tx: Tx) {
+  await seedUser(tx, seedEnv.SEED_ADMIN_EMAIL, seedEnv.SEED_ADMIN_PASSWORD, 'Owner', 'OWNER');
+  if (seedEnv.SEED_STAFF_EMAIL && seedEnv.SEED_STAFF_PASSWORD) {
+    await seedUser(tx, seedEnv.SEED_STAFF_EMAIL, seedEnv.SEED_STAFF_PASSWORD, 'Staff', 'STAFF');
+  }
 }
 
 async function main() {
@@ -305,7 +326,7 @@ async function main() {
       await seedAddOns(tx);
       await seedProducts(tx);
       await seedDelivery(tx);
-      await seedOwner(tx);
+      await seedUsers(tx);
     },
     { timeout: 60_000 },
   );

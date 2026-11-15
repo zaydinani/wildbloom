@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "next build && playwright test --project=e2e",
+    "test:e2e:admin": "playwright test -c playwright.admin.config.ts",
     "test:visual": "playwright test --project=visual",
     "test:visual:baseline": "playwright test --project=visual --update-snapshots=all"
   },

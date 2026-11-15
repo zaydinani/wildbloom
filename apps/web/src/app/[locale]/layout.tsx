@@ -3,29 +3,18 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider, type Messages } from 'next-intl';
 import { getTranslations, setRequestLocale, getMessages } from 'next-intl/server';
-import { AnnouncementBar, WhatsAppButton } from '@/components/layout';
-import { Footer } from '@/components/layout/Footer';
-import { SkipLink, ToastProvider } from '@/components/ui';
+import { ToastProvider } from '@/components/ui';
 import { getSiteConfig } from '@/lib/data';
-import { CartDrawerContainer } from '@/features/cart/components/CartDrawerContainer';
-import { CartProvider } from '@/features/cart/components/CartProvider';
-import { SiteHeader } from '@/features/shell/SiteHeader';
-import { WishlistProvider } from '@/features/wishlist/components/WishlistProvider';
 import { dataSource, publicApiUrl } from '@/config/dataSource';
 import { localeDirection } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
-import { JsonLd } from '@/components/seo/JsonLd';
-import { getHomeContent, getPriceRange } from '@/lib/data';
-import { formatMoney } from '@/lib/format/money';
-import { formatTimeOfDay } from '@/lib/format/time';
 import { SiteConfigProvider } from '@/lib/siteConfig/SiteConfigProvider';
-import { floristJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonLd';
 import { fontVariables } from '@/styles/fonts';
 import '@/styles/tokens.css';
 import '@/styles/globals.css';
 
 /**
- * Text only server components read. Leaving it out keeps it from being copied into every
+ * Text only server components read (or only the dashboard needs). Leaving it out keeps it from being copied into every
  * page's HTML. A client component using one of these needs the namespace removed from here.
  */
 const serverOnlyNamespaces = [
@@ -37,6 +26,8 @@ const serverOnlyNamespaces = [
   'occasions',
   'notFound',
   'styleguide',
+  // Sent only to the dashboard, by its own layout.
+  'admin',
 ] as const;
 
 type LocaleLayoutProps = {
@@ -78,12 +69,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   setRequestLocale(locale);
 
   const t = await getTranslations({ locale });
-  const city = siteConfig.location.city[locale];
-  const [home, priceRange] = await Promise.all([
-    getHomeContent(),
-    // Only for structured data: an unreachable API must not take the whole site down.
-    getPriceRange().catch(() => undefined),
-  ]);
 
   const allMessages = await getMessages();
   const clientMessages = Object.fromEntries(
@@ -95,44 +80,13 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale} dir={localeDirection[locale]} className={fontVariables}>
       <body>
-        <JsonLd
-          data={[
-            floristJsonLd(locale, siteConfig, {
-              image: home.hero.image.src,
-              priceRange:
-                priceRange &&
-                `${formatMoney(priceRange.min, locale)} – ${formatMoney(priceRange.max, locale)}`,
-            }),
-            organizationJsonLd(locale, siteConfig),
-            websiteJsonLd(locale, siteConfig),
-          ]}
-        />
         <NextIntlClientProvider messages={clientMessages}>
           <SiteConfigProvider config={siteConfig} dataSource={dataSource} apiUrl={publicApiUrl}>
             <ToastProvider
               regionLabel={t('common.notifications')}
               dismissLabel={t('common.dismissNotification')}
             >
-              <CartProvider>
-                <WishlistProvider>
-                  <SkipLink>{t('common.skipToContent')}</SkipLink>
-                  <AnnouncementBar label={t('announcement.label')}>
-                    {t('announcement.sameDay', {
-                      city,
-                      cutoff: formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale),
-                    })}
-                  </AnnouncementBar>
-                  <SiteHeader />
-                  <main id="main">{children}</main>
-                  <Footer />
-                  <CartDrawerContainer />
-                  <WhatsAppButton
-                    phone={siteConfig.contact.whatsapp}
-                    label={t('whatsapp.floatingLabel')}
-                    message={t('whatsapp.defaultMessage', { name: siteConfig.name })}
-                  />
-                </WishlistProvider>
-              </CartProvider>
+              {children}
             </ToastProvider>
           </SiteConfigProvider>
         </NextIntlClientProvider>

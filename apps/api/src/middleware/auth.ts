@@ -1,4 +1,4 @@
-import type { AuthUser, Role } from '@wildbloom/shared';
+import { hasRole, type AuthUser, type Role } from '@wildbloom/shared';
 import type { RequestHandler, Response } from 'express';
 import { HttpError } from '../lib/httpError';
 import { readSessionToken, SESSION_COOKIE } from '../lib/session';
@@ -32,7 +32,7 @@ export const requireAuth: RequestHandler = async (request, response, next) => {
 export function requireRole(role: Role): RequestHandler {
   return (_request, response, next) => {
     const user = currentUser(response);
-    if (user.role !== role && user.role !== 'OWNER') {
+    if (!hasRole(user, role)) {
       throw new HttpError(403, 'FORBIDDEN', 'You do not have access to this.');
     }
     next();
