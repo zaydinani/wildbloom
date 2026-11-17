@@ -10,6 +10,7 @@ const variantClass = {
   outline: styles.buttonVariantOutline,
   ghost: styles.buttonVariantGhost,
   link: styles.buttonVariantLink,
+  danger: styles.buttonVariantDanger,
 };
 
 const sizeClass = {
@@ -18,7 +19,8 @@ const sizeClass = {
   lg: styles.buttonSizeLg,
 };
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link';
+/** `danger` is for destructive confirmations (cancel an order, delete). */
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonStyleOptions {

@@ -1,0 +1,83 @@
+@use 'abstracts' as *;
+
+// Scrolls sideways inside its card on narrow screens instead of widening the page.
+.dataTable {
+  overflow-x: auto;
+  border: token(border-thin) solid color(border);
+  border-radius: radius(md);
+  background-color: color(surface);
+}
+
+.dataTableTable {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.dataTableHeader {
+  @include text(xs, semibold, $tracking: md);
+  padding: space(3) space(4);
+  border-block-end: token(border-thin) solid color(border);
+  background-color: color(surface-muted);
+  color: color(text-muted);
+  text-align: start;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dataTableSortLink {
+  @include inline-flex-center;
+  gap: space(1);
+  color: inherit;
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+.dataTableSortIconIsIdle {
+  opacity: 0.35;
+}
+
+.dataTableCell {
+  @include text(sm);
+  padding: space(3) space(4);
+  border-block-end: token(border-thin) solid color(border);
+  vertical-align: middle;
+}
+
+.dataTableRow:last-child .dataTableCell {
+  border-block-end: 0;
+}
+
+.dataTableCellAlignEnd {
+  text-align: end;
+}
+
+.dataTableHideBelowSm {
+  @include mq-down(sm) {
+    display: none;
+  }
+}
+
+.dataTableHideBelowMd {
+  @include mq-down(md) {
+    display: none;
+  }
+}
+
+.dataTableHideBelowLg {
+  @include mq-down(lg) {
+    display: none;
+  }
+}
+
+.dataTableEmpty {
+  padding: space(12) space(6);
+  border: token(border-thin) dashed color(border-strong);
+  border-radius: radius(md);
+  color: color(text-muted);
+  text-align: center;
+}

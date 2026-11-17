@@ -1,0 +1,12 @@
+@use 'abstracts' as *;
+
+.searchInput {
+  position: relative;
+}
+
+// Sits over the end of the field; the field keeps its own label above.
+.searchInputClear {
+  position: absolute;
+  inset-block-end: space(1);
+  inset-inline-end: space(1);
+}

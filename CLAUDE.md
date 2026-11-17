@@ -4,7 +4,7 @@ Read this first. Update it after every phase or important change, before reporti
 
 ## 1. Project overview
 
-Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; it contains the **Next.js storefront** (`apps/web`), the **Express API** (`apps/api`: PostgreSQL in Docker + Prisma, admin auth, public catalogue/settings/delivery API, checkout `POST /api/orders`) and **`@wildbloom/shared`** (contracts and pure logic both apps use). The storefront runs on mock files (`DATA_SOURCE=mock`, default: the demo needs no backend) or on the API (`DATA_SOURCE=api`). The admin dashboard lives in apps/web under `/admin` (FR at `/admin`, EN at `/en/admin`): sign-in, protected pages, roles and the shell exist; its sections are placeholders until Phases 10–12. Version 1.1.0 on `main`.
+Wildbloom is a bilingual (FR/EN) flower shop e-commerce template, sold to other shops; the demo shop is in Tangier, Morocco, and its components must be reusable in other projects. It is an npm workspaces monorepo; it contains the **Next.js storefront** (`apps/web`), the **Express API** (`apps/api`: PostgreSQL in Docker + Prisma, admin auth, public catalogue/settings/delivery API, checkout `POST /api/orders`) and **`@wildbloom/shared`** (contracts and pure logic both apps use). The storefront runs on mock files (`DATA_SOURCE=mock`, default: the demo needs no backend) or on the API (`DATA_SOURCE=api`). The admin dashboard lives in apps/web under `/admin` (FR at `/admin`, EN at `/en/admin`): sign-in, protected pages, roles, the shell and Orders exist; the other sections are placeholders until Phases 11–12. Version 1.1.0 on `main`.
 
 **GitHub:** https://github.com/zaydinani/wildbloom (private). Commit and push at the end of each phase.
 
@@ -33,7 +33,7 @@ docker-compose.yml   Local PostgreSQL 17 (named volume, healthcheck, port from r
 .env.example         Root env for Docker Compose (POSTGRES_USER/PASSWORD/DB/PORT)
 .prettierrc          Prettier config for the whole repo
 docs/, README.md, CREDITS.md, CHANGELOG.md, CLAUDE.md
-packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order, auth, api query schemas, schedule = delivery cutoff/slot rules, store = public settings, money arithmetic, pricing = line/subtotal/fee/total). Ships TS source; web lists it in transpilePackages
+packages/shared/     @wildbloom/shared: zod schemas + types for both apps (locale, money, catalog, cart, delivery, order, auth, api query schemas, schedule = delivery cutoff/slot rules, store = public settings, money arithmetic, pricing = line/subtotal/fee/total, adminOrders = order statuses + allowed transitions + admin list query/types). Ships TS source; web lists it in transpilePackages
 apps/web/            The storefront. Paths below are inside it:
   package.json       @wildbloom/web
   next.config.ts, eslint.config.mjs, playwright.config.ts, vitest.config.mts, .env.example
@@ -58,8 +58,8 @@ src/
   components/layout/   Header (+ HeaderNavLink, HeaderMobileMenu, HeaderIconLink), Footer, Section, PageHeader…
   components/commerce/ ProductCard, PriceTag, CartDrawer… — state passed via props/slots
   components/sections/ Hero, FeatureList, CtaBanner, MediaText…
-  components/admin/    Dashboard building blocks, presentational (ESLint: no features/app/data imports): AdminLayout, Sidebar, Topbar, AdminPageHeader. DataTable, StatCard… come with the phases that use them
-  features/admin/      Dashboard logic: AdminShell (sidebar/drawer/topbar), LoginForm, LogoutButton, AdminSection (placeholder + role check), login.ts (pure rules), useAdminClient
+  components/admin/    Dashboard building blocks, presentational (ESLint: no features/app/data imports): AdminLayout, Sidebar, Topbar, AdminPageHeader, DataTable (link-based sorting, empty/loading states, columns hidden on small screens), StatusBadge, SearchInput, ConfirmDialog. StatCard, FormField, Tabs, ImageUploader come with the phases that use them; pagination reuses ui/Pagination
+  features/admin/      Dashboard logic: AdminShell (sidebar/drawer/topbar), LoginForm, LogoutButton, AdminSection (placeholder + role check), login.ts (pure rules), useAdminClient; orders/ (orderQuery.ts URL ↔ filters, OrdersFilters, OrderStatusActions, OrderNotesForm, PrintButton, orderActions.ts error keys)
   features/            Stateful logic: cart, wishlist, checkout (checkoutLogic.ts, useCheckout.ts, payments/), delivery, products (shop filters), contact, faq, shell
   i18n/                Locales, routing (localized pathnames), navigation
   messages/            fr.json, en.json (all UI text, typed keys)
@@ -75,9 +75,9 @@ apps/api/            @wildbloom/api (Express 5 + TypeScript, port 4000). Inside 
   src/server.ts      Listens; graceful shutdown on SIGTERM/SIGINT
   src/routes/        Route definitions only (index.ts mounts each feature under /api)
   src/controllers/   Read request, call service, send response
-  src/services/      Business logic; the only layer that imports prisma (database, auth, catalogue = products/taxonomy/add-ons mapped to shared types, settings = public settings + delivery availability, order = checkout, notification = notifyNewOrder log line)
+  src/services/      Business logic; the only layer that imports prisma (database, auth, catalogue = products/taxonomy/add-ons mapped to shared types, settings = public settings + delivery availability, order = checkout, adminOrder = dashboard orders, notification = notifyNewOrder log line)
   src/middleware/    errorHandler, notFound, validate(schemas) + validated(), rateLimit (general + strict), requestLogger, auth (requireAuth, requireRole, currentUser), cache (cacheFor)
-  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter), password.ts (bcrypt hash/verify), session.ts (JWT cookie set/clear/read), localized.ts (translation rows → { fr, en }), orderNumber.ts, fingerprint.ts (SHA-256 of a request body)
+  src/lib/           logger (pino), HttpError, prisma.ts (PrismaClient singleton with the PrismaPg adapter), password.ts (bcrypt hash/verify), session.ts (JWT cookie set/clear/read), localized.ts (translation rows → { fr, en }), orderNumber.ts, fingerprint.ts (SHA-256 of a request body), zonedTime.ts (shop-day start as a UTC instant)
   src/generated/     Prisma client output (git-ignored; `prisma generate` runs on npm install)
   prisma.config.ts   Prisma 7 config: loads .env, schema path, migrations path, seed command, datasource URL
   prisma/schema.prisma, prisma/migrations/  Database schema + SQL migrations
@@ -169,6 +169,11 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - 2026-11-14: Checkout in api mode: same 3 steps; before ordering the cart is re-checked directly against the API with `cache: 'no-store'` (the storefront cache could be stale), then `submitOrder` posts choices only + `expectedTotal`, with an `Idempotency-Key` (crypto.randomUUID) kept until the API answers (reused after a network error, renewed after a refusal). Refusals map to `checkout.orderErrors.<CODE>` (FR/EN): cart problems re-check and update the cart, date/slot problems send the customer back to the delivery step. The confirmation page shows the server's order (remembered in sessionStorage). Mock mode is unchanged.
 - 2026-11-14: Cart reconciliation in api mode when the cart drawer opens or the cart page loads (`useCartReconciliation`): unavailable items removed, prices updated, existing toast with the checkout notice texts.
 - 2026-11-14: API down: pages that need the catalogue show the existing error view (error.tsx); settings fall back to site.config; the layout's price range (JSON-LD only), the 404 suggestions and generateStaticParams tolerate failures (pages then render on first visit); checkout shows the existing "couldn't be sent" alert and keeps the cart.
+- 2026-11-15: Admin API lives under `/api/admin` (`routes/admin.routes.ts`): `requireAuth` for everything, `Cache-Control: no-store`; owner-only routes will add `requireRole('OWNER')`.
+- 2026-11-15: Orders (STAFF + OWNER): `GET /api/admin/orders` (status, from/to = order date in the shop's calendar via `startOfDayInZone`, deliveryDate, today = shop today, q = order number / customer or recipient name / phone digits (3+), sort createdAt|deliveryDate|total|number + dir, page/pageSize ≤ 100; empty params = unset), `GET /api/admin/orders/:id`, `PATCH /:id/status` ({ status, note? }), `PATCH /:id/notes` ({ notes }, empty clears). Errors: 404 `ORDER_NOT_FOUND`, 409 `INVALID_STATUS_TRANSITION` (details from/to/allowed), 409 `ORDER_CHANGED`.
+- 2026-11-15: Status rules in shared `nextStatuses`/`canChangeStatus`: PENDING → CONFIRMED → PREPARING → OUT_FOR_DELIVERY → DELIVERED, CANCELLED from any status before DELIVERED; DELIVERED and CANCELLED are final. The dashboard shows exactly those buttons; the API enforces them. A change is written with `updateMany where { id, status: current }` in a transaction with its history row (changedBy = the user, optional note), so two simultaneous changes can't both apply.
+- 2026-11-15: Orders UI: list filters/sort/page live in the URL (`orderQuery.ts`, defaults left out, a filter change resets to page 1), search on Enter; detail shows items with snapshots, totals, delivery, customer, status actions (cancel asks via ConfirmDialog), timeline (the checkout's first entry shown as "placed on the website"), internal notes. WhatsApp buttons use `internationalPhone(phone, location.callingCode)` (new `site.config` field, 212) and messages in the order's language. Printing shows only a delivery slip (no prices, no navigation; `@media print` in the page, AdminLayout and Topbar).
+- 2026-11-15: New `danger` Button variant (+ `--color-danger-hover`, `--color-on-danger`, `--palette-red-700`) for destructive confirmations; existing variants unchanged.
 - Planned: deployment — web on Vercel, API on Render or Railway, Postgres on Neon or Supabase, API on a subdomain.
 
 ## 5. Rules and conventions
@@ -196,7 +201,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - Pages: home, shop, product, occasions, cart, wishlist, checkout, confirmation, about, contact (form → WhatsApp, map), FAQ, delivery, 404, error pages, hidden styleguide.
 - SEO: metadata, canonical, hreflang, Open Graph/Twitter, generated OG images; JSON-LD Florist, Organization, WebSite, Product, BreadcrumbList, FAQPage; sitemap and robots.
 - API: `/api/health` (with database check); admin auth endpoints (login/logout/me/change-password) with OWNER/STAFF roles; public catalogue (products with filters/sort/pagination, product by slug, categories, occasions, add-ons, flower types, colours), public settings and delivery slots by date; checkout `POST /api/orders` (server-side prices, delivery checks, one transaction with snapshots, idempotency key, rate limit, translatable error codes, new-order log). The storefront uses it when `DATA_SOURCE=api`.
-- Dashboard (`/admin`, `/en/admin`): login with translated errors, protected pages, sign-out, sidebar (drawer on phones), topbar (user, role, language, sign-out), OWNER-only sections hidden from STAFF and refused by URL, placeholder pages for every section, noindex.
+- Dashboard (`/admin`, `/en/admin`): login with translated errors, protected pages, sign-out, sidebar (drawer on phones), topbar (user, role, language, sign-out), OWNER-only sections hidden from STAFF and refused by URL, noindex. Orders: list with search, status/date filters, "today's deliveries", sorting, pagination; detail with items, totals, delivery, customer, status buttons + history, internal notes, WhatsApp to customer and recipient, printable delivery slip. Other sections are placeholders.
 - Accessibility: WCAG AA contrast, skip link, landmarks, focus management in dialogs, 44px tap areas, reduced motion; axe reports 0 issues (last full run before the delivery change).
 
 ## 7. Roadmap
@@ -212,7 +217,7 @@ Undated lines were decided before this file existed (on or before 2026-11-13).
 - ✅ Checkout endpoint (server-side prices, cutoff check, transactional orders, price snapshots, idempotency)
 - ✅ Connect storefront (`DATA_SOURCE=mock|api`)
 - ✅ Dashboard foundation (`/admin`, FR/EN)
-- ⏳ Dashboard pages (orders, products, overview, categories/occasions/add-ons, delivery + store settings, customers, users)
+- ⏳ Dashboard pages (✅ orders; products, overview, categories/occasions/add-ons, delivery + store settings, customers, users)
 - ⏳ Images (upload/storage)
 - ⏳ Tests (API + dashboard)
 - ✅ Private GitHub repo
@@ -275,6 +280,6 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 ## 10. Last session summary
 
-2026-11-15: Phase 9 (dashboard foundation) done. `/admin` with login (translated errors, redirect when already signed in), protected pages via `requireAdmin` on every page, sign-out, AdminShell (sidebar, phone drawer, topbar with user/role/language/sign-out), OWNER-only sections hidden and refused for STAFF, placeholder pages for all 10 sections, noindex + robots. Storefront chrome moved into a `(shop)` route group (URLs and screens unchanged: 69/69 visual pass, styleguide re-baselined for the new icons). API: optional `COOKIE_DOMAIN`, shared `SESSION_COOKIE` and `hasRole`, optional STAFF seed, reusable `scripts/resetDatabase.ts`. Tests added: 3 API unit (cookie domain), 10 web unit (admin client, login rules, menu by role), 6 dashboard e2e (+ axe). All pass: typecheck, lint, 36 API unit, 50 integration, 129 web unit, 62 storefront e2e, 6 dashboard e2e, 69 visual. Phases 9–12 brief: stop after each phase for review.
+2026-11-15: Phase 10 (orders) done. Admin API `/api/admin/orders` (list with filters/search/sort/pagination, detail, status transitions with history and concurrency guard, internal notes); shared status rules and list query; dashboard orders list (DataTable, StatusBadge, SearchInput, filters in the URL) and detail (status buttons, ConfirmDialog for cancelling, timeline, notes, WhatsApp to customer and recipient, print-only delivery slip). Checked by hand as STAFF (search, confirm with note, history, WhatsApp links) and the print view by screenshot. Tests added: 19 API integration (filters, sort, paging, search, shop-day dates, transitions incl. invalid/final/concurrent, notes, 401), 2 API unit (zoned time), 11 web unit (status rules, URL helpers, phone, error keys), 2 dashboard e2e (status flow + history + cancel dialog; print slip). All pass: typecheck, lint, 38 API unit, 69 integration, 140 web unit, 62 storefront e2e, 8 dashboard e2e, 69 visual. Phase 9 merged to main.
 
-Next step: Phase 10 — orders (admin API: list with filters/search/sort/pagination, detail, status transitions with history, internal notes; pages: list with DataTable, detail with timeline, WhatsApp buttons, printable delivery slip).
+Next step: Phase 11 — products + images (uploads with a StorageProvider local/cloudinary, products CRUD with FR/EN translations, variants, images, add-ons/categories/occasions, slugs, archive instead of delete when ordered, quick toggles; list + create/edit pages; revalidate the storefront after writes).

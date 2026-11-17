@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { adminRoutes } from './admin.routes';
 import { authRoutes } from './auth.routes';
 import { catalogueRoutes } from './catalogue.routes';
 import { healthRoutes } from './health.routes';
@@ -13,3 +14,4 @@ apiRoutes.use('/auth', authRoutes);
 apiRoutes.use(catalogueRoutes);
 apiRoutes.use(settingsRoutes);
 apiRoutes.use('/orders', orderRoutes);
+apiRoutes.use('/admin', adminRoutes);

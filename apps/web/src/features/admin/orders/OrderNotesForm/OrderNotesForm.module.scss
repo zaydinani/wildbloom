@@ -1,0 +1,6 @@
+@use 'abstracts' as *;
+
+.orderNotesForm {
+  @include flex-column;
+  gap: space(4);
+}

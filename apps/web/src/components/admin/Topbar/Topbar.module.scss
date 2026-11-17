@@ -18,6 +18,12 @@
   }
 }
 
+@media print {
+  .topbar {
+    display: none;
+  }
+}
+
 .topbarStart,
 .topbarEnd {
   @include flex-row-center;
