@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { flagSchema } from './api';
+import { flagSchema, optionalParam } from './api';
 import { idSchema, type VariantSize } from './catalog';
 import type { Locale } from './locale';
 import type { Money } from './money';
@@ -43,10 +43,6 @@ export function nextStatuses(status: OrderStatus): OrderStatusTarget[] {
 export function canChangeStatus(from: OrderStatus, to: OrderStatus): boolean {
   return (nextStatuses(from) as OrderStatus[]).includes(to);
 }
-
-/** An empty query value (from a form) means "not set". */
-const optionalParam = <T extends z.ZodType>(schema: T) =>
-  z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
 
 export const adminOrderSorts = ['createdAt', 'deliveryDate', 'total', 'number'] as const;
 export type AdminOrderSort = (typeof adminOrderSorts)[number];

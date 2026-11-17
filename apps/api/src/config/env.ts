@@ -8,6 +8,14 @@ import { z } from 'zod';
 
 const unitSeconds = { s: 1, m: 60, h: 3600, d: 86_400 } as const;
 
+/** An optional value where an empty string ("KEY=" in .env) means unset. */
+const optional = <T extends z.ZodType<unknown, string>>(schema: T) =>
+  z
+    .string()
+    .optional()
+    .transform((value) => value || undefined)
+    .pipe(schema.optional());
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -43,14 +51,42 @@ const envSchema = z
         (value) =>
           Number(value.slice(0, -1)) * unitSeconds[value.slice(-1) as keyof typeof unitSeconds],
       ),
+    /** Public address of this API (links to uploaded images). Default: http://localhost:API_PORT. */
+    API_PUBLIC_URL: optional(z.url()),
+    /** Where uploaded images go: this server's disk, or Cloudinary. */
+    STORAGE_DRIVER: z.enum(['local', 'cloudinary']).default('local'),
+    /** Local driver: folder for uploads. Default: apps/api/uploads. */
+    UPLOAD_DIR: optional(z.string()),
+    UPLOAD_MAX_MB: z.coerce.number().min(1).max(20).default(5),
+    CLOUDINARY_CLOUD_NAME: optional(z.string()),
+    CLOUDINARY_API_KEY: optional(z.string()),
+    CLOUDINARY_API_SECRET: optional(z.string()),
+    CLOUDINARY_FOLDER: z.string().default('wildbloom'),
+    /** Same secret as the storefront's: lets the API refresh its cached pages after an edit. */
+    REVALIDATE_SECRET: optional(z.string().min(16, 'Use at least 16 characters.')),
+    /** The storefront's revalidation route. Default: WEB_ORIGIN/api/revalidate. */
+    WEB_REVALIDATE_URL: optional(z.url()),
   })
+  .refine(
+    (env) =>
+      env.STORAGE_DRIVER !== 'cloudinary' ||
+      (env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET),
+    {
+      path: ['STORAGE_DRIVER'],
+      message:
+        'STORAGE_DRIVER=cloudinary needs CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.',
+    },
+  )
   // The .env.example placeholder is fine locally but must never sign production sessions.
   .refine((env) => env.NODE_ENV !== 'production' || !env.JWT_SECRET.startsWith('replace-with'), {
     path: ['JWT_SECRET'],
     message: 'Set a real random secret in production.',
   });
 
-export type Env = z.infer<typeof envSchema>;
+export type Env = z.infer<typeof envSchema> & {
+  API_PUBLIC_URL: string;
+  WEB_REVALIDATE_URL: string;
+};
 
 export function loadEnv(source: NodeJS.ProcessEnv): Env {
   // Hosts such as Render and Railway tell the app its port through PORT. Locally PORT
@@ -61,7 +97,13 @@ export function loadEnv(source: NodeJS.ProcessEnv): Env {
   if (!result.success) {
     throw new Error(`Invalid environment variables:\n${z.prettifyError(result.error)}`);
   }
-  return result.data;
+  const data = result.data;
+  return {
+    ...data,
+    API_PUBLIC_URL: (data.API_PUBLIC_URL ?? `http://localhost:${data.API_PORT}`).replace(/\/$/, ''),
+    WEB_REVALIDATE_URL:
+      data.WEB_REVALIDATE_URL ?? `${data.WEB_ORIGIN.replace(/\/$/, '')}/api/revalidate`,
+  };
 }
 
 export const env = loadEnv(process.env);

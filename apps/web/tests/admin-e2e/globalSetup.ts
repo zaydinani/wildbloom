@@ -1,20 +1,10 @@
-import { execSync } from 'node:child_process';
-import path from 'node:path';
-import { API_URL, apiEnv } from './env';
-
-const apiDir = path.join(__dirname, '../../../api');
+import { API_URL } from './env';
 
 /**
- * Recreates the e2e database (migrations + seed with an owner and a staff
- * account), then waits until the already-started API answers healthy again.
+ * Runs once the servers are up (the API recreated the e2e database before
+ * starting, see playwright.admin.config.ts): makes sure the API is healthy.
  */
 export default async function globalSetup() {
-  execSync('npx tsx scripts/resetDatabase.ts', {
-    cwd: apiDir,
-    env: { ...process.env, ...apiEnv },
-    stdio: 'inherit',
-  });
-
   const deadline = Date.now() + 30_000;
   while (Date.now() < deadline) {
     const ok = await fetch(`${API_URL}/api/health`)

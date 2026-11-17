@@ -1,0 +1,73 @@
+@use 'abstracts' as *;
+
+.productToggle {
+  @include inline-flex-center;
+  @include text(sm);
+  gap: space(2);
+  min-block-size: token(touch-target);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: color(text-muted);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: token(focus-offset-sm);
+    border-radius: radius(sm);
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+}
+
+.productToggleTrack {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: space(10);
+  block-size: space(5);
+  border-radius: radius(pill);
+  background-color: color(border-strong);
+  transition: background-color token(duration-fast) token(ease-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.productToggleThumb {
+  position: absolute;
+  inset-block-start: token(border-thick);
+  inset-inline-start: token(border-thick);
+  inline-size: calc(space(5) - 2 * token(border-thick));
+  block-size: calc(space(5) - 2 * token(border-thick));
+  border-radius: radius(circle);
+  background-color: color(surface);
+  box-shadow: shadow(sm);
+  transition: transform token(duration-fast) token(ease-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.productToggleIsOn {
+  color: color(text);
+
+  .productToggleTrack {
+    background-color: color(success);
+  }
+
+  .productToggleThumb {
+    transform: translateX(space(5));
+
+    &:dir(rtl) {
+      transform: translateX(calc(space(5) * -1));
+    }
+  }
+}
+
+.productToggleText {
+  white-space: nowrap;
+}

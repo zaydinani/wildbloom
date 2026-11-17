@@ -1,0 +1,83 @@
+@use 'abstracts' as *;
+
+.imageUploader {
+  @include flex-column;
+  gap: space(4);
+}
+
+.imageUploaderList {
+  @include flex-column;
+  gap: space(3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.imageUploaderItem {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: space(4);
+  padding: space(3);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(md);
+  background-color: color(surface);
+
+  @include mq(md) {
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+  }
+}
+
+.imageUploaderItemIsDragging {
+  opacity: 0.5;
+}
+
+.imageUploaderPreview {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(2);
+
+  img {
+    border-radius: radius(sm);
+    object-fit: cover;
+  }
+}
+
+.imageUploaderAlts {
+  display: grid;
+  gap: space(3);
+  min-inline-size: 0;
+}
+
+.imageUploaderActions {
+  display: flex;
+  gap: space(1);
+  grid-column: 1 / -1;
+
+  @include mq(md) {
+    flex-direction: column;
+    grid-column: auto;
+  }
+}
+
+.imageUploaderDrop {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  padding: space(8) space(4);
+  border: token(border-regular) dashed color(border-strong);
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+  color: color(text-muted);
+  text-align: center;
+}
+
+.imageUploaderDropIsActive {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+}
+
+.imageUploaderDropText {
+  @include text(sm);
+  margin: 0;
+}

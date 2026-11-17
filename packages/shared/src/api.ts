@@ -21,6 +21,10 @@ export const flagSchema = z
   .enum(['1', '0', 'true', 'false'])
   .transform((value) => value === '1' || value === 'true');
 
+/** An empty query value (from a form) means "not set". */
+export const optionalParam = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === '' ? undefined : value), schema.optional());
+
 /** A price bound in minor units. */
 const amount = z.coerce.number().int().min(0);
 

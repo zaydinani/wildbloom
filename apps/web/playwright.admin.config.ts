@@ -1,10 +1,14 @@
 import { defineConfig } from '@playwright/test';
-import { API_PORT, API_URL, apiEnv, WEB_PORT, WEB_URL } from './tests/admin-e2e/env';
+import { API_URL, apiEnv, REVALIDATE_SECRET, WEB_PORT, WEB_URL } from './tests/admin-e2e/env';
 
 /*
  * Dashboard e2e tests (`npm run test:e2e:admin`): a real API and database, so
  * Docker must be running (`npm run db:up`). Separate from playwright.config.ts,
  * whose storefront journeys need no backend.
+ *
+ * The servers start one after the other: the API recreates its database first,
+ * then the storefront is built in api mode against it (`next build` reads the
+ * catalogue), so products created in the dashboard show up in the shop.
  */
 export default defineConfig({
   testDir: './tests/admin-e2e',
@@ -23,21 +27,22 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'npx tsx src/server.ts',
+      command: 'npx tsx scripts/resetDatabase.ts && npx tsx src/server.ts',
       cwd: '../api',
       env: apiEnv,
-      // Ready when listening: /api/health says 503 until globalSetup has created the database.
-      port: API_PORT,
+      // 200 only once the database answers.
+      url: `${API_URL}/api/health`,
       reuseExistingServer: false,
-      timeout: 60_000,
+      timeout: 180_000,
     },
     {
       // Its own build, pointed at the e2e API (NEXT_PUBLIC_* values are fixed at build time).
       command: `npx next build && npx next start -p ${WEB_PORT}`,
       env: {
-        DATA_SOURCE: 'mock',
+        DATA_SOURCE: 'api',
         NEXT_PUBLIC_API_URL: API_URL,
         NEXT_PUBLIC_SITE_URL: WEB_URL,
+        REVALIDATE_SECRET,
       },
       port: WEB_PORT,
       reuseExistingServer: false,

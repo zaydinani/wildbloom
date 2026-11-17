@@ -1,0 +1,26 @@
+@use 'abstracts' as *;
+
+.productsFilters {
+  display: grid;
+  gap: space(4);
+  align-items: end;
+  margin-block-end: space(6);
+
+  @include mq(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include mq(xl) {
+    grid-template-columns: 2fr repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+
+.productsFiltersSearch {
+  @include mq(sm) {
+    grid-column: 1 / -1;
+  }
+
+  @include mq(xl) {
+    grid-column: auto;
+  }
+}
