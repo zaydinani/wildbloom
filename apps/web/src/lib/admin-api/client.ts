@@ -27,8 +27,12 @@ export function createAdminClient({ apiUrl, onUnauthenticated }: AdminClientOpti
         method,
         credentials: 'include',
         cache: 'no-store',
-        headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
-        body: body === undefined ? undefined : JSON.stringify(body),
+        // FormData (file uploads) sets its own multipart Content-Type with the boundary.
+        headers:
+          body === undefined || body instanceof FormData
+            ? undefined
+            : { 'Content-Type': 'application/json' },
+        body: body === undefined || body instanceof FormData ? body : JSON.stringify(body),
       });
     } catch (error) {
       throw unavailable(error);
@@ -46,5 +50,11 @@ export function createAdminClient({ apiUrl, onUnauthenticated }: AdminClientOpti
     patch: <T>(path: string, body?: unknown) => request<T>('PATCH', path, body),
     put: <T>(path: string, body?: unknown) => request<T>('PUT', path, body),
     delete: <T>(path: string) => request<T>('DELETE', path),
+    /** Sends one file as multipart form data under the field name `file`. */
+    upload: <T>(path: string, file: File) => {
+      const form = new FormData();
+      form.append('file', file);
+      return request<T>('POST', path, form);
+    },
   };
 }

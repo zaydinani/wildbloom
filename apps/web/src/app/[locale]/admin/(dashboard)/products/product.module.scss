@@ -1,0 +1,17 @@
+@use 'abstracts' as *;
+
+// Shared by the new and edit product pages.
+.productPageBack {
+  @include inline-flex-center;
+  @include text(sm);
+  gap: space(2);
+  margin-block-end: space(4);
+  color: color(text-muted);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}

@@ -1,0 +1,24 @@
+@use 'abstracts' as *;
+
+.productsPageThumb {
+  display: block;
+  border-radius: radius(sm);
+  object-fit: cover;
+}
+
+.productsPageName {
+  @include text(sm, semibold);
+  color: color(primary);
+}
+
+.productsPageBadge {
+  margin-inline-start: space(2);
+}
+
+.productsPagePrice {
+  white-space: nowrap;
+}
+
+.productsPagePagination {
+  margin-block-start: space(6);
+}

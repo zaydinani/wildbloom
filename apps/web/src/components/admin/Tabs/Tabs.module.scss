@@ -1,0 +1,49 @@
+@use 'abstracts' as *;
+
+.tabsList {
+  display: flex;
+  gap: space(1);
+  border-block-end: token(border-thin) solid color(border);
+}
+
+.tabsTab {
+  @include inline-flex-center;
+  @include text(sm, semibold);
+  position: relative;
+  gap: space(2);
+  min-block-size: token(touch-target);
+  padding-inline: space(4);
+  border: 0;
+  border-block-end: token(border-thick) solid transparent;
+  margin-block-end: calc(token(border-thin) * -1);
+  background: none;
+  color: color(text-muted);
+  cursor: pointer;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: calc(token(focus-width) * -1);
+  }
+}
+
+.tabsTabIsSelected {
+  border-block-end-color: color(primary);
+  color: color(primary);
+}
+
+.tabsFlag {
+  inline-size: space(2);
+  block-size: space(2);
+  border-radius: radius(pill);
+  background-color: color(danger);
+}
+
+.tabsPanel {
+  padding-block-start: space(5);
+}

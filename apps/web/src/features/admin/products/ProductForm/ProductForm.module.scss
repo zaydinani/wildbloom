@@ -1,0 +1,109 @@
+@use 'abstracts' as *;
+
+.productForm {
+  @include flex-column;
+  gap: space(6);
+  max-inline-size: token(container-md);
+}
+
+.productFormToolbar {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(3);
+}
+
+.productFormToolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+}
+
+.productFormShopLink {
+  @include text(sm, semibold);
+  color: color(primary);
+  text-decoration: underline;
+  text-underline-offset: token(underline-offset-sm);
+}
+
+.productFormSection {
+  padding: space(5);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+
+  @include mq(md) {
+    padding: space(6);
+  }
+}
+
+.productFormHeading {
+  @include text(lg, semibold);
+  margin: 0 0 space(4);
+  font-family: token(font-display);
+}
+
+.productFormHint {
+  @include text(sm);
+  margin: 0 0 space(4);
+  color: color(text-muted);
+}
+
+.productFormError {
+  @include text(sm, medium);
+  margin: 0 0 space(4);
+  color: color(danger);
+}
+
+.productFormFields {
+  @include flex-column;
+  gap: space(5);
+}
+
+.productFormVariants {
+  @include flex-column;
+  gap: space(4);
+}
+
+.productFormVariant {
+  @include flex-column;
+  gap: space(3);
+  padding-block-end: space(4);
+  border-block-end: token(border-thin) solid color(border);
+
+  &:last-child {
+    padding-block-end: 0;
+    border-block-end: 0;
+  }
+}
+
+.productFormVariantFields {
+  display: grid;
+  gap: space(3) space(4);
+
+  @include mq(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+  }
+}
+
+.productFormSortOrder {
+  max-inline-size: rem(200);
+}
+
+// Stays in reach on long forms.
+.productFormFooter {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: z(sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: space(4);
+  padding-block: space(4);
+  border-block-start: token(border-thin) solid color(border);
+  background-color: color(bg);
+
+  .productFormHint {
+    margin: 0;
+  }
+}

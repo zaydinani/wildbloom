@@ -1,5 +1,6 @@
 // Contracts shared by the storefront and the API: zod schemas and the types they check.
 export * from './adminOrders';
+export * from './adminProducts';
 export * from './api';
 export * from './auth';
 export * from './cart';

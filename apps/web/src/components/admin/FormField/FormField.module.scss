@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.formField {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.formFieldLegend {
+  @include text(sm, semibold);
+  margin-block-end: space(2);
+  padding: 0;
+  color: color(text);
+}
+
+.formFieldHint {
+  @include text(sm);
+  margin: 0 0 space(3);
+  color: color(text-muted);
+}
+
+.formFieldControlsStack {
+  @include flex-column;
+  gap: space(3);
+}
+
+.formFieldControlsGrid {
+  display: grid;
+  gap: space(2) space(4);
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+}
+
+.formFieldError {
+  @include text(sm, medium);
+  margin: space(2) 0 0;
+  color: color(danger);
+}

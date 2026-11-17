@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 /*
@@ -36,6 +37,9 @@ function devDatabaseUrl(): string {
 const databaseUrl = new URL(devDatabaseUrl());
 databaseUrl.pathname = `${databaseUrl.pathname}_e2e`;
 
+/** Shared by the API (which calls the storefront after writes) and the storefront build. */
+export const REVALIDATE_SECRET = 'e2e-revalidate-secret-of-some-length';
+
 /** Environment of the e2e API (and of the database reset). */
 export const apiEnv = {
   NODE_ENV: 'development' as const,
@@ -49,4 +53,9 @@ export const apiEnv = {
   SEED_ADMIN_PASSWORD: accounts.owner.password,
   SEED_STAFF_EMAIL: accounts.staff.email,
   SEED_STAFF_PASSWORD: accounts.staff.password,
+  // Uploaded images go to the temp folder, not apps/api/uploads.
+  STORAGE_DRIVER: 'local',
+  UPLOAD_DIR: path.join(tmpdir(), 'wildbloom-e2e-uploads'),
+  REVALIDATE_SECRET,
+  WEB_REVALIDATE_URL: `${WEB_URL}/api/revalidate`,
 };
