@@ -1,0 +1,8 @@
+@use 'abstracts' as *;
+
+// Owner settings pages: sections stacked, as wide as the edit forms.
+.settingsPage {
+  @include flex-column;
+  gap: space(6);
+  max-inline-size: token(container-md);
+}

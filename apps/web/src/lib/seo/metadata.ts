@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { getSiteConfig } from '@/lib/data';
 import { locales, type Locale } from '@/i18n/locales';
-import { absoluteUrl, alternateUrls, localizedUrl, type Href } from './urls';
+import { absoluteUrl, alternateUrls, hrefFor, localizedUrl, type LocalizedHref } from './urls';
 
 /** Open Graph locale codes. */
 const ogLocale: Record<Locale, string> = { fr: 'fr_MA', en: 'en_GB' };
@@ -10,7 +10,8 @@ const ogLocale: Record<Locale, string> = { fr: 'fr_MA', en: 'en_GB' };
 export interface PageMetadataInput {
   locale: Locale;
   /** The route (internal pathname, with params) — used for canonical and hreflang. */
-  href: Href;
+  /** The page's route; one per language when its slug differs (products). */
+  href: LocalizedHref;
   title: string;
   description: string;
   /** Social image. Defaults to a generated card with the page title. */
@@ -57,7 +58,7 @@ export async function buildMetadata({
 }: PageMetadataInput): Promise<Metadata> {
   const siteConfig = await getSiteConfig();
   const t = await getTranslations({ locale, namespace: 'meta' });
-  const url = localizedUrl(href, locale);
+  const url = localizedUrl(hrefFor(href, locale), locale);
   const city = siteConfig.location.city[locale];
   const socialImage = image ?? {
     url: absoluteUrl(`/api/og?title=${encodeURIComponent(title)}&locale=${locale}`),

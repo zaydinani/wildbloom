@@ -1,0 +1,31 @@
+@use 'abstracts' as *;
+
+.catalogPagesThumb {
+  display: block;
+  border-radius: radius(sm);
+  object-fit: cover;
+}
+
+.catalogPagesName {
+  @include text(sm, semibold);
+  color: color(primary);
+}
+
+.catalogPagesBadge {
+  margin-inline-start: space(2);
+}
+
+.catalogPagesBack {
+  @include inline-flex-center;
+  @include text(sm);
+  gap: space(2);
+  margin-block-end: space(4);
+  color: color(text-muted);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}

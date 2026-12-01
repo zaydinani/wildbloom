@@ -1,4 +1,15 @@
+import type { Locale } from '@/i18n/locales';
 import type { Product, ProductVariant, VariantSize } from '@/lib/data/types';
+
+/** The product's slug in `locale` (falls back to the one it came with). */
+export function productSlug(product: Pick<Product, 'slug' | 'slugs'>, locale: Locale): string {
+  return product.slugs?.[locale] ?? product.slug;
+}
+
+/** Its page in `locale`, for links (`<Link href={productHref(product, locale)} />`). */
+export function productHref(product: Pick<Product, 'slug' | 'slugs'>, locale: Locale) {
+  return { pathname: '/shop/[slug]' as const, params: { slug: productSlug(product, locale) } };
+}
 
 export type ProductBadge = 'soldOut' | 'new' | 'bestseller' | 'seasonal';
 

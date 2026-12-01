@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Badge, type BadgeVariant } from '@/components/ui';
 import { Link } from '@/i18n/navigation';
 import type { Product } from '@/lib/data/types';
-import { getProductBadges, hasSizeChoice, type ProductBadge } from '@/lib/product';
+import { getProductBadges, hasSizeChoice, productHref, type ProductBadge } from '@/lib/product';
 import clsx from 'clsx';
 import { PriceTag } from '../PriceTag';
 import styles from './ProductCard.module.scss';
@@ -85,10 +85,7 @@ export function ProductCard({
       </div>
       <div className={styles.productCardBody}>
         <Heading className={styles.productCardName}>
-          <Link
-            href={{ pathname: '/shop/[slug]', params: { slug: product.slug } }}
-            className={styles.productCardLink}
-          >
+          <Link href={productHref(product, locale)} className={styles.productCardLink}>
             {product.name[locale]}
           </Link>
         </Heading>

@@ -5,6 +5,7 @@ import {
   shopClock,
   type AdminOrderDetail,
   type AdminOrderList,
+  type AdminOrderListItem,
   type AdminOrderListQuery,
   type OrderStatus,
   type VariantSize,
@@ -23,6 +24,29 @@ import { getPublicSettings } from './settings.service';
 const notFound = () => new HttpError(404, 'ORDER_NOT_FOUND', 'No order with this id.');
 
 const calendarDay = (date: Date) => date.toISOString().slice(0, 10);
+
+/** What a row of an order list needs (also used by the overview and customer pages). */
+export const orderListInclude = {
+  customer: { select: { name: true, phone: true } },
+  items: { select: { quantity: true } },
+} satisfies Prisma.OrderInclude;
+
+type OrderListRow = Prisma.OrderGetPayload<{ include: typeof orderListInclude }>;
+
+export function toOrderListItem(row: OrderListRow): AdminOrderListItem {
+  return {
+    id: row.id,
+    number: row.number,
+    status: row.status,
+    createdAt: row.createdAt.toISOString(),
+    deliveryDate: calendarDay(row.deliveryDate),
+    timeSlot: { start: row.timeSlotStart, end: row.timeSlotEnd },
+    customer: row.customer,
+    recipientName: row.recipientName,
+    total: { amount: row.total, currency: row.currency },
+    itemCount: row.items.reduce((sum, item) => sum + item.quantity, 0),
+  };
+}
 
 /** Filters → Prisma where. Order dates are the shop's calendar days. */
 function orderWhere(query: AdminOrderListQuery, timeZone: string): Prisma.OrderWhereInput {
@@ -72,27 +96,13 @@ export async function listOrders(query: AdminOrderListQuery): Promise<AdminOrder
       orderBy: [{ [query.sort]: query.dir }, { createdAt: 'desc' }],
       skip: (query.page - 1) * query.pageSize,
       take: query.pageSize,
-      include: {
-        customer: { select: { name: true, phone: true } },
-        items: { select: { quantity: true } },
-      },
+      include: orderListInclude,
     }),
     prisma.order.count({ where }),
   ]);
 
   return {
-    items: rows.map((row) => ({
-      id: row.id,
-      number: row.number,
-      status: row.status,
-      createdAt: row.createdAt.toISOString(),
-      deliveryDate: calendarDay(row.deliveryDate),
-      timeSlot: { start: row.timeSlotStart, end: row.timeSlotEnd },
-      customer: row.customer,
-      recipientName: row.recipientName,
-      total: { amount: row.total, currency: row.currency },
-      itemCount: row.items.reduce((sum, item) => sum + item.quantity, 0),
-    })),
+    items: rows.map(toOrderListItem),
     total,
     page: query.page,
     pageSize: query.pageSize,

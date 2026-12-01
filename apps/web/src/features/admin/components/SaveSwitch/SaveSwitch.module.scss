@@ -1,6 +1,6 @@
 @use 'abstracts' as *;
 
-.productToggle {
+.saveSwitch {
   @include inline-flex-center;
   @include text(sm);
   gap: space(2);
@@ -22,7 +22,7 @@
   }
 }
 
-.productToggleTrack {
+.saveSwitchTrack {
   position: relative;
   flex-shrink: 0;
   inline-size: space(10);
@@ -36,7 +36,7 @@
   }
 }
 
-.productToggleThumb {
+.saveSwitchThumb {
   position: absolute;
   inset-block-start: token(border-thick);
   inset-inline-start: token(border-thick);
@@ -52,14 +52,14 @@
   }
 }
 
-.productToggleIsOn {
+.saveSwitchIsOn {
   color: color(text);
 
-  .productToggleTrack {
+  .saveSwitchTrack {
     background-color: color(success);
   }
 
-  .productToggleThumb {
+  .saveSwitchThumb {
     transform: translateX(space(5));
 
     &:dir(rtl) {
@@ -68,6 +68,6 @@
   }
 }
 
-.productToggleText {
+.saveSwitchText {
   white-space: nowrap;
 }

@@ -53,6 +53,7 @@ function toProduct(row: ProductRow, locale: Locale): Product {
   return {
     id: row.id,
     slug: pickLocale(row.translations, locale, (t) => t.slug),
+    slugs: toLocalized(row.translations, (t) => t.slug),
     name: toLocalized(row.translations, (t) => t.name),
     shortDescription: toLocalized(row.translations, (t) => t.shortDescription),
     description: toLocalized(row.translations, (t) => t.description),
@@ -148,12 +149,22 @@ export async function listProducts(query: ProductListQuery): Promise<ProductList
   return { items: rows.map((row) => toProduct(row, query.locale)), total };
 }
 
-/** One product by its slug in `locale`, with what its page shows. Throws 404. */
+/**
+ * One product by its slug in `locale`, with what its page shows. Throws 404.
+ * A slug from another language (a link shared in French, the language
+ * switcher) still finds the product; `slugs` then tells the storefront which
+ * address to redirect to.
+ */
 export async function getProductDetail(slug: string, locale: Locale): Promise<ProductDetail> {
-  const row = await prisma.product.findFirst({
-    where: { active: true, translations: { some: { locale, slug } } },
-    include: productInclude,
-  });
+  const row =
+    (await prisma.product.findFirst({
+      where: { active: true, translations: { some: { locale, slug } } },
+      include: productInclude,
+    })) ??
+    (await prisma.product.findFirst({
+      where: { active: true, translations: { some: { slug } } },
+      include: productInclude,
+    }));
   if (!row) throw new HttpError(404, 'PRODUCT_NOT_FOUND', 'No product with this slug.');
 
   const product = toProduct(row, locale);

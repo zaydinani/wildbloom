@@ -13,7 +13,9 @@ import {
   colorSchema,
   flowerTypeSchema,
   occasionSchema,
+  locales,
   productSchema,
+  type Localized,
   type Money,
 } from '@wildbloom/shared';
 import { aboutContentSchema, homeContentSchema, shopMoneySchema } from './schemas';
@@ -50,7 +52,16 @@ export const flowerTypes = rawFlowerTypes.map((entry) =>
   validate('flower type', flowerTypeSchema, entry),
 );
 export const colors = rawColors.map((entry) => validate('colour', colorSchema, entry));
-export const products = rawProducts.map((entry) => validate('product', productSchema, entry));
+// Mock products have one slug for every language; give them the same `slugs`
+// the API sends, so both data sources return the same shape.
+export const products = rawProducts
+  .map((entry) => validate('product', productSchema, entry))
+  .map((product) => ({
+    ...product,
+    slugs:
+      product.slugs ??
+      (Object.fromEntries(locales.map((locale) => [locale, product.slug])) as Localized),
+  }));
 export const homeContent = validate('home content', homeContentSchema, rawHomeContent);
 export const aboutContent = validate('about content', aboutContentSchema, rawAboutContent);
 

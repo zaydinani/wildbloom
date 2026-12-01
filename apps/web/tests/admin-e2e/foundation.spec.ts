@@ -53,7 +53,10 @@ test('a wrong password shows a translated error and stays on login', async ({ pa
 
 test('the owner signs in, opens a protected page, and signs out', async ({ page }) => {
   await login(page, accounts.owner);
-  await expect(page.getByRole('heading', { name: 'Vue d’ensemble' })).toBeVisible();
+  // The overview greets the signed-in user.
+  await expect(
+    page.getByRole('heading', { level: 1, name: `Bonjour ${accounts.owner.name}` }),
+  ).toBeVisible();
   await expect(page.getByRole('banner')).toContainText(`${accounts.owner.name}Propriétaire`);
   await expect(sidebarLinks(page)).toHaveCount(10);
 
@@ -123,4 +126,31 @@ test('dashboard pages are private and accessible', async ({ page }) => {
 
   const robots = await page.request.get('/robots.txt');
   expect(await robots.text()).toContain('Disallow: /admin');
+});
+
+test('every dashboard section is accessible', async ({ page }) => {
+  test.setTimeout(120_000);
+  await login(page, accounts.owner);
+  const paths = [
+    '/admin/orders',
+    '/admin/products',
+    '/admin/products/new',
+    '/admin/products/p-001',
+    '/admin/categories',
+    '/admin/categories/roses',
+    '/admin/occasions',
+    '/admin/occasions/new',
+    '/admin/add-ons',
+    '/admin/add-ons/vase',
+    '/admin/delivery',
+    '/admin/customers',
+    '/admin/settings',
+    '/admin/users',
+    '/en/admin',
+  ];
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expectAccessible(page, path);
+  }
 });

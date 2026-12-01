@@ -31,15 +31,17 @@ export interface AuthUser {
 const BCRYPT_MAX_BYTES = 72;
 export const PASSWORD_MIN_LENGTH = 12;
 
-const email = z.string().trim().toLowerCase().pipe(z.email('email'));
+/** A trimmed, lower-cased email address. */
+export const emailSchema = z.string().trim().toLowerCase().pipe(z.email('email'));
 
 export const loginSchema = z.object({
-  email,
+  email: emailSchema,
   // No length rule here: the API answers any wrong password the same way.
   password: z.string().min(1, 'required').max(200, 'tooLong'),
 });
 
-const newPassword = z
+/** A new password: 12+ characters, at most 72 bytes (bcrypt's limit). */
+export const newPasswordSchema = z
   .string()
   .min(PASSWORD_MIN_LENGTH, 'tooShort')
   .refine((value) => new TextEncoder().encode(value).length <= BCRYPT_MAX_BYTES, 'tooLong');
@@ -47,7 +49,7 @@ const newPassword = z
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, 'required').max(200, 'tooLong'),
-    newPassword,
+    newPassword: newPasswordSchema,
   })
   .refine((value) => value.newPassword !== value.currentPassword, {
     message: 'samePassword',
