@@ -1,0 +1,54 @@
+@use 'abstracts' as *;
+
+// Shared by the customers list and a customer's page.
+
+.customersName {
+  @include text(sm, semibold);
+  color: color(primary);
+}
+
+.customersMuted {
+  display: block;
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.customersPagination {
+  margin-block-start: space(6);
+}
+
+.customersBack {
+  @include inline-flex-center;
+  @include text(sm);
+  gap: space(2);
+  margin-block-end: space(4);
+  color: color(text-muted);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      color: color(text);
+    }
+  }
+}
+
+.customersSummary {
+  display: grid;
+  gap: space(4);
+  grid-template-columns: repeat(auto-fit, minmax(rem(176), 1fr));
+  margin-block-end: space(6);
+}
+
+.customersContact {
+  @include flex-column;
+  gap: space(2);
+  margin: 0 0 space(6);
+  padding: 0;
+  list-style: none;
+}
+
+.customersHeading {
+  @include text(lg, semibold);
+  margin: 0 0 space(3);
+  font-family: token(font-display);
+}

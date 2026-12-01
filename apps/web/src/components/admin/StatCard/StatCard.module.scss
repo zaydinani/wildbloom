@@ -1,0 +1,38 @@
+@use 'abstracts' as *;
+
+.statCard {
+  @include flex-column;
+  gap: space(2);
+  padding: space(5);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.statCardIsHighlighted {
+  border-color: color(primary);
+  background-color: color(primary-soft);
+}
+
+.statCardLabel {
+  @include inline-flex-center;
+  @include text(sm, medium);
+  justify-content: flex-start;
+  gap: space(2);
+  margin: 0;
+  color: color(text-muted);
+}
+
+.statCardValue {
+  @include text(2xl, semibold, $leading: tight);
+  margin: 0;
+  font-family: token(font-display);
+  color: color(text);
+  font-variant-numeric: tabular-nums;
+}
+
+.statCardHint {
+  @include text(xs);
+  margin: 0;
+  color: color(text-muted);
+}

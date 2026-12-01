@@ -1,0 +1,98 @@
+@use 'abstracts' as *;
+
+.overviewStats {
+  display: grid;
+  gap: space(4);
+  grid-template-columns: repeat(auto-fit, minmax(rem(176), 1fr));
+}
+
+.overviewNote {
+  @include text(xs);
+  margin: space(2) 0 space(6);
+  color: color(text-muted);
+}
+
+.overviewGrid {
+  display: grid;
+  gap: space(4);
+  margin-block-end: space(6);
+
+  @include mq(xl) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.overviewPanel {
+  @include flex-column;
+  gap: space(3);
+  padding: space(5);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+}
+
+.overviewHeading {
+  @include text(lg, semibold);
+  margin: 0 0 space(2);
+  font-family: token(font-display);
+}
+
+.overviewMuted {
+  @include text(sm);
+  display: block;
+  margin: 0;
+  color: color(text-muted);
+}
+
+.overviewLink {
+  @include text(sm, semibold);
+  color: color(primary);
+}
+
+.overviewSlots,
+.overviewTop {
+  @include flex-column;
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overviewSlot {
+  display: flex;
+  justify-content: space-between;
+  gap: space(4);
+  padding-block: space(2);
+  border-block-end: token(border-thin) solid color(border);
+  font-variant-numeric: tabular-nums;
+}
+
+.overviewTopItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: space(3);
+  font-variant-numeric: tabular-nums;
+}
+
+.overviewTopName {
+  min-inline-size: 0;
+
+  a {
+    color: color(text);
+  }
+}
+
+.overviewThumb {
+  display: block;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: radius(sm);
+  background-color: color(surface-muted);
+  object-fit: cover;
+}
+
+.overviewRecent {
+  @include flex-column;
+  gap: space(3);
+}

@@ -799,10 +799,6 @@
         "UNAVAILABLE": "The server isn’t responding. Try again in a moment."
       }
     },
-    "comingSoon": {
-      "title": "Coming soon",
-      "text": "This section arrives in a later step."
-    },
     "forbidden": {
       "title": "Restricted",
       "text": "This section is for the shop’s owner only."
@@ -1089,6 +1085,315 @@
         "VALIDATION_ERROR": "Some fields are invalid.",
         "UNAVAILABLE": "The server isn't answering. Try again in a moment."
       }
+    },
+    "form": {
+      "errorsTitle": "Couldn't do that",
+      "fixErrors": "Some fields need fixing.",
+      "save": "Save",
+      "saved": "Changes saved",
+      "unsaved": "Unsaved changes",
+      "unsavedConfirm": "Your changes aren't saved. Leave anyway?",
+      "delete": "Delete",
+      "cancel": "Cancel",
+      "close": "Close",
+      "tabHasErrors": "has errors",
+      "locales": {
+        "fr": "French",
+        "en": "English"
+      },
+      "uploader": {
+        "dropzone": "Drop your photo here",
+        "choose": "Choose a photo",
+        "uploading": "Uploading…",
+        "main": "Photo",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove photo",
+        "alt": "Alt text ({language})"
+      },
+      "fieldErrors": {
+        "required": "This field is required.",
+        "tooLong": "This text is too long.",
+        "tooShort": "At least 12 characters.",
+        "tooMany": "Too many items.",
+        "tooLarge": "This amount is too high.",
+        "slug": "Only lowercase letters without accents, digits and dashes.",
+        "slugTaken": "This address is already in use.",
+        "url": "Invalid photo address.",
+        "imageRequired": "Add a photo.",
+        "sortOrder": "Enter a whole number between 0 and 100,000.",
+        "price": "Enter a price, e.g. 45 or 45.50.",
+        "pricePositive": "The price must be above zero.",
+        "amount": "Enter an amount, e.g. 30 or 30.50.",
+        "days": "Enter a number of days between 0 and 365.",
+        "minutes": "Enter a number of minutes between 0 and 1,440.",
+        "allClosed": "Keep at least one delivery day.",
+        "slotKey": "Lowercase letters, digits and dashes (e.g. “morning”).",
+        "endAfterStart": "The end must be after the start.",
+        "closesAfterOpens": "Closing must be after opening.",
+        "phone": "Invalid number.",
+        "whatsapp": "Country code and number, digits only (e.g. 212600000000).",
+        "email": "Invalid email address.",
+        "invalid": "Invalid value."
+      },
+      "errors": {
+        "SLUG_TAKEN": "This address is already in use. Choose another one.",
+        "IN_USE": "Still used by products: remove it from them first.",
+        "SLOT_KEY_TAKEN": "Another time slot already uses this id.",
+        "LAST_ACTIVE_SLOT": "Keep at least one active time slot: without one, nobody can order.",
+        "SLOT_ORDER_MISMATCH": "The time slots changed in the meantime. Reload the page.",
+        "EMAIL_TAKEN": "Another account already uses this email.",
+        "CANNOT_CHANGE_SELF": "You can't change your own role or switch off your own account.",
+        "LAST_OWNER": "The shop must keep at least one active owner.",
+        "NOT_FOUND": "This no longer exists. Reload the page.",
+        "FORBIDDEN": "Owner access only.",
+        "FILE_TOO_LARGE": "This photo is too large.",
+        "UNSUPPORTED_FILE_TYPE": "Unsupported format: use a JPG, PNG or WebP photo.",
+        "VALIDATION_ERROR": "Some fields are invalid.",
+        "UNAVAILABLE": "The server isn't answering. Try again in a moment."
+      }
+    },
+    "overview": {
+      "title": "Hello {name}",
+      "statsLabel": "Today's numbers",
+      "ordersToday": "Orders today",
+      "pending": "To confirm",
+      "pendingLink": "See orders to confirm",
+      "revenueToday": "Sales today",
+      "revenueWeek": "Sales this week",
+      "revenueMonth": "Sales this month",
+      "revenueNote": "Sales: total of orders placed (delivery included), cancelled orders left out. Weeks start on Monday.",
+      "deliveries": {
+        "title": "Today's deliveries",
+        "none": "No deliveries planned today.",
+        "count": "{count, plural, =0 {None} one {# delivery} other {# deliveries}}",
+        "link": "See today's deliveries"
+      },
+      "top": {
+        "title": "Best sellers (30 days)",
+        "none": "No sales in the last 30 days yet.",
+        "sold": "{count} sold"
+      },
+      "recent": {
+        "title": "Latest orders",
+        "none": "No orders yet.",
+        "number": "Order",
+        "status": "Status",
+        "customer": "Customer",
+        "createdAt": "Placed",
+        "total": "Total"
+      }
+    },
+    "catalog": {
+      "back": "Back to the list",
+      "columns": {
+        "image": "Photo",
+        "name": "Name",
+        "slug": "Address",
+        "products": "Products",
+        "sortOrder": "Order",
+        "price": "Price",
+        "active": "Shop"
+      },
+      "categories": {
+        "title": "Categories",
+        "count": "{count, plural, =0 {No categories} one {# category} other {# categories}}",
+        "empty": "No categories yet.",
+        "new": "New category",
+        "newTitle": "New category"
+      },
+      "occasions": {
+        "title": "Occasions",
+        "count": "{count, plural, =0 {No occasions} one {# occasion} other {# occasions}}",
+        "empty": "No occasions yet.",
+        "new": "New occasion",
+        "newTitle": "New occasion"
+      },
+      "addOns": {
+        "title": "Add-ons",
+        "count": "{count, plural, =0 {No add-ons} one {# add-on} other {# add-ons}}",
+        "empty": "No add-ons yet.",
+        "new": "New add-on",
+        "newTitle": "New add-on"
+      },
+      "texts": "Texts",
+      "details": "Price and visibility",
+      "name": "Name",
+      "slug": "Shop address",
+      "slugHint": "Lowercase letters, digits and dashes. Made from the name if left empty.",
+      "description": "Description",
+      "photo": "Photo",
+      "photoHint": "JPG, PNG or WebP. Alt text describes the photo for screen readers.",
+      "sortOrder": "Display order",
+      "sortOrderHint": "Lower numbers come first.",
+      "price": "Price ({currency})",
+      "priceHint": "E.g. 45 or 45.50.",
+      "active": "Offered in the shop",
+      "activeHint": "Unticked: hidden from the shop and new orders, without deleting it.",
+      "activeLabel": "Offered in the shop: {name}",
+      "shown": "Offered",
+      "hidden": "Hidden",
+      "create": "Create",
+      "createAddOn": "Create add-on",
+      "created": "Created",
+      "deleted": "Deleted",
+      "viewInShop": "View in shop",
+      "usedBy": "{count, plural, =0 {No product uses it: it can be deleted.} one {Used by # product.} other {Used by # products.}}",
+      "offeredBy": "{count, plural, =0 {No product offers it: it can be deleted.} one {Offered with # product.} other {Offered with # products.}}",
+      "inUse": "{count, plural, one {# product still uses it} other {# products still use it}}: remove it from them before deleting it.",
+      "addOnInUse": "{count, plural, one {# product still offers it} other {# products still offer it}}: remove it from them, or untick “Offered in the shop” to hide it.",
+      "deleteTitle": "Delete for good?",
+      "deleteText": "It will disappear from the shop and the dashboard. This can't be undone.",
+      "deleteAddOnTitle": "Delete this add-on?",
+      "deleteAddOnText": "It will disappear from the shop. Past orders keep its name and price. This can't be undone.",
+      "deleteConfirm": "Delete for good"
+    },
+    "delivery": {
+      "title": "Delivery",
+      "description": "Fee, free delivery, ordering times and time slots. Changes apply to new orders.",
+      "rules": {
+        "title": "Fee and timing",
+        "fee": "Delivery fee ({currency})",
+        "feeHint": "One price for the whole city. 0: delivery is always free.",
+        "freeEnabled": "Free delivery from an amount",
+        "freeAbove": "Free from ({currency})",
+        "cutoff": "Cutoff for same-day delivery",
+        "cutoffHint": "After this time, the first date offered is tomorrow.",
+        "leadTime": "Preparation time (minutes)",
+        "leadTimeHint": "Today's slots that start sooner are hidden.",
+        "maxDaysAhead": "Bookable up to (days)",
+        "maxDaysAheadHint": "How many days ahead a delivery date can be chosen.",
+        "closedDays": "Days without delivery",
+        "closedDaysHint": "These days aren't offered at checkout.",
+        "save": "Save fee and timing"
+      },
+      "slots": {
+        "title": "Delivery time slots",
+        "hint": "Offered to customers in this order. Past orders keep their slot, even if you change or delete it.",
+        "key": "Id",
+        "start": "Start",
+        "end": "End",
+        "active": "Offered",
+        "inactive": "Hidden",
+        "new": "Add a time slot",
+        "newLabel": "New time slot",
+        "slotLabel": "Time slot {key}",
+        "add": "Add",
+        "added": "Time slot added",
+        "deleted": "Time slot deleted",
+        "moveUp": "Move time slot {key} up",
+        "moveDown": "Move time slot {key} down",
+        "deleteTitle": "Delete the “{key}” time slot?",
+        "deleteText": "It won't be offered any more. Orders already placed keep their slot.",
+        "deleteConfirm": "Delete"
+      }
+    },
+    "settings": {
+      "title": "Shop settings",
+      "description": "Details shown in the shop (footer, contact page, WhatsApp, Google).",
+      "shop": "Shop",
+      "shopName": "Shop name",
+      "city": "City ({language})",
+      "cityHint": "The city delivered to, used in all delivery texts.",
+      "streetAddress": "Address",
+      "postalCode": "Postal code",
+      "contact": "Contact",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "whatsappHint": "With the country code, no leading 0: 212600000000.",
+      "email": "Email",
+      "hours": {
+        "title": "Opening hours",
+        "hint": "One row per group of days with the same hours.",
+        "days": "Days (row {row})",
+        "opens": "Opens",
+        "closes": "Closes",
+        "remove": "Remove row {row}",
+        "add": "Add opening hours"
+      }
+    },
+    "customers": {
+      "title": "Customers",
+      "count": "{count, plural, =0 {No customers} one {# customer} other {# customers}}",
+      "empty": "No customers yet: they appear with their first order.",
+      "emptySearch": "No customers match this search.",
+      "search": "Search",
+      "searchPlaceholder": "Name, email or phone",
+      "clearSearch": "Clear search",
+      "columns": {
+        "name": "Customer",
+        "email": "Email",
+        "orders": "Orders",
+        "spent": "Spent",
+        "lastOrder": "Last order"
+      },
+      "sort": {
+        "ascending": "ascending",
+        "descending": "descending"
+      },
+      "pagination": {
+        "nav": "Customer pages",
+        "previous": "Previous page",
+        "next": "Next page",
+        "page": "Page {page}"
+      },
+      "back": "All customers",
+      "since": "Customer since {date}",
+      "whatsapp": "Message on WhatsApp",
+      "orderCount": "Orders",
+      "spent": "Spent (cancelled left out)",
+      "lastOrder": "Last order",
+      "orders": {
+        "title": "Orders",
+        "empty": "No orders.",
+        "number": "Order",
+        "status": "Status",
+        "createdAt": "Placed",
+        "delivery": "Delivery",
+        "total": "Total"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "description": "Accounts with access to the dashboard. Staff handle orders and the catalogue; owners also delivery, settings and accounts.",
+      "empty": "No accounts.",
+      "you": "You",
+      "active": "Active",
+      "inactive": "Switched off",
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "access": "Access",
+        "actions": "Actions"
+      },
+      "makeOwner": "Make owner",
+      "makeStaff": "Make staff",
+      "deactivate": "Switch off",
+      "reactivate": "Switch back on",
+      "resetPassword": "New password",
+      "confirm": "Confirm",
+      "confirmRoleTitle": "Give {name} the “{role}” role?",
+      "confirmOwnerText": "An owner can access everything: delivery, settings and accounts.",
+      "confirmStaffText": "This account will lose access to delivery, settings and accounts.",
+      "confirmDeactivateTitle": "Switch off {name}'s account?",
+      "confirmDeactivateText": "They are signed out at once and can't sign in any more. Their name stays in the order history.",
+      "confirmReactivateTitle": "Switch {name}'s account back on?",
+      "confirmReactivateText": "They will be able to sign in again with their password.",
+      "new": "Add an account",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "roleHint": "Staff: orders, products, catalogue, customers.",
+      "password": "Temporary password",
+      "passwordHint": "At least 12 characters. Hand it over in person; it can be changed afterwards.",
+      "create": "Create account",
+      "created": "{name}'s account created",
+      "resetTitle": "New password for {name}",
+      "resetText": "Their open sessions will end. Hand them the new password in person.",
+      "resetSelfText": "Your other sessions will end, and you'll need to sign in again here.",
+      "newPassword": "New password",
+      "setPassword": "Save password",
+      "passwordReset": "{name}'s password changed"
     }
   }
 }

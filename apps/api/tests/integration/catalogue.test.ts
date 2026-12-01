@@ -143,11 +143,17 @@ describe('GET /api/products/:slug', () => {
       expect(en.body.product.id).toBe('p-001');
       expect(en.body.product.slug).toBe('summer-garden');
       expect(en.body.slugs).toEqual({ fr: 'jardin-d-ete', en: 'summer-garden' });
-      // Each slug only works in its own language.
+      // The other language's slug still finds it (shared link, language switcher),
+      // with this language's slug so the storefront redirects to it.
       const wrongLocale = await request(app)
         .get('/api/products/summer-garden')
         .query({ locale: 'fr' });
-      expect(wrongLocale.status).toBe(404);
+      expect(wrongLocale.status).toBe(200);
+      expect(wrongLocale.body.product).toMatchObject({
+        id: 'p-001',
+        slug: 'jardin-d-ete',
+        slugs: { fr: 'jardin-d-ete', en: 'summer-garden' },
+      });
     } finally {
       await prisma.productTranslation.update({
         where: { productId_locale: { productId: 'p-001', locale: 'en' } },

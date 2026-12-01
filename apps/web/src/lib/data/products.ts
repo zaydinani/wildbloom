@@ -101,9 +101,9 @@ export async function getRelatedProducts(product: Product, limit = 4): Promise<P
     .slice(0, limit);
 }
 
-/** For generateStaticParams and the sitemap. */
-export async function getAllProductSlugs(): Promise<string[]> {
-  return (await allProducts()).map((product) => product.slug);
+/** Every product's slug in `locale`, for generateStaticParams. */
+export async function getAllProductSlugs(locale: Locale = defaultLocale): Promise<string[]> {
+  return (await allProducts()).map((product) => product.slugs?.[locale] ?? product.slug);
 }
 
 /** Lowest and highest product price, for the price filter. */

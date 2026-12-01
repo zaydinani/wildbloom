@@ -1,0 +1,21 @@
+@use 'abstracts' as *;
+
+.usersManagerName {
+  @include text(sm, semibold);
+}
+
+.usersManagerBadge {
+  margin-inline-start: space(2);
+}
+
+.usersManagerMuted {
+  display: block;
+  @include text(xs);
+  color: color(text-muted);
+}
+
+.usersManagerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(2);
+}

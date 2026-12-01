@@ -79,6 +79,22 @@ test('a product created with a photo appears in the shop, and follows price and 
   await page.goto('/en/shop/breeze-e2e');
   await expect(page.getByRole('heading', { level: 1, name: 'Breeze E2E' })).toBeVisible();
 
+  // The slugs differ per language: the language switcher and the English shop's
+  // cards still land on the right page.
+  await page.goto('/boutique/brise-e2e');
+  await page.getByRole('link', { name: 'EN, English' }).first().click();
+  await expect(page).toHaveURL(/\/en\/shop\/breeze-e2e$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Breeze E2E' })).toBeVisible();
+  await page.getByRole('link', { name: 'FR, Français' }).first().click();
+  await expect(page).toHaveURL(/\/boutique\/brise-e2e$/);
+  await page.goto('/en/shop/brise-e2e');
+  await expect(page).toHaveURL(/\/en\/shop\/breeze-e2e$/);
+  await page.goto('/en/shop?category=bouquets');
+  await expect(page.getByRole('link', { name: /Breeze E2E/ }).first()).toHaveAttribute(
+    'href',
+    '/en/shop/breeze-e2e',
+  );
+
   // A new price reaches the shop (the API asks the storefront to revalidate).
   await page.goto(`/admin/products/${productId}`);
   await page.locator('#product-price-classic').fill('480');

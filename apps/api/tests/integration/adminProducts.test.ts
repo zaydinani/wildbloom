@@ -218,6 +218,20 @@ describe('admin products: create, read, update', () => {
     expect(fr.body.product.price).toEqual({ amount: 30000, currency: 'MAD' });
     const en = await request(app).get('/api/products/brise-integration-en').query({ locale: 'en' });
     expect(en.status).toBe(200);
+    const bothSlugs = { fr: 'brise-integration', en: 'brise-integration-en' };
+    expect(en.body.product.slugs).toEqual(bothSlugs);
+
+    // The other language's slug still finds it (language switcher, shared links),
+    // with its slugs so the storefront can redirect.
+    const crossed = await request(app)
+      .get('/api/products/brise-integration')
+      .query({ locale: 'en' });
+    expect(crossed.status).toBe(200);
+    expect(crossed.body.product).toMatchObject({ slug: 'brise-integration-en', slugs: bothSlugs });
+
+    // Lists carry every slug too, so cards link to the right language.
+    const list = await request(app).get('/api/products').query({ ids: product.id, locale: 'en' });
+    expect(list.body.items[0].slugs).toEqual(bothSlugs);
 
     const read = await request(app)
       .get(`/api/admin/products/${product.id}`)

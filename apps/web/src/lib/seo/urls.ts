@@ -4,6 +4,17 @@ import { localizedPath } from '@/i18n/paths';
 
 export type Href = Parameters<typeof localizedPath>[0];
 
+/** One route for every language, or one per language (e.g. a product whose slug differs). */
+export type LocalizedHref = Href | { [locale in Locale]: Href };
+
+const isPerLocale = (href: LocalizedHref): href is { [locale in Locale]: Href } =>
+  typeof href === 'object' && locales.every((locale) => locale in href);
+
+/** The route of `href` in `locale`. */
+export function hrefFor(href: LocalizedHref, locale: Locale): Href {
+  return isPerLocale(href) ? href[locale] : href;
+}
+
 /** Absolute URL from a path: '/boutique' → 'https://wildbloom.ma/boutique'. */
 export function absoluteUrl(path: string): string {
   return new URL(path, siteConfig.url).toString();
@@ -15,9 +26,11 @@ export function localizedUrl(href: Href, locale: Locale): string {
 }
 
 /** hreflang map for a route: { fr: …, en: …, 'x-default': … }. */
-export function alternateUrls(href: Href): Record<string, string> {
+export function alternateUrls(href: LocalizedHref): Record<string, string> {
   return {
-    ...Object.fromEntries(locales.map((locale) => [locale, localizedUrl(href, locale)])),
-    'x-default': localizedUrl(href, defaultLocale),
+    ...Object.fromEntries(
+      locales.map((locale) => [locale, localizedUrl(hrefFor(href, locale), locale)]),
+    ),
+    'x-default': localizedUrl(hrefFor(href, defaultLocale), defaultLocale),
   };
 }

@@ -6,6 +6,7 @@ export * from './DataTable';
 export * from './FormField';
 export * from './ImageUploader';
 export * from './SearchInput';
+export * from './StatCard';
 export * from './Sidebar';
 export * from './StatusBadge';
 export * from './Tabs';

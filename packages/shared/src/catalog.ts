@@ -62,7 +62,13 @@ export interface ProductVariant {
 
 export interface Product {
   id: string;
+  /** Slug in the language the product was asked for. */
   slug: string;
+  /**
+   * Slug in every language. The API always sends it (slugs can differ per
+   * language once the dashboard edits them); mock data may leave it out.
+   */
+  slugs?: Localized;
   name: Localized;
   /** One sentence for cards and meta descriptions. */
   shortDescription: Localized;
@@ -131,6 +137,7 @@ export const productVariantSchema = z.object({
 export const productSchema = z.object({
   id: idSchema,
   slug: slugSchema,
+  slugs: z.object({ fr: slugSchema, en: slugSchema }).optional(),
   name: localizedSchema,
   shortDescription: localizedSchema,
   description: localizedSchema,

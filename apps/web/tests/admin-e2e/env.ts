@@ -49,6 +49,10 @@ export const apiEnv = {
   DATABASE_URL: databaseUrl.toString(),
   JWT_SECRET: 'e2e-secret-that-is-at-least-32-characters',
   COOKIE_DOMAIN: '',
+  // The suite (with the api-mode build and the accessibility pass) sends far more
+  // requests and sign-ins from one IP than the production limits allow per 15 minutes.
+  GENERAL_RATE_LIMIT: '5000',
+  STRICT_RATE_LIMIT: '100',
   SEED_ADMIN_EMAIL: accounts.owner.email,
   SEED_ADMIN_PASSWORD: accounts.owner.password,
   SEED_STAFF_EMAIL: accounts.staff.email,

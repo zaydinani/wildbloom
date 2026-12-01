@@ -25,6 +25,10 @@ const envSchema = z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
       .default('info'),
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
+    /** All /api requests allowed per IP every 15 minutes. */
+    GENERAL_RATE_LIMIT: z.coerce.number().int().min(1).max(100_000).default(300),
+    /** Login / password-change attempts and orders allowed per IP every 15 minutes. */
+    STRICT_RATE_LIMIT: z.coerce.number().int().min(1).max(1000).default(10),
     DATABASE_URL: z.string().regex(/^postgres(ql)?:\/\//, 'Use a postgresql:// connection string.'),
     // Signs the session tokens. Anyone who knows it can sign in as any user.
     JWT_SECRET: z.string().min(32, 'Use at least 32 random characters.'),

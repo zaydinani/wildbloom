@@ -1,6 +1,5 @@
 import {
   locales,
-  slugify,
   variantSizeLabels,
   type AdminProduct,
   type AdminProductList,
@@ -12,6 +11,7 @@ import {
 import { Prisma, VariantSize as DbVariantSize } from '../generated/prisma/client';
 import { HttpError } from '../lib/httpError';
 import { prisma } from '../lib/prisma';
+import { pickSlug } from '../lib/slug';
 import { revalidateStorefront } from './revalidation.service';
 import { getPublicSettings } from './settings.service';
 
@@ -195,39 +195,27 @@ async function checkReferences(tx: Tx, input: ProductInput) {
   }
 }
 
-/**
- * The slug to store for `locale`. A typed slug must be free in that language
- * (409 SLUG_TAKEN otherwise); an empty one is made from the name, with -2, -3…
- * added until it is free.
- */
-async function resolveSlug(
+/** A product slug for one language (see pickSlug). */
+function resolveSlug(
   tx: Tx,
   locale: Locale,
   requested: string,
   name: string,
   productId: string | null,
 ): Promise<string> {
-  const isFree = async (slug: string) => {
-    const owner = await tx.productTranslation.findUnique({
-      where: { locale_slug: { locale, slug } },
-      select: { productId: true },
-    });
-    return !owner || owner.productId === productId;
-  };
-  if (requested) {
-    if (!(await isFree(requested))) {
-      throw new HttpError(409, 'SLUG_TAKEN', `Another product already uses this ${locale} slug.`, {
-        locale,
-        slug: requested,
+  return pickSlug({
+    locale,
+    requested,
+    name,
+    fallback: 'produit',
+    isFree: async (slug) => {
+      const owner = await tx.productTranslation.findUnique({
+        where: { locale_slug: { locale, slug } },
+        select: { productId: true },
       });
-    }
-    return requested;
-  }
-  const base = slugify(name) || 'produit';
-  for (let suffix = 1; ; suffix += 1) {
-    const candidate = suffix === 1 ? base : `${base}-${suffix}`;
-    if (await isFree(candidate)) return candidate;
-  }
+      return !owner || owner.productId === productId;
+    },
+  });
 }
 
 /** Writes everything but the product row itself: texts, sizes, images, links. */

@@ -3,6 +3,7 @@ import { maxMoney, minMoney } from '@/lib/money';
 import type { Weekday } from '@/config/types';
 import type { Locale } from '@/i18n/locales';
 import type { Product } from '@/lib/data/types';
+import { productHref } from '@/lib/product';
 import { absoluteUrl, localizedUrl } from './urls';
 
 /*
@@ -105,7 +106,7 @@ export function websiteJsonLd(locale: Locale, siteConfig: SiteConfig) {
 
 export function productJsonLd(product: Product, locale: Locale, siteConfig: SiteConfig) {
   const prices = product.variants.map((variant) => variant.price);
-  const url = localizedUrl({ pathname: '/shop/[slug]', params: { slug: product.slug } }, locale);
+  const url = localizedUrl(productHref(product, locale), locale);
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',

@@ -799,10 +799,6 @@
         "UNAVAILABLE": "Le serveur ne répond pas. Réessayez dans un instant."
       }
     },
-    "comingSoon": {
-      "title": "Bientôt disponible",
-      "text": "Cette section arrive dans une prochaine étape."
-    },
     "forbidden": {
       "title": "Accès réservé",
       "text": "Cette section est réservée au propriétaire de la boutique."
@@ -1089,6 +1085,315 @@
         "VALIDATION_ERROR": "Certains champs sont invalides.",
         "UNAVAILABLE": "Le serveur ne répond pas. Réessayez dans un instant."
       }
+    },
+    "form": {
+      "errorsTitle": "Action impossible",
+      "fixErrors": "Certains champs sont à corriger.",
+      "save": "Enregistrer",
+      "saved": "Modifications enregistrées",
+      "unsaved": "Modifications non enregistrées",
+      "unsavedConfirm": "Vos modifications ne sont pas enregistrées. Quitter quand même ?",
+      "delete": "Supprimer",
+      "cancel": "Annuler",
+      "close": "Fermer",
+      "tabHasErrors": "contient des erreurs",
+      "locales": {
+        "fr": "Français",
+        "en": "Anglais"
+      },
+      "uploader": {
+        "dropzone": "Glissez votre photo ici",
+        "choose": "Choisir une photo",
+        "uploading": "Envoi en cours…",
+        "main": "Photo",
+        "moveUp": "Monter",
+        "moveDown": "Descendre",
+        "remove": "Retirer la photo",
+        "alt": "Texte alternatif ({language})"
+      },
+      "fieldErrors": {
+        "required": "Ce champ est obligatoire.",
+        "tooLong": "Ce texte est trop long.",
+        "tooShort": "Au moins 12 caractères.",
+        "tooMany": "Trop d'éléments.",
+        "tooLarge": "Ce montant est trop élevé.",
+        "slug": "Uniquement des lettres minuscules sans accents, des chiffres et des tirets.",
+        "slugTaken": "Cette adresse est déjà utilisée.",
+        "url": "Adresse de photo invalide.",
+        "imageRequired": "Ajoutez une photo.",
+        "sortOrder": "Saisissez un nombre entier entre 0 et 100 000.",
+        "price": "Saisissez un prix, par exemple 45 ou 45,50.",
+        "pricePositive": "Le prix doit être supérieur à zéro.",
+        "amount": "Saisissez un montant, par exemple 30 ou 30,50.",
+        "days": "Saisissez un nombre de jours entre 0 et 365.",
+        "minutes": "Saisissez un nombre de minutes entre 0 et 1 440.",
+        "allClosed": "Gardez au moins un jour de livraison.",
+        "slotKey": "Lettres minuscules, chiffres et tirets (par exemple « matin »).",
+        "endAfterStart": "La fin doit être après le début.",
+        "closesAfterOpens": "La fermeture doit être après l'ouverture.",
+        "phone": "Numéro invalide.",
+        "whatsapp": "Indicatif et numéro, chiffres seulement (par exemple 212600000000).",
+        "email": "Adresse e-mail invalide.",
+        "invalid": "Valeur invalide."
+      },
+      "errors": {
+        "SLUG_TAKEN": "Cette adresse est déjà utilisée. Choisissez-en une autre.",
+        "IN_USE": "Encore utilisé par des produits : retirez-le d'abord de ces produits.",
+        "SLOT_KEY_TAKEN": "Un autre créneau utilise déjà cet identifiant.",
+        "LAST_ACTIVE_SLOT": "Gardez au moins un créneau actif : sans créneau, personne ne peut commander.",
+        "SLOT_ORDER_MISMATCH": "Les créneaux ont changé entre-temps. Rechargez la page.",
+        "EMAIL_TAKEN": "Un autre compte utilise déjà cette adresse e-mail.",
+        "CANNOT_CHANGE_SELF": "Vous ne pouvez pas modifier votre propre rôle ni désactiver votre compte.",
+        "LAST_OWNER": "La boutique doit garder au moins un propriétaire actif.",
+        "NOT_FOUND": "Cet élément n'existe plus. Rechargez la page.",
+        "FORBIDDEN": "Accès réservé au propriétaire.",
+        "FILE_TOO_LARGE": "Cette photo est trop lourde.",
+        "UNSUPPORTED_FILE_TYPE": "Format non pris en charge : utilisez une photo JPG, PNG ou WebP.",
+        "VALIDATION_ERROR": "Certains champs sont invalides.",
+        "UNAVAILABLE": "Le serveur ne répond pas. Réessayez dans un instant."
+      }
+    },
+    "overview": {
+      "title": "Bonjour {name}",
+      "statsLabel": "Chiffres du jour",
+      "ordersToday": "Commandes aujourd'hui",
+      "pending": "À confirmer",
+      "pendingLink": "Voir les commandes à confirmer",
+      "revenueToday": "Ventes du jour",
+      "revenueWeek": "Ventes de la semaine",
+      "revenueMonth": "Ventes du mois",
+      "revenueNote": "Ventes : total des commandes passées (livraison comprise), hors commandes annulées. La semaine commence le lundi.",
+      "deliveries": {
+        "title": "Livraisons du jour",
+        "none": "Aucune livraison prévue aujourd'hui.",
+        "count": "{count, plural, =0 {Aucune} one {# livraison} other {# livraisons}}",
+        "link": "Voir les livraisons du jour"
+      },
+      "top": {
+        "title": "Meilleures ventes (30 jours)",
+        "none": "Pas encore de ventes sur les 30 derniers jours.",
+        "sold": "{count, plural, one {# vendu} other {# vendus}}"
+      },
+      "recent": {
+        "title": "Dernières commandes",
+        "none": "Aucune commande pour l'instant.",
+        "number": "Commande",
+        "status": "Statut",
+        "customer": "Client",
+        "createdAt": "Passée le",
+        "total": "Total"
+      }
+    },
+    "catalog": {
+      "back": "Retour à la liste",
+      "columns": {
+        "image": "Photo",
+        "name": "Nom",
+        "slug": "Adresse",
+        "products": "Produits",
+        "sortOrder": "Ordre",
+        "price": "Prix",
+        "active": "Boutique"
+      },
+      "categories": {
+        "title": "Catégories",
+        "count": "{count, plural, =0 {Aucune catégorie} one {# catégorie} other {# catégories}}",
+        "empty": "Aucune catégorie pour l'instant.",
+        "new": "Nouvelle catégorie",
+        "newTitle": "Nouvelle catégorie"
+      },
+      "occasions": {
+        "title": "Occasions",
+        "count": "{count, plural, =0 {Aucune occasion} one {# occasion} other {# occasions}}",
+        "empty": "Aucune occasion pour l'instant.",
+        "new": "Nouvelle occasion",
+        "newTitle": "Nouvelle occasion"
+      },
+      "addOns": {
+        "title": "Suppléments",
+        "count": "{count, plural, =0 {Aucun supplément} one {# supplément} other {# suppléments}}",
+        "empty": "Aucun supplément pour l'instant.",
+        "new": "Nouveau supplément",
+        "newTitle": "Nouveau supplément"
+      },
+      "texts": "Textes",
+      "details": "Prix et visibilité",
+      "name": "Nom",
+      "slug": "Adresse dans la boutique",
+      "slugHint": "Lettres minuscules, chiffres et tirets. Remplie à partir du nom si vous la laissez vide.",
+      "description": "Description",
+      "photo": "Photo",
+      "photoHint": "JPG, PNG ou WebP. Le texte alternatif décrit la photo pour les lecteurs d'écran.",
+      "sortOrder": "Ordre d'affichage",
+      "sortOrderHint": "Les petits nombres passent en premier.",
+      "price": "Prix ({currency})",
+      "priceHint": "Par exemple 45 ou 45,50.",
+      "active": "Proposé dans la boutique",
+      "activeHint": "Décoché : caché de la boutique et des nouvelles commandes, sans le supprimer.",
+      "activeLabel": "Proposé dans la boutique : {name}",
+      "shown": "Proposé",
+      "hidden": "Caché",
+      "create": "Créer",
+      "createAddOn": "Créer le supplément",
+      "created": "Créé",
+      "deleted": "Supprimé",
+      "viewInShop": "Voir dans la boutique",
+      "usedBy": "{count, plural, =0 {Aucun produit ne l'utilise : il peut être supprimé.} one {Utilisé par # produit.} other {Utilisé par # produits.}}",
+      "offeredBy": "{count, plural, =0 {Aucun produit ne le propose : il peut être supprimé.} one {Proposé avec # produit.} other {Proposé avec # produits.}}",
+      "inUse": "{count, plural, one {# produit l'utilise encore} other {# produits l'utilisent encore}} : retirez-le de ces produits avant de le supprimer.",
+      "addOnInUse": "{count, plural, one {# produit le propose encore} other {# produits le proposent encore}} : retirez-le de ces produits, ou décochez « Proposé dans la boutique » pour le cacher.",
+      "deleteTitle": "Supprimer définitivement ?",
+      "deleteText": "Il disparaîtra de la boutique et du tableau de bord. Cette action est irréversible.",
+      "deleteAddOnTitle": "Supprimer ce supplément ?",
+      "deleteAddOnText": "Il disparaîtra de la boutique. Les commandes passées gardent son nom et son prix. Cette action est irréversible.",
+      "deleteConfirm": "Supprimer définitivement"
+    },
+    "delivery": {
+      "title": "Livraison",
+      "description": "Frais, livraison offerte, horaires de commande et créneaux. Les changements s'appliquent aux nouvelles commandes.",
+      "rules": {
+        "title": "Frais et délais",
+        "fee": "Frais de livraison ({currency})",
+        "feeHint": "Un seul prix pour toute la ville. 0 : livraison toujours offerte.",
+        "freeEnabled": "Livraison offerte à partir d'un montant",
+        "freeAbove": "Offerte dès ({currency})",
+        "cutoff": "Heure limite pour une livraison le jour même",
+        "cutoffHint": "Après cette heure, la première date proposée est le lendemain.",
+        "leadTime": "Temps de préparation (minutes)",
+        "leadTimeHint": "Les créneaux du jour qui commencent plus tôt sont masqués.",
+        "maxDaysAhead": "Réservation jusqu'à (jours)",
+        "maxDaysAheadHint": "Jusqu'à combien de jours à l'avance on peut choisir une date.",
+        "closedDays": "Jours sans livraison",
+        "closedDaysHint": "Ces jours-là ne sont pas proposés au paiement.",
+        "save": "Enregistrer les frais et délais"
+      },
+      "slots": {
+        "title": "Créneaux de livraison",
+        "hint": "Proposés au client dans cet ordre. Les commandes passées gardent leur créneau, même si vous le modifiez ou le supprimez.",
+        "key": "Identifiant",
+        "start": "Début",
+        "end": "Fin",
+        "active": "Proposé",
+        "inactive": "Masqué",
+        "new": "Ajouter un créneau",
+        "newLabel": "Nouveau créneau",
+        "slotLabel": "Créneau {key}",
+        "add": "Ajouter",
+        "added": "Créneau ajouté",
+        "deleted": "Créneau supprimé",
+        "moveUp": "Monter le créneau {key}",
+        "moveDown": "Descendre le créneau {key}",
+        "deleteTitle": "Supprimer le créneau « {key} » ?",
+        "deleteText": "Il ne sera plus proposé. Les commandes déjà passées gardent leur créneau.",
+        "deleteConfirm": "Supprimer"
+      }
+    },
+    "settings": {
+      "title": "Paramètres de la boutique",
+      "description": "Coordonnées affichées dans la boutique (pied de page, page contact, WhatsApp, Google).",
+      "shop": "Boutique",
+      "shopName": "Nom de la boutique",
+      "city": "Ville ({language})",
+      "cityHint": "La ville livrée, utilisée dans tous les textes de livraison.",
+      "streetAddress": "Adresse",
+      "postalCode": "Code postal",
+      "contact": "Contact",
+      "phone": "Téléphone",
+      "whatsapp": "Numéro WhatsApp",
+      "whatsappHint": "Avec l'indicatif du pays, sans 0 : 212600000000.",
+      "email": "E-mail",
+      "hours": {
+        "title": "Horaires d'ouverture",
+        "hint": "Une ligne par groupe de jours aux mêmes horaires.",
+        "days": "Jours (ligne {row})",
+        "opens": "Ouverture",
+        "closes": "Fermeture",
+        "remove": "Retirer la ligne {row}",
+        "add": "Ajouter des horaires"
+      }
+    },
+    "customers": {
+      "title": "Clients",
+      "count": "{count, plural, =0 {Aucun client} one {# client} other {# clients}}",
+      "empty": "Aucun client pour l'instant : ils apparaissent à leur première commande.",
+      "emptySearch": "Aucun client ne correspond à cette recherche.",
+      "search": "Rechercher",
+      "searchPlaceholder": "Nom, e-mail ou téléphone",
+      "clearSearch": "Effacer la recherche",
+      "columns": {
+        "name": "Client",
+        "email": "E-mail",
+        "orders": "Commandes",
+        "spent": "Dépensé",
+        "lastOrder": "Dernière commande"
+      },
+      "sort": {
+        "ascending": "croissant",
+        "descending": "décroissant"
+      },
+      "pagination": {
+        "nav": "Pages des clients",
+        "previous": "Page précédente",
+        "next": "Page suivante",
+        "page": "Page {page}"
+      },
+      "back": "Tous les clients",
+      "since": "Client depuis le {date}",
+      "whatsapp": "Écrire sur WhatsApp",
+      "orderCount": "Commandes",
+      "spent": "Dépensé (hors annulées)",
+      "lastOrder": "Dernière commande",
+      "orders": {
+        "title": "Commandes",
+        "empty": "Aucune commande.",
+        "number": "Commande",
+        "status": "Statut",
+        "createdAt": "Passée le",
+        "delivery": "Livraison",
+        "total": "Total"
+      }
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "description": "Les comptes qui ont accès au tableau de bord. L'équipe gère commandes et catalogue ; les propriétaires aussi la livraison, les paramètres et les comptes.",
+      "empty": "Aucun compte.",
+      "you": "Vous",
+      "active": "Actif",
+      "inactive": "Désactivé",
+      "columns": {
+        "name": "Nom",
+        "role": "Rôle",
+        "access": "Accès",
+        "actions": "Actions"
+      },
+      "makeOwner": "Passer propriétaire",
+      "makeStaff": "Passer en équipe",
+      "deactivate": "Désactiver",
+      "reactivate": "Réactiver",
+      "resetPassword": "Nouveau mot de passe",
+      "confirm": "Confirmer",
+      "confirmRoleTitle": "Donner le rôle « {role} » à {name} ?",
+      "confirmOwnerText": "Un propriétaire a accès à tout : livraison, paramètres et comptes.",
+      "confirmStaffText": "Ce compte n'aura plus accès à la livraison, aux paramètres ni aux comptes.",
+      "confirmDeactivateTitle": "Désactiver le compte de {name} ?",
+      "confirmDeactivateText": "Cette personne est déconnectée tout de suite et ne peut plus se connecter. Son nom reste dans l'historique des commandes.",
+      "confirmReactivateTitle": "Réactiver le compte de {name} ?",
+      "confirmReactivateText": "Cette personne pourra de nouveau se connecter avec son mot de passe.",
+      "new": "Ajouter un compte",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "roleHint": "Équipe : commandes, produits, catalogue, clients.",
+      "password": "Mot de passe provisoire",
+      "passwordHint": "12 caractères minimum. Transmettez-le en personne ; il pourra être changé ensuite.",
+      "create": "Créer le compte",
+      "created": "Compte de {name} créé",
+      "resetTitle": "Nouveau mot de passe pour {name}",
+      "resetText": "Ses sessions ouvertes seront fermées. Transmettez-lui le nouveau mot de passe en personne.",
+      "resetSelfText": "Vos autres sessions seront fermées, et vous devrez vous reconnecter ici.",
+      "newPassword": "Nouveau mot de passe",
+      "setPassword": "Enregistrer le mot de passe",
+      "passwordReset": "Mot de passe de {name} changé"
     }
   }
 }
