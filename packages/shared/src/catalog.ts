@@ -116,7 +116,8 @@ export interface ProductDetail {
   slugs: Localized;
 }
 
-export const idSchema = z.string().min(1);
+/** A row id: a storefront id ("p-001", "bouquets") or a cuid. Capped so no huge value reaches a query. */
+export const idSchema = z.string().min(1).max(100);
 export const slugSchema = z
   .string()
   .regex(/^[a-z0-9-]+$/, 'Use lowercase letters, digits and dashes.');

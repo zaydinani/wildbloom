@@ -1302,6 +1302,8 @@
       "whatsapp": "Numéro WhatsApp",
       "whatsappHint": "Avec l'indicatif du pays, sans 0 : 212600000000.",
       "email": "E-mail",
+      "orderEmail": "E-mail des nouvelles commandes",
+      "orderEmailHint": "Chaque nouvelle commande y est envoyée. Vide : l'e-mail de contact ci-dessus.",
       "hours": {
         "title": "Horaires d'ouverture",
         "hint": "Une ligne par groupe de jours aux mêmes horaires.",

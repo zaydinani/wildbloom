@@ -16,4 +16,5 @@ export * from './order';
 export * from './pricing';
 export * from './revalidate';
 export * from './schedule';
+export * from './security';
 export * from './store';

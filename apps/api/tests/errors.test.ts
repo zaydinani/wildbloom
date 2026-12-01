@@ -119,11 +119,19 @@ describe('environment', () => {
     expect(loadEnv({ ...required, PORT: '3000' }).API_PORT).toBe(4000);
   });
 
+  // Everything production asks for (strong secrets, https addresses).
+  const production = {
+    ...required,
+    NODE_ENV: 'production',
+    JWT_SECRET: 'Kf8wQ2zLm9VbX4cRt7YpN1dHs6JgE3uA',
+    REVALIDATE_SECRET: 'rV9mK2xQ7tLp4WbN8cZs',
+    WEB_ORIGIN: 'https://shop.example.com',
+    API_PUBLIC_URL: 'https://api.shop.example.com',
+  };
+
   it('uses the host’s PORT in production unless API_PORT is set', () => {
-    expect(loadEnv({ ...required, NODE_ENV: 'production', PORT: '10000' }).API_PORT).toBe(10000);
-    expect(
-      loadEnv({ ...required, NODE_ENV: 'production', PORT: '10000', API_PORT: '4000' }).API_PORT,
-    ).toBe(4000);
+    expect(loadEnv({ ...production, PORT: '10000' }).API_PORT).toBe(10000);
+    expect(loadEnv({ ...production, PORT: '10000', API_PORT: '4000' }).API_PORT).toBe(4000);
   });
 
   it('refuses to start with an invalid value, naming it', () => {

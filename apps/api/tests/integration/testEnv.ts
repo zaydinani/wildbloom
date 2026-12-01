@@ -26,8 +26,7 @@ export const testEnv = {
   SEED_STAFF_EMAIL: 'staff@wildbloom.test',
   SEED_STAFF_PASSWORD: 'integration-staff-password',
   // Uploaded test images go to the system temp folder, never to apps/api/uploads.
-  STORAGE_DRIVER: 'local',
-  UPLOAD_DIR: join(tmpdir(), 'wildbloom-integration-uploads'),
+  UPLOADS_DIR: join(tmpdir(), 'wildbloom-integration-uploads'),
   UPLOAD_MAX_MB: '1',
   API_PUBLIC_URL: 'http://api.wildbloom.test',
   // The products tests listen here to check that writes ask the storefront to revalidate.

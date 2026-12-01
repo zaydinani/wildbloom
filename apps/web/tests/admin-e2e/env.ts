@@ -58,8 +58,7 @@ export const apiEnv = {
   SEED_STAFF_EMAIL: accounts.staff.email,
   SEED_STAFF_PASSWORD: accounts.staff.password,
   // Uploaded images go to the temp folder, not apps/api/uploads.
-  STORAGE_DRIVER: 'local',
-  UPLOAD_DIR: path.join(tmpdir(), 'wildbloom-e2e-uploads'),
+  UPLOADS_DIR: path.join(tmpdir(), 'wildbloom-e2e-uploads'),
   REVALIDATE_SECRET,
   WEB_REVALIDATE_URL: `${WEB_URL}/api/revalidate`,
 };

@@ -31,6 +31,12 @@ const seedEnv = z
   .refine((env) => !env.SEED_STAFF_EMAIL === !env.SEED_STAFF_PASSWORD, {
     message: 'Set both SEED_STAFF_EMAIL and SEED_STAFF_PASSWORD, or neither.',
   })
+  // The example password from .env.example must never become a real owner's password.
+  .refine(
+    (env) =>
+      process.env.NODE_ENV !== 'production' || env.SEED_ADMIN_PASSWORD !== 'change-me-please-123',
+    { message: 'Set a real SEED_ADMIN_PASSWORD in production (not the example one).' },
+  )
   .parse(process.env);
 
 const sizeLabels: Localized<Record<ShopSize, string>> = {

@@ -1302,6 +1302,8 @@
       "whatsapp": "WhatsApp number",
       "whatsappHint": "With the country code, no leading 0: 212600000000.",
       "email": "Email",
+      "orderEmail": "New-order email",
+      "orderEmailHint": "Every new order is sent here. Empty: the contact email above.",
       "hours": {
         "title": "Opening hours",
         "hint": "One row per group of days with the same hours.",
