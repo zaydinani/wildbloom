@@ -23,6 +23,11 @@
   &:dir(rtl) {
     --marquee-sign: 1;
   }
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: calc(token(focus-width) * -1);
+  }
 }
 
 .marqueeTrack {

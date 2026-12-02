@@ -54,8 +54,15 @@ export function Marquee({
   }
   const style = { '--marquee-items': items.length } as CSSProperties;
   return (
-    <div className={clsx(styles.marquee, itemSizeClass[itemSize], className)} style={style}>
-      <ul className={styles.marqueeTrack} aria-label={label}>
+    // Focusable so keyboard users can scroll it (reduced motion) or pause it (focus stops the glide).
+    <div
+      className={clsx(styles.marquee, itemSizeClass[itemSize], className)}
+      style={style}
+      role="region"
+      aria-label={label}
+      tabIndex={0}
+    >
+      <ul className={styles.marqueeTrack}>
         {items.map((child, index) => (
           <li key={index} className={clsx(styles.marqueeItem, itemClassName)}>
             {child}

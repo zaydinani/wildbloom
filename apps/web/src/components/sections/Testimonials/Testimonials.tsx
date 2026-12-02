@@ -39,7 +39,7 @@ export function Testimonials({ eyebrow, title, items, labels, className }: Testi
           {eyebrow && <p className={styles.testimonialsEyebrow}>{eyebrow}</p>}
           <h2 className={styles.testimonialsTitle}>{title}</h2>
         </div>
-        <Marquee itemSize="lg" itemClassName={styles.testimonialsSlide}>
+        <Marquee itemSize="lg" itemClassName={styles.testimonialsSlide} label={labels.region}>
           {items.map((item, index) => (
             <figure key={index} className={styles.testimonialsCard} aria-label={item.slideLabel}>
               <span className={styles.testimonialsQuoteMark} aria-hidden="true">

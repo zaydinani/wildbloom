@@ -192,7 +192,7 @@
   --touch-target: 2.75rem;
 
   --header-height: 4rem;
-  /* The thin bar above the header (one line of text). */
+  /* Approximate height of the one-line announcement bar above the header (used to fit the home hero). */
   --announcement-height: 2.25rem;
   --admin-sidebar-width: 16rem;
   /* Space kept free at the bottom for floating buttons (WhatsApp), so toasts sit above them. */
