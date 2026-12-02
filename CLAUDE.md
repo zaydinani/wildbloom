@@ -322,6 +322,8 @@ npm run test:visual    # needs a build and a local baseline (npm run test:visual
 
 2026-11-28: FULL suite re-run before commit, all green: typecheck, lint, Prettier, 48 API unit, 116 integration, 172 web unit, 62 storefront e2e, 69 visual, 14 dashboard e2e. It found two problems, both fixed: with the pg adapter a serialization conflict can arrive as a `DriverAdapterError` (`TransactionWriteConflict`, SQLSTATE 40001) instead of P2034, so the retry missed it and a concurrent last-owner change answered 500 (`isSerializationConflict` now recognises both, unit-tested); and the dashboard e2e run exceeded the general rate limit (300 requests / 15 min per IP), now configurable with `GENERAL_RATE_LIMIT` (default 300, e2e 5000).
 
+2026-12-02: Home page redesign (branch `design/home-sections`, see decisions), merged into main together with Phase 13. Full suite before merging: typecheck, lint, 62 API unit, 125 integration, 175 web unit, 65 storefront e2e (mock), 15 dashboard e2e all green; visual: 54 pass, 15 differ as expected (home pages, styleguide play icon, mobile menu and hover states on home, mobile purchase flow date chips); baselines not recaptured yet. Found while testing: the reviews row in reduced motion was a scrollable region without keyboard access (axe), so the CSS marquee is now a focusable, labelled region (focus also pauses it); a min-height on the announcement bar shifted every page by under a pixel, reverted. Prettier flags apps/api/package.json, docker-compose.yml and README.md only because of CRLF working copies.
+
 Next step: review, then deployment (Vercel, Render/Railway, Neon/Supabase, API subdomain) and the docs.
 
 ## 11. Security review (Phase 13, 2026-12-01)
