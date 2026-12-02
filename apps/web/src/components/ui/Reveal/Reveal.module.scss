@@ -1,0 +1,22 @@
+@use 'abstracts' as *;
+
+// The start state only applies when scripts run: without JavaScript the content
+// is simply there. Reduced motion skips the animation entirely.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    filter: blur(token(reveal-blur));
+    transform: translateY(token(reveal-shift)) scale(token(reveal-scale));
+    transition:
+      opacity token(duration-reveal) token(ease-out),
+      filter token(duration-reveal) token(ease-out),
+      transform token(duration-reveal) token(ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal[data-revealed='true'] {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}

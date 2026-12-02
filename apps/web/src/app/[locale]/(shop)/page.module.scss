@@ -1,0 +1,46 @@
+@use 'abstracts' as *;
+
+// The selection is a single row: as many products as the grid has columns
+// (2 on phones, 3 on tablets, 4 on wide screens), never a second row.
+.homeOneRow > li:nth-child(n + 3) {
+  display: none;
+}
+
+@include mq(md) {
+  .homeOneRow > li:nth-child(3) {
+    display: block;
+  }
+}
+
+@include mq(3xl) {
+  .homeOneRow > li:nth-child(4) {
+    display: block;
+  }
+}
+
+.homeCategoriesGrid {
+  display: grid;
+  gap: space(12) space(6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@include mq(sm) {
+  .homeCategoriesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include mq(xl) {
+  .homeCategoriesGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: space(8);
+  }
+}
+
+// The section title takes the italic accent like the other new blocks.
+.homeCategories h2 em {
+  font-style: italic;
+  color: color(primary);
+}

@@ -3,6 +3,7 @@
 .announcementBar {
   @include flex-center;
   gap: space(2);
+  min-block-size: token(announcement-height);
   padding: space(2) token(gutter);
   background-color: color(text);
   color: color(text-inverse);
