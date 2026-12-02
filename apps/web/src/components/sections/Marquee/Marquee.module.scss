@@ -1,0 +1,132 @@
+@use 'abstracts' as *;
+
+.marquee {
+  --marquee-item: #{rem(220)};
+  --marquee-gap: #{space(4)};
+  // Towards the start side: left in left-to-right languages, right in right-to-left ones.
+  --marquee-sign: -1;
+
+  display: flex;
+  gap: var(--marquee-gap);
+  margin-inline: calc(token(gutter) * -1);
+  padding-block: space(2) space(4);
+  overflow: hidden;
+  // The row fades in and out at the edges instead of being cut.
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    color(shade) token(gutter),
+    color(shade) calc(100% - token(gutter)),
+    transparent
+  );
+
+  &:dir(rtl) {
+    --marquee-sign: 1;
+  }
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: calc(token(focus-width) * -1);
+  }
+}
+
+.marqueeTrack {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--marquee-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.marqueeSizeMd {
+  --marquee-item: #{rem(220)};
+}
+
+.marqueeItem {
+  flex-shrink: 0;
+  inline-size: var(--marquee-item);
+}
+
+// Script-driven row (see InteractiveMarquee): scrollable by hand, no CSS animation.
+.marqueeInteractive {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  cursor: grab;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // No ghost images or text selection while dragging.
+  img,
+  a {
+    -webkit-user-drag: none;
+  }
+}
+
+.marqueeIsDragging {
+  cursor: grabbing;
+  user-select: none;
+
+  a {
+    cursor: grabbing;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marqueeTrack {
+    animation: marquee-glide calc(var(--marquee-items) * token(duration-marquee-item)) linear
+      infinite;
+  }
+
+  // Never paused by the mouse; only while a keyboard user has a card focused.
+  .marquee:has(:focus-visible) .marqueeTrack {
+    animation-play-state: paused;
+  }
+
+  .marqueeInteractive .marqueeTrack {
+    animation: none;
+  }
+}
+
+// Reduced motion: no movement, the row scrolls by hand and the copy goes away.
+@media (prefers-reduced-motion: reduce) {
+  .marquee:not(.marqueeInteractive) {
+    overflow-x: auto;
+    mask-image: none;
+    padding-inline: token(gutter);
+    scroll-snap-type: inline mandatory;
+    scroll-padding-inline: token(gutter);
+  }
+
+  .marqueeItem {
+    scroll-snap-align: start;
+  }
+
+  .marquee:not(.marqueeInteractive) .marqueeTrackCopy {
+    display: none;
+  }
+}
+
+.marqueeSizeLg {
+  --marquee-item: #{rem(300)};
+}
+
+@include mq(md) {
+  .marquee {
+    --marquee-item: #{rem(260)};
+    --marquee-gap: #{space(6)};
+  }
+
+  .marqueeSizeLg {
+    --marquee-item: #{rem(380)};
+  }
+}
+
+@keyframes marquee-glide {
+  to {
+    transform: translateX(calc(var(--marquee-sign) * (100% + var(--marquee-gap))));
+  }
+}

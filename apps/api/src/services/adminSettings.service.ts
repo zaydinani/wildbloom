@@ -165,6 +165,7 @@ export async function getStoreSettings(): Promise<AdminStoreSettings> {
     phone: row.phone,
     whatsappNumber: row.whatsappNumber,
     email: row.email,
+    orderEmail: row.orderEmail,
     openingHours: z.array(openingHoursSchema).parse(row.openingHours),
   };
 }
@@ -181,6 +182,7 @@ export async function updateStoreSettings(input: StoreSettingsInput): Promise<Ad
       phone: input.phone,
       whatsappNumber: input.whatsappNumber,
       email: input.email,
+      orderEmail: input.orderEmail,
       openingHours: input.openingHours,
     },
   });

@@ -119,6 +119,85 @@
       "title": "Something bespoke in mind?",
       "description": "Wedding, event or a custom bouquet: let’s talk directly on WhatsApp.",
       "action": "Message us on WhatsApp"
+    },
+    "highlights": {
+      "sameDay": {
+        "title": "Same-day delivery",
+        "text": "For every order before {cutoff}"
+      },
+      "cod": {
+        "title": "Pay on delivery",
+        "text": "In cash, when it arrives"
+      }
+    },
+    "spotlight": {
+      "eyebrow": "Flower of the moment",
+      "title": "The <em>peony</em>, queen of spring",
+      "subtitle": "Generous, fragrant, fleeting",
+      "text": "Its tight petals open within a few days into a huge, delicate bloom. Lovely on its own, or mixed with roses and eucalyptus for a garden look. Its season is short: enjoy it while it lasts.",
+      "action": "See our peony bouquets"
+    },
+    "categoriesShowcase": {
+      "title": "Explore our <em>categories</em>"
+    },
+    "story": {
+      "title": "See how we <em>create</em> our bouquets",
+      "play": "Play the video",
+      "close": "Close the video",
+      "videoTitle": "Inside our studio"
+    },
+    "testimonials": {
+      "eyebrow": "Reviews",
+      "title": "Customers who <em>trusted</em> us",
+      "region": "Customer reviews",
+      "slide": "Review {position} of {total}",
+      "rating": "Rated {rating} out of 5",
+      "items": [
+        {
+          "quote": "Ordered at 11 am for my mother's birthday, delivered at 3 pm and gorgeous. She cried with joy!",
+          "name": "Salma B.",
+          "detail": "Malabata · Birthday bouquet",
+          "rating": 5
+        },
+        {
+          "quote": "Incredibly fresh roses that lasted more than a week. The delivery man was lovely.",
+          "name": "Youssef E.",
+          "detail": "City centre · Red roses",
+          "rating": 5
+        },
+        {
+          "quote": "They dressed our whole wedding table with such taste. Thank you to the whole team!",
+          "name": "Imane & Karim",
+          "detail": "Achakar · Wedding",
+          "rating": 5
+        },
+        {
+          "quote": "Paying on delivery reassured me for a first order. The bouquet matched the photo.",
+          "name": "Nadia K.",
+          "detail": "Iberia · Seasonal bouquet",
+          "rating": 4
+        },
+        {
+          "quote": "I send flowers to my wife from abroad every month: always on time, always beautiful.",
+          "name": "Mehdi A.",
+          "detail": "Cap Spartel · Subscription",
+          "rating": 5
+        },
+        {
+          "quote": "A stunning orchid for our office opening, with a handwritten card. Perfect.",
+          "name": "Leila M.",
+          "detail": "Marshan · Indoor plant",
+          "rating": 5
+        }
+      ]
+    },
+    "instagram": {
+      "eyebrow": "Instagram",
+      "title": "Follow us on <em>Instagram</em>",
+      "description": "Today's creations, behind the scenes at the studio and seasonal flowers, before anyone else.",
+      "follow": "Follow @{handle}",
+      "photo": "See on Instagram: {alt}",
+      "newTab": "opens in a new tab"
     }
   },
   "product": {
@@ -1302,6 +1381,8 @@
       "whatsapp": "WhatsApp number",
       "whatsappHint": "With the country code, no leading 0: 212600000000.",
       "email": "Email",
+      "orderEmail": "New-order email",
+      "orderEmailHint": "Every new order is sent here. Empty: the contact email above.",
       "hours": {
         "title": "Opening hours",
         "hint": "One row per group of days with the same hours.",

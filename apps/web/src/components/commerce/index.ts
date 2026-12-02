@@ -3,6 +3,7 @@
 export * from './AddOnPicker';
 export * from './CartDrawer';
 export * from './CartItem';
+export * from './CategoryCard';
 export * from './CollectionCard';
 export * from './OrderLineList';
 export * from './PriceTag';

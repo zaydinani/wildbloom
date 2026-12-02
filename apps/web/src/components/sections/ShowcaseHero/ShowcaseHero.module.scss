@@ -1,0 +1,217 @@
+@use 'abstracts' as *;
+
+.showcaseHero {
+  position: relative;
+  overflow: hidden;
+  padding-block: space(10) space(12);
+  background:
+    radial-gradient(60% 80% at 85% 40%, color(surface-blush), transparent),
+    color(surface-blush-deep);
+  color: color(text);
+}
+
+.showcaseHeroLayout {
+  display: grid;
+  gap: space(8);
+  align-items: center;
+}
+
+.showcaseHeroContent {
+  @include flex-column;
+  align-items: flex-start;
+  gap: space(5);
+}
+
+.showcaseHeroEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary-active);
+}
+
+.showcaseHeroTitle {
+  @include text(4xl, $weight: regular, $leading: display);
+  color: color(text);
+}
+
+/* The emphasised words: large, on their own line, in the accent colour. */
+.showcaseHeroTitle em {
+  display: block;
+  font-style: italic;
+  color: color(primary);
+}
+
+.showcaseHeroDescription {
+  max-inline-size: rem(520);
+  @include text(lg);
+  color: color(text-on-blush-muted);
+}
+
+.showcaseHeroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  margin-block-start: space(2);
+}
+
+.showcaseHeroHighlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: space(3);
+  margin: space(2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcaseHeroHighlight {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding: space(2) space(5) space(2) space(2);
+  border-radius: radius(pill);
+  background-color: color(surface);
+  box-shadow: shadow(sm);
+  transition:
+    transform token(duration-normal) token(ease-out),
+    box-shadow token(duration-normal) token(ease-out);
+
+  @include on-hover {
+    &:hover {
+      transform: translateY(calc(token(hover-lift) / 2));
+      box-shadow: shadow(md);
+    }
+  }
+}
+
+.showcaseHeroHighlightIcon {
+  @include flex-center;
+  flex-shrink: 0;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+}
+
+.showcaseHeroHighlightText {
+  @include flex-column;
+  @include text(sm, $leading: snug);
+
+  strong {
+    font-weight: token(weight-semibold);
+  }
+
+  span {
+    @include text(xs);
+    color: color(text-muted);
+  }
+}
+
+/* ---------- Flowers ---------- */
+
+.showcaseHeroVisual {
+  position: relative;
+  inline-size: min(100%, rem(420));
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+// A soft light behind the flowers.
+.showcaseHeroGlow {
+  position: absolute;
+  inset: 6%;
+  border-radius: radius(circle);
+  background: radial-gradient(closest-side, color(surface), transparent);
+  opacity: 0.7;
+  filter: blur(token(blur-lg));
+}
+
+.showcaseHeroMain {
+  position: absolute;
+  inset: 0;
+}
+
+// White photo backgrounds melt into the pink; transparent PNGs are unchanged.
+// Set on the wrappers (not the images) because their float animation would
+// otherwise isolate the images from the background.
+.showcaseHeroMain,
+.showcaseHeroSecondary {
+  mix-blend-mode: multiply;
+  // Photo backgrounds are rarely pure white: fade the edges so no box shows.
+  mask-image: radial-gradient(closest-side, color(shade) 72%, transparent);
+}
+
+.showcaseHeroSecondary {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: -4%;
+  inline-size: 42%;
+  aspect-ratio: 1;
+}
+
+.showcaseHeroImage {
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcaseHeroMain {
+    animation: showcase-hero-float token(duration-float) token(ease-in-out) infinite alternate;
+  }
+
+  .showcaseHeroSecondary {
+    animation: showcase-hero-float token(duration-float) token(ease-in-out) infinite
+      alternate-reverse;
+  }
+}
+
+@keyframes showcase-hero-float {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  to {
+    transform: translateY(calc(token(hover-lift) * 2)) rotate(1.5deg);
+  }
+}
+
+/* ---------- Wide screens: one full screen, content centred ---------- */
+
+@include mq(xl) {
+  .showcaseHero {
+    display: grid;
+    align-items: center;
+    // The first screen below the announcement bar and the header.
+    min-block-size: calc(100svh - token(header-height) - token(announcement-height));
+    padding-block: space(6);
+  }
+
+  .showcaseHeroLayout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: space(12);
+  }
+
+  .showcaseHeroTitle em {
+    font-size: calc(token(text-4xl) * 1.2);
+  }
+
+  // As large as the column allows, but never taller than the screen, so the
+  // flowers are always seen whole.
+  .showcaseHeroVisual {
+    inline-size: min(
+      100%,
+      calc(100svh - token(header-height) - token(announcement-height) - space(16)),
+      rem(620)
+    );
+    margin-inline: auto 0;
+  }
+}
+
+@include mq(3xl) {
+  .showcaseHeroTitle {
+    @include text(hero);
+  }
+
+  .showcaseHeroTitle em {
+    // The accent line is the largest thing on the page.
+    font-size: calc(token(text-hero) * 1.25);
+  }
+}

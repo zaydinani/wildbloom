@@ -1,0 +1,175 @@
+@use 'abstracts' as *;
+
+.featureSpotlight {
+  padding-block: space(16) space(12);
+  // The rings may reach past the screen edge; never let them scroll the page sideways.
+  overflow-x: clip;
+}
+
+.featureSpotlightCard {
+  position: relative;
+  display: grid;
+  gap: space(6);
+  padding: calc(space(24) + space(4)) space(6) space(10);
+  border-radius: radius(xl);
+  background:
+    radial-gradient(70% 90% at 100% 100%, color(surface-inverse-raised), transparent 70%),
+    color(surface-inverse);
+  color: color(text-on-inverse);
+  box-shadow: shadow(lg);
+}
+
+.featureSpotlightMedia {
+  position: absolute;
+  inset-block-start: calc(space(20) * -1);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  inline-size: rem(220);
+  aspect-ratio: 1;
+}
+
+// Fine rings around the photo, like ripples. Each is a little off-centre, so
+// as they swell and shrink they cross over each other.
+.featureSpotlightRings {
+  position: absolute;
+  inset: 0;
+
+  span {
+    position: absolute;
+    inset: -14%;
+    border: token(border-thin) solid color(border-inverse);
+    border-radius: radius(circle);
+  }
+
+  span:nth-child(2) {
+    inset: -6% -20% -18% -4%;
+    border-style: dashed;
+  }
+
+  span:nth-child(3) {
+    inset: -22% -6% -8% -18%;
+    border-color: color(accent-on-inverse);
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featureSpotlightRings span {
+    animation: spotlight-ring token(duration-ring) token(ease-in-out) infinite alternate;
+  }
+
+  .featureSpotlightRings span:nth-child(2) {
+    animation-duration: calc(token(duration-ring) * 1.3);
+    animation-direction: alternate-reverse;
+  }
+
+  .featureSpotlightRings span:nth-child(3) {
+    animation-duration: calc(token(duration-ring) * 0.8);
+    animation-delay: calc(token(duration-ring) * -0.5);
+  }
+
+  .featureSpotlightPhoto {
+    animation: spotlight-breathe calc(token(duration-ring) * 1.5) token(ease-in-out) infinite
+      alternate;
+  }
+}
+
+@keyframes spotlight-ring {
+  from {
+    transform: scale(0.9) rotate(0deg);
+  }
+
+  to {
+    transform: scale(1.12) rotate(25deg);
+  }
+}
+
+@keyframes spotlight-breathe {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.03);
+  }
+}
+
+.featureSpotlightPhoto {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  border: token(border-heavy) solid color(surface-inverse);
+  border-radius: radius(circle);
+  box-shadow: shadow(lg);
+}
+
+.featureSpotlightImage {
+  object-fit: cover;
+}
+
+.featureSpotlightContent {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  text-align: center;
+}
+
+.featureSpotlightEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(accent-on-inverse);
+}
+
+.featureSpotlightTitle {
+  @include text(3xl, $weight: regular, $leading: tight);
+  color: color(text-on-inverse);
+
+  em {
+    font-style: italic;
+    color: color(accent-on-inverse);
+  }
+}
+
+.featureSpotlightSubtitle {
+  @include text(lg, $weight: semibold);
+}
+
+.featureSpotlightText {
+  max-inline-size: rem(620);
+  color: color(text-on-inverse-muted);
+}
+
+.featureSpotlightAction {
+  margin-block-start: space(3);
+}
+
+@include mq(xl) {
+  .featureSpotlight {
+    padding-block: space(20) space(16);
+  }
+
+  // Photo on the start side, overlapping the card's corner; text beside it.
+  .featureSpotlightCard {
+    grid-template-columns: rem(300) 1fr;
+    align-items: center;
+    padding: space(12) space(16) space(12) space(8);
+  }
+
+  .featureSpotlightMedia {
+    position: relative;
+    inset: auto;
+    translate: none;
+    inline-size: rem(320);
+    margin-block: calc(space(24) * -1) 0;
+    margin-inline-start: calc(space(16) * -1);
+  }
+
+  .featureSpotlightContent {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  .featureSpotlightTitle {
+    @include text(4xl);
+  }
+}

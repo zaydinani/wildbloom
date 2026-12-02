@@ -158,6 +158,8 @@ model ProductImage {
   updatedAt    DateTime                  @updatedAt
 
   @@index([productId, position])
+  // Unused-image cleanup looks images up by URL.
+  @@index([url])
 }
 
 model ProductImageTranslation {
@@ -400,6 +402,8 @@ model StoreSettings {
   whatsappNumber    String
   phone             String
   email             String
+  /// Where new-order emails go; null sends them to `email`.
+  orderEmail        String?
   streetAddress     String
   postalCode        String
   /// Regex for local phone numbers; the recipient's phone must match (Morocco by default).
@@ -494,6 +498,8 @@ model OrderItem {
 
   @@index([orderId])
   @@index([productId])
+  // Unused-image cleanup: is a photo still shown on a past order?
+  @@index([imageUrl])
 }
 
 model OrderItemAddOn {

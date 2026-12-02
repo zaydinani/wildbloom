@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { isWeakSecret } from '@wildbloom/shared';
 import { z } from 'zod';
 
 /*
@@ -7,6 +8,9 @@ import { z } from 'zod';
  */
 
 const unitSeconds = { s: 1, m: 60, h: 3600, d: 86_400 } as const;
+
+/** Sessions last at most this long, whatever JWT_EXPIRES_IN says. */
+const MAX_SESSION_SECONDS = 30 * 86_400;
 
 /** An optional value where an empty string ("KEY=" in .env) means unset. */
 const optional = <T extends z.ZodType<unknown, string>>(schema: T) =>
@@ -54,37 +58,63 @@ const envSchema = z
       .transform(
         (value) =>
           Number(value.slice(0, -1)) * unitSeconds[value.slice(-1) as keyof typeof unitSeconds],
-      ),
+      )
+      .pipe(z.number().max(MAX_SESSION_SECONDS, 'Sessions can last at most 30 days (30d).')),
     /** Public address of this API (links to uploaded images). Default: http://localhost:API_PORT. */
     API_PUBLIC_URL: optional(z.url()),
-    /** Where uploaded images go: this server's disk, or Cloudinary. */
-    STORAGE_DRIVER: z.enum(['local', 'cloudinary']).default('local'),
-    /** Local driver: folder for uploads. Default: apps/api/uploads. */
-    UPLOAD_DIR: optional(z.string()),
+    /** Folder for uploaded images (served at /uploads). Default: apps/api/uploads. */
+    UPLOADS_DIR: optional(z.string()),
     UPLOAD_MAX_MB: z.coerce.number().min(1).max(20).default(5),
-    CLOUDINARY_CLOUD_NAME: optional(z.string()),
-    CLOUDINARY_API_KEY: optional(z.string()),
-    CLOUDINARY_API_SECRET: optional(z.string()),
-    CLOUDINARY_FOLDER: z.string().default('wildbloom'),
     /** Same secret as the storefront's: lets the API refresh its cached pages after an edit. */
     REVALIDATE_SECRET: optional(z.string().min(16, 'Use at least 16 characters.')),
     /** The storefront's revalidation route. Default: WEB_ORIGIN/api/revalidate. */
     WEB_REVALIDATE_URL: optional(z.url()),
+    /** How order emails leave: console (logged, default) or smtp. */
+    MAIL_DRIVER: z.enum(['console', 'smtp']).default('console'),
+    /** Sender of order emails, e.g. "Wildbloom <commandes@your-shop.com>". */
+    MAIL_FROM: optional(z.string().min(3)),
+    SMTP_HOST: optional(z.string()),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+    /** true only for port 465 (TLS from the start); 587 upgrades with STARTTLS. */
+    SMTP_SECURE: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((value) => value === 'true'),
+    SMTP_USER: optional(z.string()),
+    SMTP_PASSWORD: optional(z.string()),
   })
-  .refine(
-    (env) =>
-      env.STORAGE_DRIVER !== 'cloudinary' ||
-      (env.CLOUDINARY_CLOUD_NAME && env.CLOUDINARY_API_KEY && env.CLOUDINARY_API_SECRET),
-    {
-      path: ['STORAGE_DRIVER'],
-      message:
-        'STORAGE_DRIVER=cloudinary needs CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET.',
-    },
-  )
-  // The .env.example placeholder is fine locally but must never sign production sessions.
-  .refine((env) => env.NODE_ENV !== 'production' || !env.JWT_SECRET.startsWith('replace-with'), {
-    path: ['JWT_SECRET'],
-    message: 'Set a real random secret in production.',
+  .refine((env) => env.MAIL_DRIVER !== 'smtp' || (env.SMTP_HOST && env.MAIL_FROM), {
+    path: ['MAIL_DRIVER'],
+    message: 'MAIL_DRIVER=smtp needs SMTP_HOST and MAIL_FROM.',
+  })
+  .refine((env) => !env.SMTP_USER === !env.SMTP_PASSWORD, {
+    path: ['SMTP_USER'],
+    message: 'Set SMTP_USER and SMTP_PASSWORD together (or neither).',
+  })
+  // Production refuses placeholders and settings that only make sense locally.
+  .superRefine((env, context) => {
+    if (env.NODE_ENV !== 'production') return;
+    const problem = (path: string, message: string) =>
+      context.addIssue({ code: 'custom', path: [path], message });
+    if (isWeakSecret(env.JWT_SECRET)) {
+      problem('JWT_SECRET', 'Set a real random secret in production (not the example value).');
+    }
+    if (!env.REVALIDATE_SECRET) {
+      problem(
+        'REVALIDATE_SECRET',
+        'Required in production, or dashboard edits reach the shop late.',
+      );
+    } else if (isWeakSecret(env.REVALIDATE_SECRET)) {
+      problem('REVALIDATE_SECRET', 'Set a real random secret in production.');
+    }
+    if (!env.WEB_ORIGIN.startsWith('https://')) {
+      problem('WEB_ORIGIN', 'Use the shop’s https:// address in production.');
+    }
+    if (!env.API_PUBLIC_URL) {
+      problem('API_PUBLIC_URL', 'Required in production: image links would point to localhost.');
+    } else if (!env.API_PUBLIC_URL.startsWith('https://')) {
+      problem('API_PUBLIC_URL', 'Use the API’s https:// address in production.');
+    }
   });
 
 export type Env = z.infer<typeof envSchema> & {

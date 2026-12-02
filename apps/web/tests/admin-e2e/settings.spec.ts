@@ -85,3 +85,24 @@ test('a category still used by products can’t be deleted, and the dashboard sa
   await page.goto('/admin/categories');
   await expect(page.getByRole('link', { name: 'Roses', exact: true })).toBeVisible();
 });
+
+test('the owner sets where new-order emails go', async ({ page }) => {
+  await login(page, accounts.owner);
+  await page.goto('/admin/settings');
+  const field = page.getByLabel('E-mail des nouvelles commandes');
+  await expect(field).toHaveValue('');
+  await field.fill('pas-un-email');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText('Adresse e-mail invalide.')).toBeVisible();
+  await field.fill('commandes@e2e.wildbloom.test');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText('Modifications enregistrées')).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('E-mail des nouvelles commandes')).toHaveValue(
+    'commandes@e2e.wildbloom.test',
+  );
+  // Back to the contact email, for the other tests.
+  await page.getByLabel('E-mail des nouvelles commandes').fill('');
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText('Modifications enregistrées')).toBeVisible();
+});

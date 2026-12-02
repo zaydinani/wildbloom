@@ -14,6 +14,12 @@ export const shopMoneySchema = moneySchema.extend({ currency: z.literal(currency
 export const homeContentSchema = z.object({
   hero: z.object({ image: imageAssetSchema, secondaryImage: imageAssetSchema.optional() }),
   featuredCategoryIds: z.array(idSchema),
+  flowerOfTheMoment: z.object({ image: imageAssetSchema, flowerTypeId: idSchema }),
+  story: z.object({ image: imageAssetSchema, videoUrl: z.url().optional() }),
+  instagram: z.object({
+    handle: z.string().regex(/^[A-Za-z0-9._]{1,30}$/, 'An Instagram handle, without @.'),
+    images: z.array(imageAssetSchema).min(3).max(8),
+  }),
 }) satisfies z.ZodType<HomeContent>;
 
 export const aboutContentSchema = z.object({

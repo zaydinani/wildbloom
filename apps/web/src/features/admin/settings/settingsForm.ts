@@ -120,13 +120,16 @@ export function moveSlot(ids: string[], id: string, offset: -1 | 1): string[] {
   return next;
 }
 
-export type StoreSettingsValues = Omit<AdminStoreSettings, 'openingHours'> & {
+export type StoreSettingsValues = Omit<AdminStoreSettings, 'openingHours' | 'orderEmail'> & {
+  /** Empty: order emails go to the contact email. */
+  orderEmail: string;
   openingHours: { days: Weekday[]; opens: string; closes: string }[];
 };
 
 export const storeToValues = (settings: AdminStoreSettings): StoreSettingsValues => ({
   ...settings,
   city: { ...settings.city },
+  orderEmail: settings.orderEmail ?? '',
   openingHours: settings.openingHours.map((hours) => ({ ...hours, days: [...hours.days] })),
 });
 

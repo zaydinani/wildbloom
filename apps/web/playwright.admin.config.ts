@@ -23,6 +23,8 @@ export default defineConfig({
     baseURL: WEB_URL,
     browserName: 'chromium',
     timezoneId: 'Africa/Casablanca',
+    // Content appears at once (no scroll-reveal animation), so checks and screenshots never catch it mid-way.
+    contextOptions: { reducedMotion: 'reduce' },
     locale: 'fr-FR',
   },
   webServer: [

@@ -15,6 +15,7 @@ export * from './Modal';
 export * from './Pagination';
 export * from './Radio';
 export * from './RadioGroup';
+export * from './Reveal';
 export * from './Select';
 export * from './Skeleton';
 export * from './SkipLink';

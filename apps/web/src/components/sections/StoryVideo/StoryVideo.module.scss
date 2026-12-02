@@ -1,0 +1,172 @@
+@use 'abstracts' as *;
+
+.storyVideo {
+  padding-block: space(16);
+}
+
+.storyVideoTitle {
+  max-inline-size: rem(760);
+  margin: 0 auto space(10);
+  @include text(3xl, $weight: regular, $leading: tight);
+  text-align: center;
+
+  em {
+    font-style: italic;
+    color: color(primary);
+  }
+}
+
+.storyVideoLayout {
+  display: grid;
+}
+
+.storyVideoMedia {
+  position: relative;
+  z-index: z(raised);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+  box-shadow: shadow(md);
+}
+
+.storyVideoImage {
+  object-fit: cover;
+  transition: transform token(duration-reveal) token(ease-out);
+}
+
+@include on-hover {
+  .storyVideoMedia:hover .storyVideoImage {
+    transform: scale(1.04);
+  }
+}
+
+.storyVideoPlay {
+  @include flex-center;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  inline-size: rem(96);
+  block-size: rem(96);
+  padding: 0;
+  border: 0;
+  border-radius: radius(circle);
+  background-color: color(primary);
+  color: color(on-primary);
+  box-shadow: shadow(lg);
+  cursor: pointer;
+  transition: transform token(duration-normal) token(ease-out);
+
+  // A filled triangle reads better than an outline at this size.
+  svg {
+    fill: currentColor;
+    margin-inline-start: space(1);
+  }
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(surface);
+    outline-offset: token(focus-offset-md);
+  }
+
+  @include on-hover {
+    &:hover {
+      transform: scale(1.06);
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.storyVideoFeatures {
+  display: grid;
+  gap: space(8) space(6);
+  margin: calc(space(8) * -1) space(3) 0;
+  padding: space(16) space(6) space(10);
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+  list-style: none;
+}
+
+.storyVideoFeature {
+  @include flex-column;
+  gap: space(2);
+
+  @include on-hover {
+    &:hover .storyVideoFeatureIcon {
+      background-color: color(primary);
+      color: color(on-primary);
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+}
+
+.storyVideoFeatureIcon {
+  @include flex-center;
+  inline-size: rem(64);
+  block-size: rem(64);
+  margin-block-end: space(2);
+  border-radius: radius(circle);
+  background-color: color(surface);
+  color: color(primary);
+  box-shadow: shadow(sm);
+  transition:
+    background-color token(duration-normal) token(ease-out),
+    color token(duration-normal) token(ease-out),
+    transform token(duration-normal) token(ease-out);
+}
+
+.storyVideoFeatureTitle {
+  @include text(2xl, $weight: regular, $leading: tight);
+  font-family: token(font-display);
+}
+
+.storyVideoFeatureText {
+  @include text(lg);
+  color: color(text-muted);
+}
+
+.storyVideoPlayer {
+  display: block;
+  inline-size: 100%;
+  border-radius: radius(sm);
+  background-color: color(surface-inverse);
+}
+
+@include mq(sm) {
+  .storyVideoFeatures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@include mq(xl) {
+  .storyVideo {
+    padding-block: space(20);
+  }
+
+  .storyVideoTitle {
+    @include text(4xl);
+  }
+
+  // A square photo about 15 % larger than the features panel beside it.
+  .storyVideoLayout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: space(6);
+    align-items: center;
+  }
+
+  .storyVideoMedia {
+    aspect-ratio: 1;
+  }
+
+  .storyVideoFeatures {
+    align-content: center;
+    // As tall as the panel is wide relative to the photo (1 / 1.15).
+    min-block-size: 87%;
+    margin: 0;
+    padding: space(12) space(10);
+    gap: space(12) space(8);
+  }
+}

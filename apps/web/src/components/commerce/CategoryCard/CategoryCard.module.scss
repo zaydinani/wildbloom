@@ -1,0 +1,91 @@
+@use 'abstracts' as *;
+
+.categoryCard {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  transition: transform token(duration-slow) token(ease-out);
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: token(focus-offset-md);
+    border-radius: radius(md);
+  }
+}
+
+.categoryCardMedia {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 7 / 8;
+  overflow: hidden;
+  margin-block-end: space(4);
+  border-radius: radius(md);
+  background-color: color(surface-muted);
+  transition: box-shadow token(duration-slow) token(ease-out);
+}
+
+.categoryCardImage {
+  object-fit: cover;
+  transition: transform token(duration-slow) token(ease-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.categoryCardRule {
+  inline-size: space(10);
+  block-size: token(border-thick);
+  border-radius: radius(pill);
+  background-color: color(primary);
+  transition: inline-size token(duration-slow) token(ease-out);
+}
+
+.categoryCardTitle {
+  @include text(2xl, $weight: regular, $leading: tight);
+  font-family: token(font-display);
+  transition: color token(duration-fast) token(ease-out);
+}
+
+.categoryCardDescription {
+  max-inline-size: rem(340);
+  color: color(text-muted);
+}
+
+// Hover (and keyboard focus): the card lifts, the photo zooms in and the
+// accent line above the title stretches out.
+@include on-hover {
+  .categoryCard:hover {
+    transform: translateY(token(hover-lift));
+  }
+
+  .categoryCard:hover .categoryCardMedia {
+    box-shadow: shadow(lg);
+  }
+
+  .categoryCard:hover .categoryCardImage {
+    transform: scale(1.06);
+  }
+
+  .categoryCard:hover .categoryCardRule {
+    inline-size: space(24);
+  }
+
+  .categoryCard:hover .categoryCardTitle {
+    color: color(primary);
+  }
+}
+
+.categoryCard:focus-visible .categoryCardRule {
+  inline-size: space(24);
+}
+
+@include reduced-motion {
+  .categoryCard,
+  .categoryCardRule {
+    transition: none;
+  }
+}

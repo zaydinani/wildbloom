@@ -1,0 +1,128 @@
+@use 'abstracts' as *;
+
+.testimonials {
+  padding-block: space(16);
+  background-color: color(surface-muted);
+}
+
+.testimonialsHeader {
+  margin-block-end: space(8);
+}
+
+.testimonialsEyebrow {
+  margin-block-end: space(2);
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary);
+}
+
+.testimonialsTitle {
+  @include text(3xl, $weight: regular, $leading: tight);
+
+  em {
+    font-style: italic;
+    color: color(primary);
+  }
+}
+
+.testimonialsSlide {
+  display: flex;
+}
+
+.testimonialsCard {
+  position: relative;
+  @include flex-column;
+  gap: space(4);
+  inline-size: 100%;
+  margin: 0;
+  padding: space(8) space(6) space(6);
+  border: token(border-thin) solid color(border);
+  border-radius: radius(lg);
+  background-color: color(surface);
+  box-shadow: shadow(sm);
+  transition:
+    transform token(duration-slow) token(ease-out),
+    box-shadow token(duration-slow) token(ease-out),
+    border-color token(duration-slow) token(ease-out);
+
+  @include on-hover {
+    &:hover {
+      transform: translateY(calc(token(hover-lift) / 2));
+      border-color: color(primary);
+      box-shadow: shadow(md);
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.testimonialsQuoteMark {
+  position: absolute;
+  inset-block-start: space(2);
+  inset-inline-end: space(5);
+  @include text(4xl, $leading: none);
+  font-family: token(font-display);
+  color: color(primary-soft);
+}
+
+.testimonialsStars {
+  display: flex;
+  gap: space(1);
+  margin: 0;
+  color: color(border-strong);
+}
+
+.testimonialsStarIsOn {
+  color: color(accent);
+  fill: currentColor;
+}
+
+.testimonialsQuote {
+  flex: 1;
+  margin: 0;
+  @include text(lg, $leading: normal);
+  font-family: token(font-display);
+  font-style: italic;
+}
+
+.testimonialsAuthor {
+  display: flex;
+  align-items: center;
+  gap: space(3);
+  padding-block-start: space(4);
+  border-block-start: token(border-thin) solid color(border);
+  @include text(sm);
+
+  strong {
+    display: block;
+    font-weight: token(weight-semibold);
+  }
+
+  span span {
+    display: block;
+    color: color(text-muted);
+  }
+}
+
+.testimonialsAvatar {
+  @include flex-center;
+  flex-shrink: 0;
+  inline-size: rem(40);
+  block-size: rem(40);
+  border-radius: radius(circle);
+  background-color: color(primary-soft);
+  color: color(primary);
+  font-weight: token(weight-semibold);
+}
+
+@include mq(xl) {
+  .testimonials {
+    padding-block: space(20);
+  }
+
+  .testimonialsTitle {
+    @include text(4xl);
+  }
+}

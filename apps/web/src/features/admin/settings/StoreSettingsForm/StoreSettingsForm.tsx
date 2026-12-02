@@ -153,6 +153,16 @@ export function StoreSettingsForm({ settings }: StoreSettingsFormProps) {
           error={fieldError('email')}
           onChange={(event) => set({ email: event.target.value })}
         />
+        <Input
+          id="settings-order-email"
+          type="email"
+          dir="ltr"
+          label={t('orderEmail')}
+          hint={t('orderEmailHint')}
+          value={values.orderEmail}
+          error={fieldError('orderEmail')}
+          onChange={(event) => set({ orderEmail: event.target.value })}
+        />
       </section>
 
       <section className={formStyles.adminFormSection} aria-labelledby="settings-hours">

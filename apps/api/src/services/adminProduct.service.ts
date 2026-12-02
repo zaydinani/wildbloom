@@ -12,6 +12,7 @@ import { Prisma, VariantSize as DbVariantSize } from '../generated/prisma/client
 import { HttpError } from '../lib/httpError';
 import { prisma } from '../lib/prisma';
 import { pickSlug } from '../lib/slug';
+import { droppedUrls, releaseImages } from './imageCleanup.service';
 import { revalidateStorefront } from './revalidation.service';
 import { getPublicSettings } from './settings.service';
 
@@ -328,14 +329,27 @@ export async function createProduct(input: ProductInput): Promise<AdminProduct> 
 
 export async function updateProduct(id: string, input: ProductInput): Promise<AdminProduct> {
   const { currency } = await getPublicSettings();
+  let previousImages: string[] = [];
   const product = await transaction(async (tx) => {
-    if (!(await tx.product.findUnique({ where: { id }, select: { id: true } }))) throw notFound();
+    const current = await tx.product.findUnique({
+      where: { id },
+      select: { images: { select: { url: true } } },
+    });
+    if (!current) throw notFound();
+    previousImages = current.images.map((image) => image.url);
     await checkReferences(tx, input);
     await tx.product.update({ where: { id }, data: productRow(input, currency) });
     await writeDetails(tx, id, input, currency);
     return loadProduct(id, tx);
   });
   await revalidateStorefront(['products']);
+  // Photos removed from the product: delete their files if nothing else uses them.
+  await releaseImages(
+    droppedUrls(
+      previousImages,
+      input.images.map((image) => image.url),
+    ),
+  );
   return product;
 }
 
@@ -362,10 +376,11 @@ export async function quickUpdateProduct(
  * their link and the shop hides it.
  */
 export async function deleteProduct(id: string): Promise<void> {
+  let images: string[] = [];
   await transaction(async (tx) => {
     const product = await tx.product.findUnique({
       where: { id },
-      select: { _count: { select: { orderItems: true } } },
+      select: { _count: { select: { orderItems: true } }, images: { select: { url: true } } },
     });
     if (!product) throw notFound();
     if (product._count.orderItems > 0) {
@@ -375,8 +390,10 @@ export async function deleteProduct(id: string): Promise<void> {
         'This product appears in orders: archive it instead of deleting it.',
       );
     }
+    images = product.images.map((image) => image.url);
     // Texts, sizes, images and links go with it (cascade).
     await tx.product.delete({ where: { id } });
   });
   await revalidateStorefront(['products']);
+  await releaseImages(images);
 }

@@ -16,12 +16,14 @@
   --palette-sand-400: #c9b49c;
 
   --palette-ink-900: #2a2421;
+  --palette-ink-800: #3a322e;
   --palette-ink-700: #4d433e;
   --palette-ink-500: #786c66;
   --palette-ink-300: #b0a59e;
 
   --palette-rose-50: #fbefef;
   --palette-rose-100: #f5dcdc;
+  --palette-rose-200: #edcace;
   --palette-rose-300: #e2a9ad;
   --palette-rose-500: #ac5266;
   --palette-rose-600: #9a4458;
@@ -83,6 +85,19 @@
   --color-on-secondary: var(--palette-white);
 
   --color-accent: var(--palette-gold-500);
+
+  /* Blush sections (home hero): a deeper pink than the page, dark text on it. */
+  --color-surface-blush: var(--palette-rose-100);
+  --color-surface-blush-deep: var(--palette-rose-200);
+  --color-text-on-blush-muted: var(--palette-ink-700);
+
+  /* Dark sections (flower of the moment): same palette, light on dark. */
+  --color-surface-inverse: var(--palette-ink-900);
+  --color-surface-inverse-raised: var(--palette-ink-800);
+  --color-text-on-inverse: var(--palette-cream-50);
+  --color-text-on-inverse-muted: var(--palette-sand-300);
+  --color-accent-on-inverse: var(--palette-rose-300);
+  --color-border-inverse: color-mix(in srgb, var(--palette-cream-50) 28%, transparent);
 
   --color-success: var(--palette-green-600);
   --color-success-soft: var(--palette-green-50);
@@ -177,6 +192,8 @@
   --touch-target: 2.75rem;
 
   --header-height: 4rem;
+  /* Approximate height of the one-line announcement bar above the header (used to fit the home hero). */
+  --announcement-height: 2.25rem;
   --admin-sidebar-width: 16rem;
   /* Space kept free at the bottom for floating buttons (WhatsApp), so toasts sit above them. */
   --floating-reserved: 4.5rem;
@@ -240,6 +257,17 @@
   --duration-spin: 0.7s;
   --duration-shimmer: 1.4s;
   --duration-droop: 2.4s;
+  /* Scroll reveal: content rises a little, out of a soft blur. */
+  --duration-reveal: 900ms;
+  --reveal-shift: 28px;
+  --reveal-blur: 8px;
+  --reveal-scale: 0.97;
+  /* Endless rows (occasions) and looping decorations. */
+  --duration-marquee-item: 7s;
+  --duration-ring: 7s;
+  --duration-float: 6s;
+  /* Small lift of cards on hover. */
+  --hover-lift: -6px;
 
   --radius-circle: 50%;
   --z-raised: 1;

@@ -20,11 +20,17 @@ export type {
  * (or map your documents to them) and nothing else has to change.
  */
 
-/** Editable home page content (images and highlighted collections). */
+/** Editable home page content (images and highlighted collections). Text lives in messages/*.json. */
 export interface HomeContent {
   hero: { image: ImageAsset; secondaryImage?: ImageAsset };
   /** Categories shown in the "Browse the shop" block, in order. */
   featuredCategoryIds: string[];
+  /** The "flower of the moment" block: its photo and the shop filter its button opens. */
+  flowerOfTheMoment: { image: ImageAsset; flowerTypeId: string };
+  /** The "how we make our bouquets" block. Without a video URL, the photo shows without a play button. */
+  story: { image: ImageAsset; videoUrl?: string };
+  /** The Instagram block: the handle shown and a few photos (they link to the profile). */
+  instagram: { handle: string; images: ImageAsset[] };
 }
 
 /** Editable About page imagery. */

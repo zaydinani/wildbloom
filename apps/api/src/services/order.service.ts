@@ -346,7 +346,9 @@ export async function placeOrder(
       });
 
       const order = toOrder((await loadOrder({ id }))!);
-      notifyNewOrder(order);
+      // Saved: tell the shop and the customer. Not awaited, and it never rejects,
+      // so a slow or failing email can't delay or fail the order.
+      void notifyNewOrder(order, id);
       return { order, replayed: false };
     } catch (error) {
       // The same key sent twice at once: the other request saved it first.

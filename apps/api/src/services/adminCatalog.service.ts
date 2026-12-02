@@ -11,6 +11,7 @@ import { Prisma } from '../generated/prisma/client';
 import { HttpError } from '../lib/httpError';
 import { prisma } from '../lib/prisma';
 import { pickSlug } from '../lib/slug';
+import { releaseImages } from './imageCleanup.service';
 import { revalidateStorefront } from './revalidation.service';
 import { getPublicSettings } from './settings.service';
 
@@ -175,12 +176,15 @@ export async function updateTaxonomyItem(
   id: string,
   input: TaxonomyInput,
 ): Promise<AdminTaxonomyItem> {
-  await prisma.$transaction(async (tx) => {
-    if (!(await tables(kind, tx).findOne(id))) throw notFound(kind);
+  const previousImage = await prisma.$transaction(async (tx) => {
+    const current = await tables(kind, tx).findOne(id);
+    if (!current) throw notFound(kind);
     await tables(kind, tx).update(id, { imageUrl: input.imageUrl, sortOrder: input.sortOrder });
     await writeTaxonomyTexts(kind, tx, id, input);
+    return current.imageUrl;
   });
   await refreshTaxonomy();
+  if (previousImage !== input.imageUrl) await releaseImages([previousImage]);
   return getTaxonomyItem(kind, id);
 }
 
@@ -197,6 +201,7 @@ export async function deleteTaxonomyItem(kind: TaxonomyKind, id: string): Promis
   const { count } = await tables(kind).removeIfUnused(id);
   if (count === 0) throw new HttpError(409, 'IN_USE', 'Products still use it.');
   await refreshTaxonomy();
+  await releaseImages([row.imageUrl]);
 }
 
 // ─── Add-ons ────────────────────────────────────────────────────────────────
@@ -274,10 +279,9 @@ export async function createAddOn(input: AddOnInput): Promise<AdminAddOn> {
 
 export async function updateAddOn(id: string, input: AddOnInput): Promise<AdminAddOn> {
   const { currency } = await getPublicSettings();
-  await prisma.$transaction(async (tx) => {
-    if (!(await tx.addOn.findUnique({ where: { id }, select: { id: true } }))) {
-      throw addOnNotFound();
-    }
+  const previousImage = await prisma.$transaction(async (tx) => {
+    const current = await tx.addOn.findUnique({ where: { id }, select: { imageUrl: true } });
+    if (!current) throw addOnNotFound();
     await tx.addOn.update({
       where: { id },
       data: {
@@ -289,8 +293,10 @@ export async function updateAddOn(id: string, input: AddOnInput): Promise<AdminA
       },
     });
     await writeAddOnTexts(tx, id, input);
+    return current.imageUrl;
   });
   await refreshAddOns();
+  if (previousImage !== input.imageUrl) await releaseImages([previousImage]);
   return getAddOn(id);
 }
 
@@ -320,4 +326,5 @@ export async function deleteAddOn(id: string): Promise<void> {
   const { count } = await prisma.addOn.deleteMany({ where: { id, products: { none: {} } } });
   if (count === 0) throw new HttpError(409, 'IN_USE', 'Products still offer it.');
   await refreshAddOns();
+  await releaseImages([row.imageUrl]);
 }

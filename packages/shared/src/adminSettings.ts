@@ -113,6 +113,13 @@ export const storeSettingsInputSchema = z.object({
     .trim()
     .regex(/^\d{8,15}$/, 'whatsapp'),
   email: z.string().trim().toLowerCase().pipe(z.email('email')),
+  /** Where new-order emails go. Empty: the contact email above. */
+  orderEmail: z.union([
+    // Empty or null (what GET returns when it's unset): no separate address.
+    z.null(),
+    z.literal('').transform(() => null),
+    z.string().trim().toLowerCase().pipe(z.email('email')),
+  ]),
   openingHours: z
     .array(
       openingHoursSchema.refine((hours) => endsAfter(hours.opens, hours.closes), {
@@ -132,5 +139,7 @@ export interface AdminStoreSettings {
   phone: string;
   whatsappNumber: string;
   email: string;
+  /** Where new-order emails go; null = `email`. */
+  orderEmail: string | null;
   openingHours: OpeningHours[];
 }

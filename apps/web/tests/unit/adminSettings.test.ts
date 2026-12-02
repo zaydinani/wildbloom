@@ -191,8 +191,20 @@ describe('shop details form', () => {
     phone: '+212 6 00 00 00 00',
     whatsappNumber: '212600000000',
     email: 'bonjour@wildbloom.test',
+    orderEmail: null,
     openingHours: [{ days: ['Mo' as const], opens: '09:00' as const, closes: '20:00' as const }],
   };
+
+  it('edits the order email as text: empty means "use the contact email"', () => {
+    const values = storeToValues(settings);
+    expect(values.orderEmail).toBe('');
+    expect(valuesToStoreSettings(values).input?.orderEmail).toBeNull();
+    values.orderEmail = ' Commandes@Shop.TEST ';
+    expect(valuesToStoreSettings(values).input?.orderEmail).toBe('commandes@shop.test');
+    values.orderEmail = 'pas-un-email';
+    expect(valuesToStoreSettings(values).errors).toEqual({ orderEmail: 'email' });
+    expect(storeToValues({ ...settings, orderEmail: 'a@b.test' }).orderEmail).toBe('a@b.test');
+  });
 
   it('accepts a WhatsApp number typed with + and spaces, and orders the days', () => {
     const values = storeToValues(settings);

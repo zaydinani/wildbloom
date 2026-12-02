@@ -1,0 +1,129 @@
+@use 'abstracts' as *;
+
+.instagramGallery {
+  padding-block: space(16);
+}
+
+.instagramGalleryHeader {
+  @include flex-column;
+  align-items: center;
+  gap: space(3);
+  margin-block-end: space(8);
+  text-align: center;
+}
+
+.instagramGalleryEyebrow {
+  @include text(xs, $weight: semibold, $tracking: wide);
+  text-transform: uppercase;
+  color: color(primary);
+}
+
+.instagramGalleryTitle {
+  @include text(3xl, $weight: regular, $leading: tight);
+
+  em {
+    font-style: italic;
+    color: color(primary);
+  }
+}
+
+.instagramGalleryDescription {
+  max-inline-size: rem(560);
+  color: color(text-muted);
+}
+
+.instagramGalleryHandle {
+  @include text(lg, $weight: semibold);
+  color: color(primary);
+  text-decoration: none;
+
+  @include on-hover {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: token(underline-offset-md);
+    }
+  }
+}
+
+.instagramGalleryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.instagramGalleryItem {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: radius(sm);
+  background-color: color(surface-muted);
+
+  &:focus-visible {
+    outline: token(focus-width) solid color(focus);
+    outline-offset: token(focus-offset-sm);
+  }
+}
+
+.instagramGalleryImage {
+  object-fit: cover;
+  transition: transform token(duration-slow) token(ease-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.instagramGalleryOverlay {
+  @include flex-center;
+  position: absolute;
+  inset: 0;
+  background-color: color(scrim-soft);
+  color: color(text-inverse);
+  opacity: 0;
+  transition: opacity token(duration-normal) token(ease-out);
+}
+
+@include on-hover {
+  .instagramGalleryItem:hover .instagramGalleryImage {
+    transform: scale(1.06);
+  }
+
+  .instagramGalleryItem:hover .instagramGalleryOverlay {
+    opacity: 1;
+  }
+}
+
+.instagramGalleryItem:focus-visible .instagramGalleryOverlay {
+  opacity: 1;
+}
+
+.instagramGalleryAction {
+  display: flex;
+  justify-content: center;
+  margin-block-start: space(8);
+}
+
+@include mq(sm) {
+  .instagramGalleryGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: space(3);
+  }
+}
+
+@include mq(xl) {
+  .instagramGallery {
+    padding-block: space(20);
+  }
+
+  .instagramGalleryTitle {
+    @include text(4xl);
+  }
+
+  .instagramGalleryGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

@@ -119,6 +119,85 @@
       "title": "Une envie sur-mesure ?",
       "description": "Mariage, événement ou bouquet personnalisé : parlons-en directement sur WhatsApp.",
       "action": "Écrire sur WhatsApp"
+    },
+    "highlights": {
+      "sameDay": {
+        "title": "Livré le jour même",
+        "text": "Pour toute commande avant {cutoff}"
+      },
+      "cod": {
+        "title": "Paiement à la livraison",
+        "text": "En espèces, à la réception"
+      }
+    },
+    "spotlight": {
+      "eyebrow": "La fleur du moment",
+      "title": "La <em>pivoine</em>, reine du printemps",
+      "subtitle": "Généreuse, parfumée, éphémère",
+      "text": "Ses pétales serrés s'ouvrent en quelques jours en une corolle immense et délicate. On l'aime en bouquet seule, ou mêlée de roses et d'eucalyptus pour un effet jardin. Sa saison est courte : profitez-en tant qu'elle est là.",
+      "action": "Voir nos bouquets de pivoines"
+    },
+    "categoriesShowcase": {
+      "title": "Explorez nos <em>catégories</em>"
+    },
+    "story": {
+      "title": "Découvrez comment nous <em>créons</em> nos bouquets",
+      "play": "Lire la vidéo",
+      "close": "Fermer la vidéo",
+      "videoTitle": "Dans notre atelier"
+    },
+    "testimonials": {
+      "eyebrow": "Avis clients",
+      "title": "Ils nous ont fait <em>confiance</em>",
+      "region": "Avis de nos clients",
+      "slide": "Avis {position} sur {total}",
+      "rating": "Noté {rating} sur 5",
+      "items": [
+        {
+          "quote": "Commandé à 11 h pour l'anniversaire de ma mère, livré à 15 h et magnifique. Elle a pleuré de joie !",
+          "name": "Salma B.",
+          "detail": "Malabata · Bouquet d'anniversaire",
+          "rating": 5
+        },
+        {
+          "quote": "Des roses d'une fraîcheur rare, elles ont tenu plus d'une semaine. Le livreur était adorable.",
+          "name": "Youssef E.",
+          "detail": "Centre-ville · Roses rouges",
+          "rating": 5
+        },
+        {
+          "quote": "Ils ont fleuri toute notre table de mariage avec beaucoup de goût. Merci à toute l'équipe !",
+          "name": "Imane & Karim",
+          "detail": "Achakar · Mariage",
+          "rating": 5
+        },
+        {
+          "quote": "Le paiement à la livraison m'a rassurée pour une première commande. Bouquet conforme à la photo.",
+          "name": "Nadia K.",
+          "detail": "Iberia · Bouquet de saison",
+          "rating": 4
+        },
+        {
+          "quote": "J'envoie des fleurs à ma femme depuis l'étranger chaque mois : toujours à l'heure, toujours beau.",
+          "name": "Mehdi A.",
+          "detail": "Cap Spartel · Abonnement",
+          "rating": 5
+        },
+        {
+          "quote": "Une orchidée superbe pour l'inauguration de nos bureaux, avec la carte écrite à la main. Parfait.",
+          "name": "Leila M.",
+          "detail": "Marshan · Plante d'intérieur",
+          "rating": 5
+        }
+      ]
+    },
+    "instagram": {
+      "eyebrow": "Instagram",
+      "title": "Suivez-nous sur <em>Instagram</em>",
+      "description": "Nos créations du jour, les coulisses de l'atelier et les fleurs de saison, en avant-première.",
+      "follow": "Suivre @{handle}",
+      "photo": "Voir sur Instagram : {alt}",
+      "newTab": "s'ouvre dans un nouvel onglet"
     }
   },
   "product": {
@@ -1302,6 +1381,8 @@
       "whatsapp": "Numéro WhatsApp",
       "whatsappHint": "Avec l'indicatif du pays, sans 0 : 212600000000.",
       "email": "E-mail",
+      "orderEmail": "E-mail des nouvelles commandes",
+      "orderEmailHint": "Chaque nouvelle commande y est envoyée. Vide : l'e-mail de contact ci-dessus.",
       "hours": {
         "title": "Horaires d'ouverture",
         "hint": "Une ligne par groupe de jours aux mêmes horaires.",
