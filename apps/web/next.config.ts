@@ -6,9 +6,15 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 /*
  * Product images uploaded in the dashboard are served by the API (/uploads/…).
- * NEXT_PUBLIC_API_URL is read at build time.
+ * NEXT_PUBLIC_API_URL and NEXT_PUBLIC_SITE_URL are read at build time.
  */
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ? new URL(process.env.NEXT_PUBLIC_API_URL) : null;
+// On Vercel the API shares the shop's domain (vercel.json), so uploads live under the site's own URL.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ? new URL(process.env.NEXT_PUBLIC_SITE_URL) : null;
+const uploadHosts = [apiUrl, siteUrl].filter(
+  (url, index, all): url is URL =>
+    url !== null && all.findIndex((other) => other?.host === url.host) === index,
+);
 // Next refuses to optimize images from local addresses (SSRF protection). Allow it
 // only when the API itself is local (development, e2e), never for a public API.
 const apiIsLocal = apiUrl !== null && ['localhost', '127.0.0.1', '[::1]'].includes(apiUrl.hostname);
@@ -45,16 +51,12 @@ const nextConfig: NextConfig = {
     // Demo images come from Unsplash. Add your own CDN host here when you swap them out.
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      ...(apiUrl
-        ? [
-            {
-              protocol: apiUrl.protocol.replace(':', '') as 'http' | 'https',
-              hostname: apiUrl.hostname,
-              port: apiUrl.port,
-              pathname: '/uploads/**',
-            },
-          ]
-        : []),
+      ...uploadHosts.map((url) => ({
+        protocol: url.protocol.replace(':', '') as 'http' | 'https',
+        hostname: url.hostname,
+        port: url.port,
+        pathname: '/uploads/**',
+      })),
     ],
     dangerouslyAllowLocalIP: apiIsLocal,
   },

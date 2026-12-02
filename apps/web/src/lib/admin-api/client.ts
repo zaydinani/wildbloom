@@ -10,6 +10,8 @@ import { toApiError, unavailable } from './errors';
 export type AdminClientOptions = {
   /** The API's public base URL, without a trailing slash. */
   apiUrl: string;
+  /** The API is on the page's own domain: an empty apiUrl is then expected. */
+  sameOrigin?: boolean;
   /** Called on 401 (session expired or signed out elsewhere), e.g. to go to the login page. */
   onUnauthenticated: () => void;
 };
@@ -18,9 +20,14 @@ type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 
 export type AdminClient = ReturnType<typeof createAdminClient>;
 
-export function createAdminClient({ apiUrl, onUnauthenticated }: AdminClientOptions) {
+export function createAdminClient({
+  apiUrl,
+  sameOrigin = false,
+  onUnauthenticated,
+}: AdminClientOptions) {
   async function request<T>(method: Method, path: string, body?: unknown): Promise<T> {
-    if (!apiUrl) throw unavailable();
+    // Empty apiUrl = same domain (Vercel); elsewhere it must be configured.
+    if (!apiUrl && !sameOrigin) throw unavailable();
     let response: Response;
     try {
       response = await fetch(`${apiUrl}/api${path}`, {

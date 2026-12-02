@@ -13,7 +13,7 @@ import styles from './LoginForm.module.scss';
 export function LoginForm() {
   const t = useTranslations('admin.login');
   const router = useRouter();
-  const { apiUrl } = useDataSource();
+  const { apiUrl, apiSameOrigin } = useDataSource();
   const [values, setValues] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState<LoginFieldErrors>({});
   const [failure, setFailure] = useState<LoginFailure | null>(null);
@@ -34,7 +34,11 @@ export function LoginForm() {
     setSubmitting(true);
     try {
       // A wrong password answers 401: here that is a message, not "go to login".
-      await createAdminClient({ apiUrl, onUnauthenticated: () => {} }).post('/auth/login', values);
+      await createAdminClient({
+        apiUrl,
+        sameOrigin: apiSameOrigin,
+        onUnauthenticated: () => {},
+      }).post('/auth/login', values);
       router.replace('/admin');
       router.refresh();
     } catch (error) {

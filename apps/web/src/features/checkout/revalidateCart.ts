@@ -31,7 +31,7 @@ async function loadCurrent(ids: string[], source: PriceSource) {
     ]);
     return { products: products.items, addOns: addOns.items };
   }
-  return getJson<{ products: Product[]; addOns: AddOn[] }>(`/api/products?ids=${list}`);
+  return getJson<{ products: Product[]; addOns: AddOn[] }>(`/api/shop/products?ids=${list}`);
 }
 
 /**

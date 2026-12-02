@@ -7,14 +7,15 @@ import { useDataSource } from '@/lib/siteConfig/SiteConfigProvider';
 
 /** The admin API client for client components: an expired session sends the user to login. */
 export function useAdminClient() {
-  const { apiUrl } = useDataSource();
+  const { apiUrl, apiSameOrigin } = useDataSource();
   const router = useRouter();
   return useMemo(
     () =>
       createAdminClient({
         apiUrl,
+        sameOrigin: apiSameOrigin,
         onUnauthenticated: () => router.replace('/admin/login'),
       }),
-    [apiUrl, router],
+    [apiUrl, apiSameOrigin, router],
   );
 }

@@ -13,7 +13,7 @@ import { useWishlist } from '../WishlistProvider';
 import { WishlistToggle } from '../WishlistToggle';
 import styles from './WishlistView.module.scss';
 
-/** Wishlist page: saved products with "move to cart", fetched from /api/products. */
+/** Wishlist page: saved products with "move to cart", fetched from /api/shop/products. */
 export function WishlistView() {
   const t = useTranslations('wishlist');
   const hydrated = useHydrated();
@@ -28,7 +28,7 @@ export function WishlistView() {
   useEffect(() => {
     if (!hydrated || !idsKey) return;
     const controller = new AbortController();
-    fetch(`/api/products?ids=${encodeURIComponent(idsKey)}`, { signal: controller.signal })
+    fetch(`/api/shop/products?ids=${encodeURIComponent(idsKey)}`, { signal: controller.signal })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load the wishlist.');
         return response.json() as Promise<{ products: Product[] }>;

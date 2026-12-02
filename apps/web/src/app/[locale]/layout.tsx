@@ -5,7 +5,7 @@ import { hasLocale, NextIntlClientProvider, type Messages } from 'next-intl';
 import { getTranslations, setRequestLocale, getMessages } from 'next-intl/server';
 import { ToastProvider } from '@/components/ui';
 import { getSiteConfig } from '@/lib/data';
-import { dataSource, publicApiUrl } from '@/config/dataSource';
+import { apiSameOrigin, dataSource, publicApiUrl } from '@/config/dataSource';
 import { localeDirection } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { SiteConfigProvider } from '@/lib/siteConfig/SiteConfigProvider';
@@ -81,7 +81,12 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     <html lang={locale} dir={localeDirection[locale]} className={fontVariables}>
       <body>
         <NextIntlClientProvider messages={clientMessages}>
-          <SiteConfigProvider config={siteConfig} dataSource={dataSource} apiUrl={publicApiUrl}>
+          <SiteConfigProvider
+            config={siteConfig}
+            dataSource={dataSource}
+            apiUrl={publicApiUrl}
+            apiSameOrigin={apiSameOrigin}
+          >
             <ToastProvider
               regionLabel={t('common.notifications')}
               dismissLabel={t('common.dismissNotification')}

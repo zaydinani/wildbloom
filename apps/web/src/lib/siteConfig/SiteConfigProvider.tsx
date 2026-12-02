@@ -10,6 +10,8 @@ type SiteConfigContextValue = {
   dataSource: DataSource;
   /** The API's public base URL (API mode only). */
   apiUrl: string;
+  /** The API answers on the page's own domain (apiUrl is then empty). */
+  apiSameOrigin?: boolean;
 };
 
 // Outside the provider (e.g. the root error page) the static config applies.
@@ -35,7 +37,9 @@ export function useSiteConfig(): SiteConfig {
 }
 
 /** Where data comes from, and the API address for browser calls (checkout). */
-export function useDataSource(): Pick<SiteConfigContextValue, 'dataSource' | 'apiUrl'> {
-  const { dataSource, apiUrl } = useContext(SiteConfigContext);
-  return { dataSource, apiUrl };
+export function useDataSource(): Required<
+  Pick<SiteConfigContextValue, 'dataSource' | 'apiUrl' | 'apiSameOrigin'>
+> {
+  const { dataSource, apiUrl, apiSameOrigin = false } = useContext(SiteConfigContext);
+  return { dataSource, apiUrl, apiSameOrigin };
 }

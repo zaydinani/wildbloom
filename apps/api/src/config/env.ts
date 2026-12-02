@@ -67,7 +67,12 @@ const envSchema = z
     UPLOAD_MAX_MB: z.coerce.number().min(1).max(20).default(5),
     /** Same secret as the storefront's: lets the API refresh its cached pages after an edit. */
     REVALIDATE_SECRET: optional(z.string().min(16, 'Use at least 16 characters.')),
-    /** The storefront's revalidation route. Default: WEB_ORIGIN/api/revalidate. */
+    /**
+     * The storefront's internal address, injected by Vercel (service binding in
+     * vercel.json). When set, revalidation calls it directly.
+     */
+    WEB_URL: optional(z.url()),
+    /** The storefront's revalidation route. Default: WEB_URL or WEB_ORIGIN + /api/revalidate. */
     WEB_REVALIDATE_URL: optional(z.url()),
     /** How order emails leave: console (logged, default) or smtp. */
     MAIL_DRIVER: z.enum(['console', 'smtp']).default('console'),
@@ -136,7 +141,8 @@ export function loadEnv(source: NodeJS.ProcessEnv): Env {
     ...data,
     API_PUBLIC_URL: (data.API_PUBLIC_URL ?? `http://localhost:${data.API_PORT}`).replace(/\/$/, ''),
     WEB_REVALIDATE_URL:
-      data.WEB_REVALIDATE_URL ?? `${data.WEB_ORIGIN.replace(/\/$/, '')}/api/revalidate`,
+      data.WEB_REVALIDATE_URL ??
+      `${(data.WEB_URL ?? data.WEB_ORIGIN).replace(/\/$/, '')}/api/revalidate`,
   };
 }
 
