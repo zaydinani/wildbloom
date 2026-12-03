@@ -22,7 +22,8 @@ export type {
 
 /** Editable home page content (images and highlighted collections). Text lives in messages/*.json. */
 export interface HomeContent {
-  hero: { image: ImageAsset; secondaryImage?: ImageAsset };
+  /** Three cut-out flowers (transparent images): `image` in the middle, the others either side. */
+  hero: { image: ImageAsset; startImage: ImageAsset; endImage: ImageAsset };
   /** Categories shown in the "Browse the shop" block, in order. */
   featuredCategoryIds: string[];
   /** The "flower of the moment" block: its photo and the shop filter its button opens. */

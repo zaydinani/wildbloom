@@ -65,7 +65,6 @@ export default async function HomePage({ params }: HomePageProps) {
   );
   const city = siteConfig.location.city[locale];
   const cutoff = formatTimeOfDay(siteConfig.delivery.sameDayCutoff, locale);
-  const { image, secondaryImage } = content.hero;
   const em = (chunks: React.ReactNode) => <em>{chunks}</em>;
 
   const reviews = t.raw('testimonials.items') as RawTestimonial[];
@@ -81,16 +80,20 @@ export default async function HomePage({ params }: HomePageProps) {
         eyebrow={t('hero.eyebrow', { city })}
         title={t.rich('hero.title', { em })}
         description={t('hero.description', { city })}
-        image={{ src: image.src, alt: image.alt[locale] }}
-        secondaryImage={
-          secondaryImage && { src: secondaryImage.src, alt: secondaryImage.alt[locale] }
-        }
+        flowers={{
+          center: { src: content.hero.image.src, alt: content.hero.image.alt[locale] },
+          start: { src: content.hero.startImage.src, alt: content.hero.startImage.alt[locale] },
+          end: { src: content.hero.endImage.src, alt: content.hero.endImage.alt[locale] },
+        }}
         actions={
           <>
             <Link href="/shop" className={buttonStyles({ size: 'lg' })}>
               {t('hero.shop')}
             </Link>
-            <Link href="/occasions" className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+            <Link
+              href="/occasions"
+              className={buttonStyles({ variant: 'outlineInverse', size: 'lg' })}
+            >
               {t('hero.occasions')}
             </Link>
           </>

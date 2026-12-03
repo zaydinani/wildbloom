@@ -13,6 +13,7 @@ import { getHomeContent, getPriceRange, getSiteConfig } from '@/lib/data';
 import { formatMoney } from '@/lib/format/money';
 import { formatTimeOfDay } from '@/lib/format/time';
 import { floristJsonLd, organizationJsonLd, websiteJsonLd } from '@/lib/seo/jsonLd';
+import { absoluteUrl } from '@/lib/seo/urls';
 
 type ShopLayoutProps = {
   children: ReactNode;
@@ -41,7 +42,7 @@ export default async function ShopLayout({ children, params }: ShopLayoutProps) 
       <JsonLd
         data={[
           floristJsonLd(locale, siteConfig, {
-            image: home.hero.image.src,
+            image: absoluteUrl(home.hero.image.src),
             priceRange:
               priceRange &&
               `${formatMoney(priceRange.min, locale)} – ${formatMoney(priceRange.max, locale)}`,

@@ -111,6 +111,19 @@
   }
 }
 
+.buttonVariantOutlineInverse {
+  background-color: transparent;
+  border-color: color(border-inverse);
+  color: color(text-on-inverse);
+}
+
+@include on-hover {
+  .buttonVariantOutlineInverse:hover:not(:disabled) {
+    border-color: color(text-on-inverse);
+    background-color: color(hover-inverse);
+  }
+}
+
 .buttonVariantGhost {
   background-color: transparent;
   color: color(text);

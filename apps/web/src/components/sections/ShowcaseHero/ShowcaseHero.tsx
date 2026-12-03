@@ -1,9 +1,11 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import clsx from 'clsx';
 import { Container } from '@/components/layout/Container';
 import { Icon, type IconName } from '@/components/ui';
 import styles from './ShowcaseHero.module.scss';
+import { ShowcaseHeroFlowers } from './ShowcaseHeroFlowers';
+
+type HeroFlower = { src: string; alt: string };
 
 export type ShowcaseHeroHighlight = { icon: IconName; title: ReactNode; text: ReactNode };
 
@@ -12,23 +14,22 @@ export type ShowcaseHeroProps = {
   /** Put an <em> around the words to show large, in the accent colour, on their own line. */
   title: ReactNode;
   description?: ReactNode;
-  /** Buttons / links. */
+  /** Buttons / links (use the `outlineInverse` variant for secondary buttons). */
   actions?: ReactNode;
   /** Small reassurance cards under the actions (two read best). */
   highlights?: ShowcaseHeroHighlight[];
   /**
-   * The flowers, shown whole with nothing behind them. Use a transparent PNG
-   * or a photo on a pure white background (the white melts into the pink).
+   * Three cut-out flowers (transparent PNG/WebP). They appear stacked, then the
+   * `start` and `end` ones slide out to either side while `center` stays.
    */
-  image: { src: string; alt: string };
-  /** A smaller bunch in front of the big one, same rules as `image`. */
-  secondaryImage?: { src: string; alt: string };
+  flowers: { center: HeroFlower; start: HeroFlower; end: HeroFlower };
   className?: string;
 };
 
 /**
- * Home hero on a blush background: a large title with an accent line, the
- * actions, small highlight cards, and cut-out flowers on the other side.
+ * Dark home hero: a large title with an accent line, the actions, small
+ * highlight cards, and three cut-out flowers that fade in stacked, then part:
+ * one stays in the middle, the others slide out to each side and a little down.
  * Fills the first screen on wide screens, content centred vertically.
  */
 export function ShowcaseHero({
@@ -37,8 +38,7 @@ export function ShowcaseHero({
   description,
   actions,
   highlights,
-  image,
-  secondaryImage,
+  flowers,
   className,
 }: ShowcaseHeroProps) {
   return (
@@ -65,31 +65,7 @@ export function ShowcaseHero({
             </ul>
           )}
         </div>
-        <div className={styles.showcaseHeroVisual}>
-          <div className={styles.showcaseHeroGlow} aria-hidden="true" />
-          <div className={styles.showcaseHeroMain}>
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="(min-width: 960px) 40vw, 80vw"
-              className={styles.showcaseHeroImage}
-            />
-          </div>
-          {secondaryImage && (
-            <div className={styles.showcaseHeroSecondary}>
-              <Image
-                src={secondaryImage.src}
-                alt={secondaryImage.alt}
-                fill
-                sizes="(min-width: 960px) 18vw, 40vw"
-                className={styles.showcaseHeroImage}
-              />
-            </div>
-          )}
-        </div>
+        <ShowcaseHeroFlowers flowers={flowers} />
       </Container>
     </section>
   );

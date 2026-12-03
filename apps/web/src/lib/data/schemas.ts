@@ -12,7 +12,11 @@ import type { AboutContent, HomeContent } from './types';
 export const shopMoneySchema = moneySchema.extend({ currency: z.literal(currencyCode) });
 
 export const homeContentSchema = z.object({
-  hero: z.object({ image: imageAssetSchema, secondaryImage: imageAssetSchema.optional() }),
+  hero: z.object({
+    image: imageAssetSchema,
+    startImage: imageAssetSchema,
+    endImage: imageAssetSchema,
+  }),
   featuredCategoryIds: z.array(idSchema),
   flowerOfTheMoment: z.object({ image: imageAssetSchema, flowerTypeId: idSchema }),
   story: z.object({ image: imageAssetSchema, videoUrl: z.url().optional() }),

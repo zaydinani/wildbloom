@@ -4,10 +4,11 @@
   position: relative;
   overflow: hidden;
   padding-block: space(10) space(12);
+  // The same warm dark brown as the flower-of-the-moment card.
   background:
-    radial-gradient(60% 80% at 85% 40%, color(surface-blush), transparent),
-    color(surface-blush-deep);
-  color: color(text);
+    radial-gradient(60% 80% at 80% 45%, color(surface-inverse-raised), transparent 70%),
+    color(surface-inverse);
+  color: color(text-on-inverse);
 }
 
 .showcaseHeroLayout {
@@ -25,25 +26,25 @@
 .showcaseHeroEyebrow {
   @include text(xs, $weight: semibold, $tracking: wide);
   text-transform: uppercase;
-  color: color(primary-active);
+  color: color(accent-on-inverse);
 }
 
 .showcaseHeroTitle {
   @include text(4xl, $weight: regular, $leading: display);
-  color: color(text);
+  color: color(text-on-inverse);
 }
 
 /* The emphasised words: large, on their own line, in the accent colour. */
 .showcaseHeroTitle em {
   display: block;
   font-style: italic;
-  color: color(primary);
+  color: color(accent-on-inverse);
 }
 
 .showcaseHeroDescription {
   max-inline-size: rem(520);
   @include text(lg);
-  color: color(text-on-blush-muted);
+  color: color(text-on-inverse-muted);
 }
 
 .showcaseHeroActions {
@@ -67,9 +68,9 @@
   align-items: center;
   gap: space(3);
   padding: space(2) space(5) space(2) space(2);
+  border: token(border-thin) solid color(border-inverse);
   border-radius: radius(pill);
-  background-color: color(surface);
-  box-shadow: shadow(sm);
+  background-color: color(surface-inverse-raised);
   transition:
     transform token(duration-normal) token(ease-out),
     box-shadow token(duration-normal) token(ease-out);
@@ -77,7 +78,7 @@
   @include on-hover {
     &:hover {
       transform: translateY(calc(token(hover-lift) / 2));
-      box-shadow: shadow(md);
+      border-color: color(accent-on-inverse);
     }
   }
 }
@@ -88,8 +89,8 @@
   inline-size: rem(40);
   block-size: rem(40);
   border-radius: radius(circle);
-  background-color: color(primary-soft);
-  color: color(primary);
+  background-color: color(surface-inverse);
+  color: color(accent-on-inverse);
 }
 
 .showcaseHeroHighlightText {
@@ -98,78 +99,147 @@
 
   strong {
     font-weight: token(weight-semibold);
+    color: color(text-on-inverse);
   }
 
   span {
     @include text(xs);
-    color: color(text-muted);
+    color: color(text-on-inverse-muted);
   }
 }
 
 /* ---------- Flowers ---------- */
 
 .showcaseHeroVisual {
+  // How far the side flowers travel, as a share of their own size.
+  --flower-spread: 48%;
+  --flower-drop: 22%;
+  --flower-turn: 9deg;
+  --flower-dir: 1;
+
   position: relative;
-  inline-size: min(100%, rem(420));
+  inline-size: min(100%, rem(400));
   aspect-ratio: 1;
   margin-inline: auto;
+
+  &:dir(rtl) {
+    --flower-dir: -1;
+  }
 }
 
-// A soft light behind the flowers.
+// A soft warm light behind the flowers.
 .showcaseHeroGlow {
   position: absolute;
-  inset: 6%;
+  inset: 10%;
   border-radius: radius(circle);
-  background: radial-gradient(closest-side, color(surface), transparent);
-  opacity: 0.7;
+  background: radial-gradient(closest-side, color(accent-on-inverse), transparent);
+  opacity: 0.25;
   filter: blur(token(blur-lg));
 }
 
-.showcaseHeroMain {
+.showcaseHeroFlower {
   position: absolute;
-  inset: 0;
-}
-
-// White photo backgrounds melt into the pink; transparent PNGs are unchanged.
-// Set on the wrappers (not the images) because their float animation would
-// otherwise isolate the images from the background.
-.showcaseHeroMain,
-.showcaseHeroSecondary {
-  mix-blend-mode: multiply;
-  // Photo backgrounds are rarely pure white: fade the edges so no box shows.
-  mask-image: radial-gradient(closest-side, color(shade) 72%, transparent);
-}
-
-.showcaseHeroSecondary {
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: -4%;
-  inline-size: 42%;
+  inset-block-start: 24%;
+  inset-inline-start: 27%;
+  inline-size: 46%;
   aspect-ratio: 1;
+  // Resting place (also what reduced motion shows straight away).
+  transform: translate(var(--flower-x, 0), var(--flower-y, 0)) rotate(var(--flower-rotate, 0deg));
+}
+
+.showcaseHeroFlowerCenter {
+  z-index: z(raised);
+  inset-block-start: 8%;
+  inset-inline-start: 19%;
+  inline-size: 62%;
+}
+
+.showcaseHeroFlowerStart {
+  --flower-x: calc(var(--flower-spread) * -1 * var(--flower-dir));
+  --flower-y: var(--flower-drop);
+  --flower-rotate: calc(var(--flower-turn) * -1 * var(--flower-dir));
+}
+
+.showcaseHeroFlowerEnd {
+  --flower-x: calc(var(--flower-spread) * var(--flower-dir));
+  --flower-y: var(--flower-drop);
+  --flower-rotate: calc(var(--flower-turn) * var(--flower-dir));
+}
+
+.showcaseHeroFlowerFloat {
+  position: relative;
+  block-size: 100%;
 }
 
 .showcaseHeroImage {
   object-fit: contain;
+  filter: drop-shadow(0 space(6) space(8) color(overlay));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .showcaseHeroMain {
-    animation: showcase-hero-float token(duration-float) token(ease-in-out) infinite alternate;
+// Once the photos have loaded (data-ready, set by ShowcaseHeroFlowers): the three
+// appear stacked, then the side ones part and settle a little lower; afterwards
+// every flower sways gently. Without script or with reduced motion they simply rest.
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .showcaseHeroVisual:not([data-ready]) .showcaseHeroFlower {
+    opacity: 0;
   }
 
-  .showcaseHeroSecondary {
-    animation: showcase-hero-float token(duration-float) token(ease-in-out) infinite
-      alternate-reverse;
+  [data-ready] > .showcaseHeroFlower {
+    animation: showcase-hero-part token(duration-hero-part) token(ease-out) both;
+  }
+
+  [data-ready] > .showcaseHeroFlowerCenter {
+    animation-name: showcase-hero-appear;
+  }
+
+  [data-ready] .showcaseHeroFlowerFloat {
+    animation: showcase-hero-float token(duration-float) token(ease-in-out)
+      token(duration-hero-part) infinite alternate;
+  }
+
+  [data-ready] .showcaseHeroFlowerStart .showcaseHeroFlowerFloat {
+    animation-duration: calc(token(duration-float) * 1.2);
+    animation-direction: alternate-reverse;
+  }
+
+  [data-ready] .showcaseHeroFlowerEnd .showcaseHeroFlowerFloat {
+    animation-duration: calc(token(duration-float) * 0.85);
+  }
+}
+
+@keyframes showcase-hero-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  40%,
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes showcase-hero-part {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.85) rotate(0deg);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(var(--flower-x), var(--flower-y)) rotate(var(--flower-rotate));
   }
 }
 
 @keyframes showcase-hero-float {
-  from {
-    transform: translateY(0) rotate(0deg);
-  }
-
   to {
-    transform: translateY(calc(token(hover-lift) * 2)) rotate(1.5deg);
+    transform: translateY(calc(token(hover-lift) * 1.5));
   }
 }
 
@@ -187,6 +257,10 @@
   .showcaseHeroLayout {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     gap: space(12);
+  }
+
+  .showcaseHeroVisual {
+    --flower-spread: 56%;
   }
 
   .showcaseHeroTitle em {

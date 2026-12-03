@@ -23,7 +23,6 @@
 
   --palette-rose-50: #fbefef;
   --palette-rose-100: #f5dcdc;
-  --palette-rose-200: #edcace;
   --palette-rose-300: #e2a9ad;
   --palette-rose-500: #ac5266;
   --palette-rose-600: #9a4458;
@@ -86,18 +85,14 @@
 
   --color-accent: var(--palette-gold-500);
 
-  /* Blush sections (home hero): a deeper pink than the page, dark text on it. */
-  --color-surface-blush: var(--palette-rose-100);
-  --color-surface-blush-deep: var(--palette-rose-200);
-  --color-text-on-blush-muted: var(--palette-ink-700);
-
-  /* Dark sections (flower of the moment): same palette, light on dark. */
+  /* Dark sections (home hero, flower of the moment): same palette, light on dark. */
   --color-surface-inverse: var(--palette-ink-900);
   --color-surface-inverse-raised: var(--palette-ink-800);
   --color-text-on-inverse: var(--palette-cream-50);
   --color-text-on-inverse-muted: var(--palette-sand-300);
   --color-accent-on-inverse: var(--palette-rose-300);
   --color-border-inverse: color-mix(in srgb, var(--palette-cream-50) 28%, transparent);
+  --color-hover-inverse: color-mix(in srgb, var(--palette-cream-50) 10%, transparent);
 
   --color-success: var(--palette-green-600);
   --color-success-soft: var(--palette-green-50);
@@ -266,6 +261,8 @@
   --duration-marquee-item: 7s;
   --duration-ring: 7s;
   --duration-float: 6s;
+  /* Home hero: the three flowers appear stacked, then part. */
+  --duration-hero-part: 2.2s;
   /* Small lift of cards on hover. */
   --hover-lift: -6px;
 

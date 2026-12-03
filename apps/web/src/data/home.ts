@@ -3,21 +3,20 @@ import { unsplash } from './images';
 
 // Home page imagery and which collections are highlighted. Text lives in messages/*.json.
 export const homeContent: HomeContent = {
-  // Flowers on a pure white background (or transparent PNGs): the hero shows them cut out.
+  // Three cut-out flowers (transparent WebP in public/images/hero): the daisy in the
+  // middle, the yellow flower and the peony slide out to either side as the page loads.
   hero: {
     image: {
-      src: unsplash('1617176756162-447320192d98'),
-      alt: {
-        fr: 'Bouquet de tulipes roses dans un papier à pois',
-        en: 'Bunch of pink tulips in polka-dot paper',
-      },
+      src: '/images/hero/daisy.webp',
+      alt: { fr: 'Marguerite blanche au cœur jaune', en: 'White daisy with a yellow heart' },
     },
-    secondaryImage: {
-      src: unsplash('1535850836387-0f9dfce30846'),
-      alt: {
-        fr: 'Petit bouquet de roses pâles et de fleurs orangées',
-        en: 'Small posy of pale roses and orange flowers',
-      },
+    startImage: {
+      src: '/images/hero/yellow-flower.webp',
+      alt: { fr: 'Fleur jaune et orangée', en: 'Yellow and orange flower' },
+    },
+    endImage: {
+      src: '/images/hero/pink-peony.webp',
+      alt: { fr: 'Pivoine rose épanouie', en: 'Pink peony in full bloom' },
     },
   },
   featuredCategoryIds: ['bouquets', 'roses', 'plantes'],

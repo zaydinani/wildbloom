@@ -11,6 +11,7 @@ const variantClass = {
   ghost: styles.buttonVariantGhost,
   link: styles.buttonVariantLink,
   danger: styles.buttonVariantDanger,
+  outlineInverse: styles.buttonVariantOutlineInverse,
 };
 
 const sizeClass = {
@@ -19,8 +20,12 @@ const sizeClass = {
   lg: styles.buttonSizeLg,
 };
 
-/** `danger` is for destructive confirmations (cancel an order, delete). */
-export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'danger';
+/**
+ * `danger` is for destructive confirmations (cancel an order, delete);
+ * `outlineInverse` is the outline button on dark sections (home hero).
+ */
+export type ButtonVariant =
+  'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'danger' | 'outlineInverse';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonStyleOptions {
