@@ -59,6 +59,11 @@ const nextConfig: NextConfig = {
       })),
     ],
     dangerouslyAllowLocalIP: apiIsLocal,
+    // On Vercel (services mode) /_next/image is not routed to this app: images are
+    // sized by their host instead (see src/lib/images/vercelImageLoader.ts).
+    ...(process.env.VERCEL
+      ? { loader: 'custom' as const, loaderFile: './src/lib/images/vercelImageLoader.ts' }
+      : {}),
   },
 };
 
