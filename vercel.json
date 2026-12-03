@@ -4,8 +4,7 @@
     "api": {
       "root": "apps/api",
       "framework": "express",
-      "entrypoint": "src/index.ts",
-      "bindings": [{ "type": "service", "service": "web", "format": "url", "env": "WEB_URL" }]
+      "entrypoint": "src/index.ts"
     },
     "web": {
       "root": "apps/web",
@@ -15,6 +14,7 @@
   },
   "rewrites": [
     { "source": "/api/og", "destination": { "service": "web" } },
+    { "source": "/api/revalidate", "destination": { "service": "web" } },
     { "source": "/api/shop/(.*)", "destination": { "service": "web" } },
     { "source": "/api/(.*)", "destination": { "service": "api" } },
     { "source": "/uploads/(.*)", "destination": { "service": "api" } },
