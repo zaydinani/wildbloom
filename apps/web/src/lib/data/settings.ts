@@ -1,3 +1,4 @@
+import { unstable_rethrow } from 'next/navigation';
 import { cache } from 'react';
 import type { PublicSettings } from '@wildbloom/shared';
 import { dataSource } from '@/config/dataSource';
@@ -38,6 +39,8 @@ export const getSiteConfig = cache(async (): Promise<SiteConfig> => {
   try {
     return withApiSettings(siteConfig, await fetchSettings());
   } catch (error) {
+    // Let Next's "render this page later" signal through (see api.ts).
+    unstable_rethrow(error);
     console.error('Settings unavailable, using site.config:', error);
     return siteConfig;
   }

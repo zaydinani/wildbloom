@@ -1,3 +1,4 @@
+import { connection } from 'next/server';
 import type { ProductDetail, ProductList, PublicSettings, RevalidateTag } from '@wildbloom/shared';
 import { serverApiUrl } from '@/config/dataSource';
 import type { AddOn, Category, Color, FlowerType, Occasion, ProductQuery } from './types';
@@ -24,6 +25,11 @@ export class ApiUnavailableError extends Error {
 
 /** GET a JSON resource; null on 404. */
 async function get<T>(path: string, tag: CacheTag): Promise<T | null> {
+  // No API address yet: on Vercel the binding (API_URL) only exists at run time,
+  // not during `next build`. Render this page on its first visit instead of now.
+  // (At run time inside a request this returns at once and the fetch below fails
+  // as usual.)
+  if (!serverApiUrl) await connection();
   let response: Response;
   try {
     response = await fetch(`${serverApiUrl}/api${path}`, {

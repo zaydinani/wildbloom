@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { unstable_rethrow } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { AnnouncementBar, WhatsAppButton } from '@/components/layout';
 import { Footer } from '@/components/layout/Footer';
@@ -34,7 +35,11 @@ export default async function ShopLayout({ children, params }: ShopLayoutProps) 
   const [home, priceRange] = await Promise.all([
     getHomeContent(),
     // Only for structured data: an unreachable API must not take the whole site down.
-    getPriceRange().catch(() => undefined),
+    // Optional (JSON-LD only), but Next's "render later" signal must pass through.
+    getPriceRange().catch((error: unknown) => {
+      unstable_rethrow(error);
+      return undefined;
+    }),
   ]);
 
   return (

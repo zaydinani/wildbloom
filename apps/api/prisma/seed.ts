@@ -334,7 +334,9 @@ async function main() {
       await seedDelivery(tx);
       await seedUsers(tx);
     },
-    { timeout: 60_000 },
+    // Hundreds of small queries: against a distant hosted database (e.g. Neon in
+    // another continent) each one is a network round trip, so allow 15 minutes.
+    { timeout: 900_000, maxWait: 60_000 },
   );
 
   const [productCount, userCount] = await Promise.all([
